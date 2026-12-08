@@ -123,6 +123,30 @@
       }
     }
   },
+  "清弹窗_点确定": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^点击确定$"
+        ],
+        "order_by": "Expected"
+      }
+    },
+    "action": {
+      "type": "Click"
+    },
+    "post_delay": 1000,
+    "next": [
+      "清弹窗"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 267,
+        "y": 1630
+      }
+    }
+  },
   "进入主界面": {
     "next": [
       "检测主界面"
@@ -474,7 +498,7 @@
     }
   },
   "进入游戏_开始": {
-    "timeout": 20000,
+    "timeout": 50000,
     "next": [
       "进入游戏_检测更新",
       "进入游戏_选择服务器"
@@ -520,14 +544,17 @@
       "Node.PipelineNode.Succeeded": "游戏有更新正在更新"
     },
     "next": [
-      "国服进入游戏_等更新完成"
+      "国服进入游戏_更新门1"
     ],
     "$__mpe_code": {
       "position": {
         "x": 160,
         "y": 470
       }
-    }
+    },
+    "on_error": [
+      "国服进入游戏_更新门1"
+    ]
   },
   "国服进入游戏_等更新完成": {
     "timeout": -1,
@@ -562,14 +589,17 @@
       "Node.PipelineNode.Succeeded": "游戏有更新正在更新"
     },
     "next": [
-      "进入游戏_等更新完成"
+      "进入游戏_更新门1"
     ],
     "$__mpe_code": {
       "position": {
         "x": 160,
         "y": 393
       }
-    }
+    },
+    "on_error": [
+      "进入游戏_更新门1"
+    ]
   },
   "进入游戏_等更新完成": {
     "timeout": -1,
@@ -744,6 +774,7 @@
       "关掉x",
       "领取",
       "清弹窗_点领取奖励",
+      "清弹窗_点确定",
       "生日弹窗"
     ],
     "on_error": [
@@ -5815,19 +5846,9 @@
   "购买_零时上滑": {
     "max_hit": 6,
     "action": {
-      "type": "Swipe",
+      "type": "Shell",
       "param": {
-        "begin": [
-          640,
-          360
-        ],
-        "end": [
-          [
-            640,
-            60
-          ]
-        ],
-        "duration": 600
+        "cmd": "input swipe 674 560 674 180 500"
       }
     },
     "post_delay": 1200,
@@ -5845,7 +5866,8 @@
         "x": 0,
         "y": 0
       }
-    }
+    },
+    "desc": "列间隙上滑：起点/终点都落在第2、3列卡片之间的空白通道(x=674)，避免落点压在礼包卡片上误触购买；用 Shell 走 adb input swipe，绕开 minitouch 的 Swipe 偶发丢失 MOVE 事件（退化成点击购买）的问题"
   },
   "购买_零时检测确认弹窗": {
     "recognition": {
@@ -6333,22 +6355,28 @@
         ],
         "threshold": 0.68,
         "order_by": "Score",
-        "green_mask": true
+        "green_mask": true,
+        "roi": [
+          10,
+          95,
+          180,
+          420
+        ]
       }
     },
     "action": {
       "type": "Click"
     },
     "post_delay": 1500,
-    "timeout": 10000,
+    "timeout": 4000,
     "focus": {
-      "Node.PipelineNode.Failed": "❌ 未识别到任务按钮，任务失败"
+      "Node.PipelineNode.Failed": "❌ 未识别到任务按钮或任务面板，任务失败"
     },
     "next": [
-      "探险_点使魔探险"
+      "探险_任务面板校验1"
     ],
     "on_error": [
-      "结束"
+      "探险_任务面板校验2"
     ],
     "$__mpe_code": {
       "position": {
@@ -6818,9 +6846,6 @@
     "next": [
       "每日_点任务"
     ],
-    "on_error": [
-      "结束"
-    ],
     "$__mpe_code": {
       "position": {
         "x": 0,
@@ -6837,29 +6862,35 @@
         ],
         "threshold": 0.68,
         "order_by": "Score",
-        "green_mask": true
+        "green_mask": true,
+        "roi": [
+          10,
+          95,
+          180,
+          420
+        ]
       }
     },
     "action": {
       "type": "Click"
     },
     "post_delay": 1500,
-    "timeout": 10000,
+    "timeout": 4000,
     "focus": {
-      "Node.PipelineNode.Failed": "❌ 未识别到任务按钮，任务失败"
+      "Node.PipelineNode.Failed": "❌ 未识别到任务按钮或任务面板，任务失败"
     },
     "next": [
       "每日_点存在感"
-    ],
-    "on_error": [
-      "结束"
     ],
     "$__mpe_code": {
       "position": {
         "x": 0,
         "y": 0
       }
-    }
+    },
+    "on_error": [
+      "每日_判存在感1"
+    ]
   },
   "每日_点存在感": {
     "recognition": {
@@ -6869,7 +6900,13 @@
           "cunzaigan"
         ],
         "threshold": 0.7,
-        "order_by": "Score"
+        "order_by": "Score",
+        "roi": [
+          10,
+          95,
+          180,
+          420
+        ]
       }
     },
     "action": {
@@ -6878,20 +6915,18 @@
     "post_delay": 1500,
     "timeout": 10000,
     "focus": {
-      "Node.PipelineNode.Failed": "❌ 未识别到存在感，任务失败"
+      "Node.PipelineNode.Failed": "⚠️ 未识别到存在感，补点一次任务按钮"
     },
     "next": [
-      "每日_点一键领取1"
-    ],
-    "on_error": [
-      "结束"
+      "每日_领取入口"
     ],
     "$__mpe_code": {
       "position": {
         "x": 0,
         "y": 0
       }
-    }
+    },
+    "desc": "点任务后的存在感标签；认不到则补点任务按钮（最多两次）"
   },
   "每日_点一键领取1": {
     "recognition": {
@@ -6916,9 +6951,6 @@
     },
     "next": [
       "每日_一键领取1_弹窗窗口"
-    ],
-    "on_error": [
-      "结束"
     ],
     "$__mpe_code": {
       "position": {
@@ -6988,9 +7020,6 @@
     "next": [
       "每日_点一键领取2"
     ],
-    "on_error": [
-      "结束"
-    ],
     "$__mpe_code": {
       "position": {
         "x": 0,
@@ -7021,9 +7050,6 @@
     },
     "next": [
       "每日_一键领取2_弹窗窗口"
-    ],
-    "on_error": [
-      "结束"
     ],
     "$__mpe_code": {
       "position": {
@@ -7092,9 +7118,6 @@
     "timeout": 10000,
     "next": [
       "检测主界面"
-    ],
-    "on_error": [
-      "结束"
     ],
     "$__mpe_code": {
       "position": {
@@ -9623,7 +9646,7 @@
       "Node.PipelineNode.Succeeded": "进入关卡"
     },
     "next": [
-      "开荒_选助战好友"
+      "开荒_首判1_门"
     ],
     "$__mpe_code": {
       "position": {
@@ -18628,13 +18651,20 @@
   },
   "塔15_退出_按返回键": {
     "recognition": {
-      "type": "DirectHit"
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "huodongfanhui"
+        ],
+        "threshold": [
+          0.7
+        ],
+        "order_by": "Score",
+        "green_mask": true
+      }
     },
     "action": {
-      "type": "ClickKey",
-      "param": {
-        "key": 4
-      }
+      "type": "Click"
     },
     "post_delay": 1500,
     "max_hit": 2,
@@ -18646,7 +18676,7 @@
       "塔15_点活动返回"
     ],
     "on_error": [
-      "塔15_回首页",
+      "塔15_兜底回首页",
       "结束"
     ],
     "timeout": 3000
@@ -47058,7 +47088,7 @@
     ],
     "timeout": 1000,
     "focus": {
-      "Node.PipelineNode.Succeeded": "❌ 空想迷域：该角色还没适配（当前支持「佩蒂」「华兹」），请在设置里把「空想迷域角色」改成已支持的角色"
+      "Node.PipelineNode.Succeeded": "❌ 空想迷域：该角色还没适配（当前支持「佩蒂」「华兹」「卡珊德拉」），请在设置里把「空想迷域角色」改成已支持的角色"
     }
   },
   "空想_角色不支持_终止": {
@@ -53903,6 +53933,7 @@
       "月常_点挑战"
     ],
     "on_error": [
+      "月常_预判_点集合1",
       "月常_加成_入口",
       "月常_集合1_守卫",
       "月常_结束"
@@ -54052,7 +54083,7 @@
       "Node.PipelineNode.Succeeded": "✅ 集合1 已开启，开始清关卡"
     },
     "next": [
-      "月常_抖动_扫P1"
+      "月常_判空1门"
     ],
     "$__mpe_code": {
       "position": {
@@ -54061,7 +54092,7 @@
       }
     },
     "on_error": [
-      "月常_抖动_扫P1"
+      "月常_判空1门"
     ]
   },
   "月常_扫P1": {
@@ -54491,8 +54522,7 @@
     },
     "timeout": 3500,
     "next": [
-      "月常_扫P1",
-      "月常_扫P1b"
+      "月常_清残_P1_0"
     ],
     "on_error": [
       "月常_抖动_扫P2"
@@ -54531,7 +54561,7 @@
     },
     "timeout": 2500,
     "next": [
-      "月常_扫P2"
+      "月常_清残_P2_0"
     ],
     "on_error": [
       "月常_拖右",
@@ -54592,6 +54622,7 @@
       "月常_判回到活动"
     ],
     "on_error": [
+      "月常_救救我",
       "月常_再等等"
     ],
     "$__mpe_code": {
@@ -58723,8 +58754,7 @@
     },
     "timeout": 3500,
     "next": [
-      "月常2_扫P1",
-      "月常2_扫P1b"
+      "月常2_清残_P1_0"
     ],
     "on_error": [
       "月常2_扫P2_入口"
@@ -58815,7 +58845,7 @@
     },
     "timeout": 2500,
     "next": [
-      "月常2_扫P2"
+      "月常2_清残_P2_0"
     ],
     "on_error": [
       "月常2_拖右",
@@ -59131,6 +59161,7 @@
       "月常2_判回到活动"
     ],
     "on_error": [
+      "月常_救救我",
       "月常2_再等等"
     ],
     "$__mpe_code": {
@@ -62795,10 +62826,10 @@
       "Node.PipelineNode.Succeeded": "✅ 集合2 已开启，开始清关卡"
     },
     "next": [
-      "月常2_扫P1_入口"
+      "月常_判空2门"
     ],
     "on_error": [
-      "月常2_扫P1_入口"
+      "月常_判空2门"
     ],
     "$__mpe_code": {
       "position": {
@@ -78691,7 +78722,7 @@
       "Node.PipelineNode.Succeeded": "进入关卡"
     },
     "next": [
-      "开荒_选助战好友"
+      "开荒_首判2_门"
     ],
     "$__mpe_code": {
       "position": {
@@ -78750,7 +78781,7 @@
       "Node.PipelineNode.Succeeded": "进入关卡"
     },
     "next": [
-      "开荒_选助战好友"
+      "开荒_首判3_门"
     ],
     "$__mpe_code": {
       "position": {
@@ -78809,7 +78840,7 @@
       "Node.PipelineNode.Succeeded": "进入关卡"
     },
     "next": [
-      "开荒_选助战好友"
+      "开荒_首判4_门"
     ],
     "$__mpe_code": {
       "position": {
@@ -79793,19 +79824,26 @@
       "塔15_回主界面_退"
     ],
     "on_error": [
-      "结束"
+      "塔15_兜底回首页"
     ],
     "desc": "DirectHit 中转：重置计时，让重试拿到自己的识别窗口（旧写法在父节点已超时的 on_error 里识别，必然成环）"
   },
   "塔15_回主界面_退": {
     "recognition": {
-      "type": "DirectHit"
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "huodongfanhui"
+        ],
+        "threshold": [
+          0.7
+        ],
+        "order_by": "Score",
+        "green_mask": true
+      }
     },
     "action": {
-      "type": "ClickKey",
-      "param": {
-        "key": 4
-      }
+      "type": "Click"
     },
     "post_delay": 1500,
     "timeout": 3000,
@@ -79816,9 +79854,9 @@
     "on_error": [
       "结束"
     ],
-    "desc": "按安卓返回键退一层，回到主界面后重新走 尝试→点战斗；3 次退不回去就结束",
+    "desc": "点游戏内返回键（huodongfanhui）退一层，回到主界面后重新走 尝试→点战斗；3 次退不回去就结束",
     "focus": {
-      "Node.PipelineNode.Succeeded": "↩ 按返回键退回上一层，重试点战斗"
+      "Node.PipelineNode.Succeeded": "↩ 点返回图标退回上一层，重试点战斗"
     }
   },
   "塔15_退出_兜底": {
@@ -79833,7 +79871,7 @@
       "塔15_退出_按返回键"
     ],
     "on_error": [
-      "结束"
+      "塔15_兜底回首页"
     ],
     "desc": "DirectHit 中转：退出链里所有认不到的情况统一走这里，避免 点活动返回↔判断战斗主界面 互相指的环"
   },
@@ -80834,6 +80872,7076 @@
     ],
     "on_error": [
       "塔15_扫描"
+    ]
+  },
+  "开荒_首判1_门": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "post_delay": 2500,
+    "timeout": 6000,
+    "next": [
+      "开荒_首判1_错",
+      "开荒_首判1_对",
+      "开荒_首判1_点战斗"
+    ],
+    "on_error": [
+      "开荒_首判1_点战斗"
+    ],
+    "desc": "卡位1 首判门：等详情页加载 2.5 秒，再按 判错→判对→兜底退出 顺序试；点开白卡后不能直接开打，必须先分清是不是「揭秘狐妖汤」那种 0 体力活动"
+  },
+  "开荒_首判1_错": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "消耗体力\\s*[0Oo]"
+        ],
+        "order_by": "Expected",
+        "roi": [
+          620,
+          525,
+          180,
+          50
+        ]
+      }
+    },
+    "timeout": 2000,
+    "next": [
+      "开荒_首判1_点战斗"
+    ],
+    "desc": "详情页显示「消耗体力 0」→ 不是目标活动，走退出（roi 只框体力那一行，避开发「最高得分：0」）"
+  },
+  "开荒_首判1_对": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "选择助战好友"
+        ],
+        "order_by": "Expected"
+      }
+    },
+    "timeout": 2500,
+    "next": [
+      "开荒_选助战好友"
+    ],
+    "desc": "有「选择助战好友」且不是 0 体力 → 是目标活动，交给原链路开打"
+  },
+  "开荒_首判1_点战斗": {
+    "recognition": {
+      "type": "Or",
+      "param": {
+        "any_of": [
+          {
+            "recognition": "TemplateMatch",
+            "template": [
+              "zhandou",
+              "zhandou_gray"
+            ],
+            "threshold": 0.8,
+            "order_by": "Score",
+            "green_mask": true,
+            "roi": [
+              640,
+              0,
+              260,
+              150
+            ]
+          },
+          {
+            "recognition": "OCR",
+            "expected": [
+              "^战斗$"
+            ],
+            "order_by": "Expected",
+            "roi": [
+              705,
+              0,
+              160,
+              125
+            ]
+          }
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          745,
+          60,
+          50,
+          32
+        ]
+      }
+    },
+    "post_delay": 1500,
+    "timeout": 8000,
+    "next": [
+      "开荒_首判1_点胶囊"
+    ],
+    "on_error": [
+      "开荒_首判1_点胶囊"
+    ],
+    "desc": "点顶部「战斗」标签 = 退一层回到该活动的关卡列表；这里比点返回键安全，不会误触右上城堡"
+  },
+  "开荒_首判1_点胶囊": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "huodongfanhui/10.png"
+        ],
+        "threshold": 0.85,
+        "order_by": "Score",
+        "green_mask": true,
+        "roi": [
+          1020,
+          110,
+          140,
+          80
+        ]
+      }
+    },
+    "action": {
+      "type": "Click"
+    },
+    "post_delay": 1500,
+    "timeout": 6000,
+    "max_hit": 4,
+    "next": [
+      "开荒_已回主界面1",
+      "开荒_首判1_点胶囊"
+    ],
+    "on_error": [
+      "开荒_开荒完成"
+    ],
+    "desc": "点关卡列表右上角的城堡胶囊（🏰活动名）→ 回 4 卡位活动列表。只用 10.png 一张 + roi 锁死右上，绝不整目录全屏搜（雪地上 2/4/6/12 都会假命中）"
+  },
+  "开荒_首判2_门": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "post_delay": 2500,
+    "timeout": 6000,
+    "next": [
+      "开荒_首判2_错",
+      "开荒_首判2_对",
+      "开荒_首判2_点战斗"
+    ],
+    "on_error": [
+      "开荒_首判2_点战斗"
+    ],
+    "desc": "卡位2 首判门：等详情页加载 2.5 秒，再按 判错→判对→兜底退出 顺序试；点开白卡后不能直接开打，必须先分清是不是「揭秘狐妖汤」那种 0 体力活动"
+  },
+  "开荒_首判2_错": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "消耗体力\\s*[0Oo]"
+        ],
+        "order_by": "Expected",
+        "roi": [
+          620,
+          525,
+          180,
+          50
+        ]
+      }
+    },
+    "timeout": 2000,
+    "next": [
+      "开荒_首判2_点战斗"
+    ],
+    "desc": "详情页显示「消耗体力 0」→ 不是目标活动，走退出（roi 只框体力那一行，避开发「最高得分：0」）"
+  },
+  "开荒_首判2_对": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "选择助战好友"
+        ],
+        "order_by": "Expected"
+      }
+    },
+    "timeout": 2500,
+    "next": [
+      "开荒_选助战好友"
+    ],
+    "desc": "有「选择助战好友」且不是 0 体力 → 是目标活动，交给原链路开打"
+  },
+  "开荒_首判2_点战斗": {
+    "recognition": {
+      "type": "Or",
+      "param": {
+        "any_of": [
+          {
+            "recognition": "TemplateMatch",
+            "template": [
+              "zhandou",
+              "zhandou_gray"
+            ],
+            "threshold": 0.8,
+            "order_by": "Score",
+            "green_mask": true,
+            "roi": [
+              640,
+              0,
+              260,
+              150
+            ]
+          },
+          {
+            "recognition": "OCR",
+            "expected": [
+              "^战斗$"
+            ],
+            "order_by": "Expected",
+            "roi": [
+              705,
+              0,
+              160,
+              125
+            ]
+          }
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          745,
+          60,
+          50,
+          32
+        ]
+      }
+    },
+    "post_delay": 1500,
+    "timeout": 8000,
+    "next": [
+      "开荒_首判2_点胶囊"
+    ],
+    "on_error": [
+      "开荒_首判2_点胶囊"
+    ],
+    "desc": "点顶部「战斗」标签 = 退一层回到该活动的关卡列表；这里比点返回键安全，不会误触右上城堡"
+  },
+  "开荒_首判2_点胶囊": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "huodongfanhui/10.png"
+        ],
+        "threshold": 0.85,
+        "order_by": "Score",
+        "green_mask": true,
+        "roi": [
+          1020,
+          110,
+          140,
+          80
+        ]
+      }
+    },
+    "action": {
+      "type": "Click"
+    },
+    "post_delay": 1500,
+    "timeout": 6000,
+    "max_hit": 4,
+    "next": [
+      "开荒_已回主界面2",
+      "开荒_首判2_点胶囊"
+    ],
+    "on_error": [
+      "开荒_开荒完成"
+    ],
+    "desc": "点关卡列表右上角的城堡胶囊（🏰活动名）→ 回 4 卡位活动列表。只用 10.png 一张 + roi 锁死右上，绝不整目录全屏搜（雪地上 2/4/6/12 都会假命中）"
+  },
+  "开荒_首判3_门": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "post_delay": 2500,
+    "timeout": 6000,
+    "next": [
+      "开荒_首判3_错",
+      "开荒_首判3_对",
+      "开荒_首判3_点战斗"
+    ],
+    "on_error": [
+      "开荒_首判3_点战斗"
+    ],
+    "desc": "卡位3 首判门：等详情页加载 2.5 秒，再按 判错→判对→兜底退出 顺序试；点开白卡后不能直接开打，必须先分清是不是「揭秘狐妖汤」那种 0 体力活动"
+  },
+  "开荒_首判3_错": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "消耗体力\\s*[0Oo]"
+        ],
+        "order_by": "Expected",
+        "roi": [
+          620,
+          525,
+          180,
+          50
+        ]
+      }
+    },
+    "timeout": 2000,
+    "next": [
+      "开荒_首判3_点战斗"
+    ],
+    "desc": "详情页显示「消耗体力 0」→ 不是目标活动，走退出（roi 只框体力那一行，避开发「最高得分：0」）"
+  },
+  "开荒_首判3_对": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "选择助战好友"
+        ],
+        "order_by": "Expected"
+      }
+    },
+    "timeout": 2500,
+    "next": [
+      "开荒_选助战好友"
+    ],
+    "desc": "有「选择助战好友」且不是 0 体力 → 是目标活动，交给原链路开打"
+  },
+  "开荒_首判3_点战斗": {
+    "recognition": {
+      "type": "Or",
+      "param": {
+        "any_of": [
+          {
+            "recognition": "TemplateMatch",
+            "template": [
+              "zhandou",
+              "zhandou_gray"
+            ],
+            "threshold": 0.8,
+            "order_by": "Score",
+            "green_mask": true,
+            "roi": [
+              640,
+              0,
+              260,
+              150
+            ]
+          },
+          {
+            "recognition": "OCR",
+            "expected": [
+              "^战斗$"
+            ],
+            "order_by": "Expected",
+            "roi": [
+              705,
+              0,
+              160,
+              125
+            ]
+          }
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          745,
+          60,
+          50,
+          32
+        ]
+      }
+    },
+    "post_delay": 1500,
+    "timeout": 8000,
+    "next": [
+      "开荒_首判3_点胶囊"
+    ],
+    "on_error": [
+      "开荒_首判3_点胶囊"
+    ],
+    "desc": "点顶部「战斗」标签 = 退一层回到该活动的关卡列表；这里比点返回键安全，不会误触右上城堡"
+  },
+  "开荒_首判3_点胶囊": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "huodongfanhui/10.png"
+        ],
+        "threshold": 0.85,
+        "order_by": "Score",
+        "green_mask": true,
+        "roi": [
+          1020,
+          110,
+          140,
+          80
+        ]
+      }
+    },
+    "action": {
+      "type": "Click"
+    },
+    "post_delay": 1500,
+    "timeout": 6000,
+    "max_hit": 4,
+    "next": [
+      "开荒_已回主界面3",
+      "开荒_首判3_点胶囊"
+    ],
+    "on_error": [
+      "开荒_开荒完成"
+    ],
+    "desc": "点关卡列表右上角的城堡胶囊（🏰活动名）→ 回 4 卡位活动列表。只用 10.png 一张 + roi 锁死右上，绝不整目录全屏搜（雪地上 2/4/6/12 都会假命中）"
+  },
+  "开荒_首判4_门": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "post_delay": 2500,
+    "timeout": 6000,
+    "next": [
+      "开荒_首判4_错",
+      "开荒_首判4_对",
+      "开荒_首判4_点战斗"
+    ],
+    "on_error": [
+      "开荒_首判4_点战斗"
+    ],
+    "desc": "卡位4 首判门：等详情页加载 2.5 秒，再按 判错→判对→兜底退出 顺序试；点开白卡后不能直接开打，必须先分清是不是「揭秘狐妖汤」那种 0 体力活动"
+  },
+  "开荒_首判4_错": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "消耗体力\\s*[0Oo]"
+        ],
+        "order_by": "Expected",
+        "roi": [
+          620,
+          525,
+          180,
+          50
+        ]
+      }
+    },
+    "timeout": 2000,
+    "next": [
+      "开荒_首判4_点战斗"
+    ],
+    "desc": "详情页显示「消耗体力 0」→ 不是目标活动，走退出（roi 只框体力那一行，避开发「最高得分：0」）"
+  },
+  "开荒_首判4_对": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "选择助战好友"
+        ],
+        "order_by": "Expected"
+      }
+    },
+    "timeout": 2500,
+    "next": [
+      "开荒_选助战好友"
+    ],
+    "desc": "有「选择助战好友」且不是 0 体力 → 是目标活动，交给原链路开打"
+  },
+  "开荒_首判4_点战斗": {
+    "recognition": {
+      "type": "Or",
+      "param": {
+        "any_of": [
+          {
+            "recognition": "TemplateMatch",
+            "template": [
+              "zhandou",
+              "zhandou_gray"
+            ],
+            "threshold": 0.8,
+            "order_by": "Score",
+            "green_mask": true,
+            "roi": [
+              640,
+              0,
+              260,
+              150
+            ]
+          },
+          {
+            "recognition": "OCR",
+            "expected": [
+              "^战斗$"
+            ],
+            "order_by": "Expected",
+            "roi": [
+              705,
+              0,
+              160,
+              125
+            ]
+          }
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          745,
+          60,
+          50,
+          32
+        ]
+      }
+    },
+    "post_delay": 1500,
+    "timeout": 8000,
+    "next": [
+      "开荒_首判4_点胶囊"
+    ],
+    "on_error": [
+      "开荒_首判4_点胶囊"
+    ],
+    "desc": "点顶部「战斗」标签 = 退一层回到该活动的关卡列表；这里比点返回键安全，不会误触右上城堡"
+  },
+  "开荒_首判4_点胶囊": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "huodongfanhui/10.png"
+        ],
+        "threshold": 0.85,
+        "order_by": "Score",
+        "green_mask": true,
+        "roi": [
+          1020,
+          110,
+          140,
+          80
+        ]
+      }
+    },
+    "action": {
+      "type": "Click"
+    },
+    "post_delay": 1500,
+    "timeout": 6000,
+    "max_hit": 4,
+    "next": [
+      "开荒_已回主界面4",
+      "开荒_首判4_点胶囊"
+    ],
+    "on_error": [
+      "开荒_开荒完成"
+    ],
+    "desc": "点关卡列表右上角的城堡胶囊（🏰活动名）→ 回 4 卡位活动列表。只用 10.png 一张 + roi 锁死右上，绝不整目录全屏搜（雪地上 2/4/6/12 都会假命中）"
+  },
+  "探险_任务面板校验1": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "cunzaigan"
+        ],
+        "threshold": 0.7,
+        "order_by": "Score",
+        "roi": [
+          10,
+          95,
+          180,
+          420
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 3000,
+    "focus": {
+      "Node.PipelineNode.Failed": "⚠️ 第 1 次点任务后没出现任务面板，补点一次"
+    },
+    "next": [
+      "探险_进使魔入口"
+    ],
+    "desc": "第 1 次校验：认到面板左侧「存在感」标签 = 面板确实打开了"
+  },
+  "探险_任务面板校验2": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "cunzaigan"
+        ],
+        "threshold": 0.7,
+        "order_by": "Score",
+        "roi": [
+          10,
+          95,
+          180,
+          420
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 3000,
+    "focus": {
+      "Node.PipelineNode.Failed": "⚠️ 第 2 次仍没出现任务面板，再补点一次"
+    },
+    "next": [
+      "探险_进使魔入口"
+    ],
+    "desc": "首次认不到存在感后的第 1 次补认（不点，只判任务面板是否在）",
+    "on_error": [
+      "探险_任务面板校验3"
+    ]
+  },
+  "探险_任务面板校验3": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "cunzaigan"
+        ],
+        "threshold": 0.7,
+        "order_by": "Score",
+        "roi": [
+          10,
+          95,
+          180,
+          420
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 3000,
+    "focus": {
+      "Node.PipelineNode.Failed": "❌ 补点两次仍未出现任务面板，任务失败"
+    },
+    "next": [
+      "探险_进使魔入口"
+    ],
+    "desc": "第 2 次补认；仍认不到则任务失败（不再兜底到结束）"
+  },
+  "探险_进使魔入口": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 200,
+    "next": [
+      "探险_点使魔探险"
+    ],
+    "on_error": [
+      "结束"
+    ],
+    "desc": "面板已确认打开后进入使魔探险；这里不补点，避免面板上误点白本子"
+  },
+  "每日_判存在感1": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "cunzaigan"
+        ],
+        "threshold": 0.7,
+        "order_by": "Score",
+        "roi": [
+          10,
+          95,
+          180,
+          420
+        ]
+      }
+    },
+    "action": {
+      "type": "Click"
+    },
+    "timeout": 3000,
+    "focus": {
+      "Node.PipelineNode.Failed": "⚠️ 补点后仍没认出存在感，再补点一次"
+    },
+    "next": [
+      "每日_领取入口"
+    ],
+    "desc": "首次认不到存在感后的第 1 次补认；命中即点一下存在感标签，切到存在感页",
+    "post_delay": 1500,
+    "on_error": [
+      "每日_判存在感2"
+    ]
+  },
+  "每日_判存在感2": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "cunzaigan"
+        ],
+        "threshold": 0.7,
+        "order_by": "Score",
+        "roi": [
+          10,
+          95,
+          180,
+          420
+        ]
+      }
+    },
+    "action": {
+      "type": "Click"
+    },
+    "timeout": 3000,
+    "focus": {
+      "Node.PipelineNode.Failed": "❌ 补点两次仍认不到存在感，任务失败"
+    },
+    "next": [
+      "每日_领取入口"
+    ],
+    "desc": "第 2 次补认；补认两次都认不到存在感，不再兜底，直接判任务失败",
+    "post_delay": 1500
+  },
+  "每日_领取入口": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 200,
+    "next": [
+      "每日_点一键领取1"
+    ],
+    "desc": "存在感已确认后进入领取；这里不写 on_error，一键领取认不到即任务失败"
+  },
+  "进入游戏_更新门1": {
+    "timeout": 6000,
+    "post_delay": 1000,
+    "next": [
+      "进入游戏_更新判1"
+    ],
+    "on_error": [
+      "进入游戏_等更新完成"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 160,
+        "y": 560
+      }
+    }
+  },
+  "进入游戏_更新判1": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^快给我下$"
+        ],
+        "order_by": "Expected"
+      }
+    },
+    "timeout": 8000,
+    "next": [
+      "进入游戏_更新补点1"
+    ],
+    "on_error": [
+      "进入游戏_等更新完成"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "「快给我下」还在，没点掉",
+      "Node.Recognition.Failed": "「快给我下」已消失，更新按钮点掉了"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 320,
+        "y": 620
+      }
+    }
+  },
+  "进入游戏_更新补点1": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^快给我下$"
+        ],
+        "order_by": "Expected"
+      }
+    },
+    "action": {
+      "type": "Click"
+    },
+    "repeat": 4,
+    "repeat_delay": 500,
+    "post_delay": 2000,
+    "timeout": 10000,
+    "focus": {
+      "Node.PipelineNode.Succeeded": "补点第 1 次"
+    },
+    "next": [
+      "进入游戏_更新门2"
+    ],
+    "on_error": [
+      "进入游戏_更新门2"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 480,
+        "y": 620
+      }
+    }
+  },
+  "进入游戏_更新门2": {
+    "timeout": 6000,
+    "post_delay": 1000,
+    "next": [
+      "进入游戏_更新判2"
+    ],
+    "on_error": [
+      "进入游戏_等更新完成"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 160,
+        "y": 680
+      }
+    }
+  },
+  "进入游戏_更新判2": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^快给我下$"
+        ],
+        "order_by": "Expected"
+      }
+    },
+    "timeout": 8000,
+    "next": [
+      "进入游戏_更新补点2"
+    ],
+    "on_error": [
+      "进入游戏_等更新完成"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "「快给我下」还在，没点掉",
+      "Node.Recognition.Failed": "「快给我下」已消失，更新按钮点掉了"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 320,
+        "y": 680
+      }
+    }
+  },
+  "进入游戏_更新补点2": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^快给我下$"
+        ],
+        "order_by": "Expected"
+      }
+    },
+    "action": {
+      "type": "Click"
+    },
+    "repeat": 4,
+    "repeat_delay": 500,
+    "post_delay": 2000,
+    "timeout": 10000,
+    "focus": {
+      "Node.PipelineNode.Succeeded": "补点第 2 次"
+    },
+    "next": [
+      "进入游戏_更新门3"
+    ],
+    "on_error": [
+      "进入游戏_更新门3"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 480,
+        "y": 740
+      }
+    }
+  },
+  "进入游戏_更新门3": {
+    "timeout": 6000,
+    "post_delay": 1000,
+    "next": [
+      "进入游戏_更新判3"
+    ],
+    "on_error": [
+      "进入游戏_等更新完成"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 160,
+        "y": 740
+      }
+    }
+  },
+  "进入游戏_更新判3": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^快给我下$"
+        ],
+        "order_by": "Expected"
+      }
+    },
+    "timeout": 1500,
+    "next": [
+      "进入游戏_更新放弃"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "补点两轮仍未点掉「快给我下」",
+      "Node.Recognition.Failed": "「快给我下」已消失，更新按钮点掉了"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 320,
+        "y": 800
+      }
+    }
+  },
+  "进入游戏_更新放弃": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^__更新未消除__$"
+        ],
+        "order_by": "Expected"
+      }
+    },
+    "timeout": 1000,
+    "focus": {
+      "Node.Recognition.Failed": "❌ 点了 3 轮「快给我下」仍在，更新任务失败"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 480,
+        "y": 800
+      }
+    }
+  },
+  "国服进入游戏_更新门1": {
+    "timeout": 6000,
+    "post_delay": 1000,
+    "next": [
+      "国服进入游戏_更新判1"
+    ],
+    "on_error": [
+      "国服进入游戏_等更新完成"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 160,
+        "y": 640
+      }
+    }
+  },
+  "国服进入游戏_更新判1": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^快给我下$"
+        ],
+        "order_by": "Expected"
+      }
+    },
+    "timeout": 8000,
+    "next": [
+      "国服进入游戏_更新补点1"
+    ],
+    "on_error": [
+      "国服进入游戏_等更新完成"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "「快给我下」还在，没点掉",
+      "Node.Recognition.Failed": "「快给我下」已消失，更新按钮点掉了"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 320,
+        "y": 700
+      }
+    }
+  },
+  "国服进入游戏_更新补点1": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^快给我下$"
+        ],
+        "order_by": "Expected"
+      }
+    },
+    "action": {
+      "type": "Click"
+    },
+    "repeat": 4,
+    "repeat_delay": 500,
+    "post_delay": 2000,
+    "timeout": 10000,
+    "focus": {
+      "Node.PipelineNode.Succeeded": "补点第 1 次"
+    },
+    "next": [
+      "国服进入游戏_更新门2"
+    ],
+    "on_error": [
+      "国服进入游戏_更新门2"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 480,
+        "y": 700
+      }
+    }
+  },
+  "国服进入游戏_更新门2": {
+    "timeout": 6000,
+    "post_delay": 1000,
+    "next": [
+      "国服进入游戏_更新判2"
+    ],
+    "on_error": [
+      "国服进入游戏_等更新完成"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 160,
+        "y": 760
+      }
+    }
+  },
+  "国服进入游戏_更新判2": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^快给我下$"
+        ],
+        "order_by": "Expected"
+      }
+    },
+    "timeout": 8000,
+    "next": [
+      "国服进入游戏_更新补点2"
+    ],
+    "on_error": [
+      "国服进入游戏_等更新完成"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "「快给我下」还在，没点掉",
+      "Node.Recognition.Failed": "「快给我下」已消失，更新按钮点掉了"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 320,
+        "y": 760
+      }
+    }
+  },
+  "国服进入游戏_更新补点2": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^快给我下$"
+        ],
+        "order_by": "Expected"
+      }
+    },
+    "action": {
+      "type": "Click"
+    },
+    "repeat": 4,
+    "repeat_delay": 500,
+    "post_delay": 2000,
+    "timeout": 10000,
+    "focus": {
+      "Node.PipelineNode.Succeeded": "补点第 2 次"
+    },
+    "next": [
+      "国服进入游戏_更新门3"
+    ],
+    "on_error": [
+      "国服进入游戏_更新门3"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 480,
+        "y": 820
+      }
+    }
+  },
+  "国服进入游戏_更新门3": {
+    "timeout": 6000,
+    "post_delay": 1000,
+    "next": [
+      "国服进入游戏_更新判3"
+    ],
+    "on_error": [
+      "国服进入游戏_等更新完成"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 160,
+        "y": 820
+      }
+    }
+  },
+  "国服进入游戏_更新判3": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^快给我下$"
+        ],
+        "order_by": "Expected"
+      }
+    },
+    "timeout": 1500,
+    "next": [
+      "国服进入游戏_更新放弃"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "补点两轮仍未点掉「快给我下」",
+      "Node.Recognition.Failed": "「快给我下」已消失，更新按钮点掉了"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 320,
+        "y": 880
+      }
+    }
+  },
+  "国服进入游戏_更新放弃": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^__更新未消除__$"
+        ],
+        "order_by": "Expected"
+      }
+    },
+    "timeout": 1000,
+    "focus": {
+      "Node.Recognition.Failed": "❌ 点了 3 轮「快给我下」仍在，更新任务失败"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 480,
+        "y": 880
+      }
+    }
+  },
+  "月常_救救我": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "救救我"
+        ],
+        "order_by": "Expected"
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 2000,
+    "focus": {
+      "Node.PipelineNode.Succeeded": "💀 战斗失败（救救我）：终止任务"
+    },
+    "next": [
+      "月常_救救我_终止"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 10200,
+        "y": 1680
+      }
+    }
+  },
+  "月常_救救我_终止": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^__战斗失败_终止__$"
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1500,
+    "$__mpe_code": {
+      "position": {
+        "x": 10400,
+        "y": 1680
+      }
+    }
+  },
+  "迷域_卡珊判": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "next": [
+      "迷域_事件兜底",
+      "迷域_格_A",
+      "迷域_格_B",
+      "迷域_邻_任意"
+    ],
+    "on_error": [
+      "迷域_没格了"
+    ],
+    "timeout": 800,
+    "rate_limit": 0,
+    "post_delay": 0
+  },
+  "迷域_卡珊拖1": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Swipe",
+      "param": {
+        "begin": [
+          506,
+          205
+        ],
+        "end": [
+          [
+            1086,
+            720
+          ]
+        ],
+        "duration": 385
+      }
+    },
+    "next": [
+      "迷域_卡珊判"
+    ],
+    "on_error": [
+      "迷域_卡珊判"
+    ],
+    "timeout": 3000,
+    "rate_limit": 0,
+    "post_delay": 500,
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🖐 空想迷域·卡珊德拉：拖动第 1/16 段（录制 23.6s，506,205 → 1086,720，0.39s）"
+    },
+    "anchor": {
+      "迷域拖指针": "迷域_卡珊拖2"
+    }
+  },
+  "迷域_卡珊拖2": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Swipe",
+      "param": {
+        "begin": [
+          732,
+          646
+        ],
+        "end": [
+          [
+            682,
+            406
+          ]
+        ],
+        "duration": 1176
+      }
+    },
+    "next": [
+      "迷域_卡珊判"
+    ],
+    "on_error": [
+      "迷域_卡珊判"
+    ],
+    "timeout": 3000,
+    "rate_limit": 0,
+    "post_delay": 500,
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🖐 空想迷域·卡珊德拉：拖动第 2/16 段（录制 36.5s，732,646 → 682,406，1.18s）"
+    },
+    "anchor": {
+      "迷域拖指针": "迷域_卡珊拖3"
+    }
+  },
+  "迷域_卡珊拖3": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Swipe",
+      "param": {
+        "begin": [
+          806,
+          553
+        ],
+        "end": [
+          [
+            740,
+            434
+          ]
+        ],
+        "duration": 472
+      }
+    },
+    "next": [
+      "迷域_卡珊判"
+    ],
+    "on_error": [
+      "迷域_卡珊判"
+    ],
+    "timeout": 3000,
+    "rate_limit": 0,
+    "post_delay": 500,
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🖐 空想迷域·卡珊德拉：拖动第 3/16 段（录制 44.8s，806,553 → 740,434，0.47s）"
+    },
+    "anchor": {
+      "迷域拖指针": "迷域_卡珊拖4"
+    }
+  },
+  "迷域_卡珊拖4": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Swipe",
+      "param": {
+        "begin": [
+          861,
+          592
+        ],
+        "end": [
+          [
+            739,
+            506
+          ]
+        ],
+        "duration": 464
+      }
+    },
+    "next": [
+      "迷域_卡珊判"
+    ],
+    "on_error": [
+      "迷域_卡珊判"
+    ],
+    "timeout": 3000,
+    "rate_limit": 0,
+    "post_delay": 500,
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🖐 空想迷域·卡珊德拉：拖动第 4/16 段（录制 51.9s，861,592 → 739,506，0.46s）"
+    },
+    "anchor": {
+      "迷域拖指针": "迷域_卡珊拖5"
+    }
+  },
+  "迷域_卡珊拖5": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Swipe",
+      "param": {
+        "begin": [
+          960,
+          649
+        ],
+        "end": [
+          [
+            925,
+            598
+          ]
+        ],
+        "duration": 312
+      }
+    },
+    "next": [
+      "迷域_卡珊判"
+    ],
+    "on_error": [
+      "迷域_卡珊判"
+    ],
+    "timeout": 3000,
+    "rate_limit": 0,
+    "post_delay": 500,
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🖐 空想迷域·卡珊德拉：拖动第 5/16 段（录制 76.5s，960,649 → 925,598，0.31s）"
+    },
+    "anchor": {
+      "迷域拖指针": "迷域_卡珊拖6"
+    }
+  },
+  "迷域_卡珊拖6": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Swipe",
+      "param": {
+        "begin": [
+          1111,
+          619
+        ],
+        "end": [
+          [
+            997,
+            529
+          ]
+        ],
+        "duration": 217
+      }
+    },
+    "next": [
+      "迷域_卡珊判"
+    ],
+    "on_error": [
+      "迷域_卡珊判"
+    ],
+    "timeout": 3000,
+    "rate_limit": 0,
+    "post_delay": 500,
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🖐 空想迷域·卡珊德拉：拖动第 6/16 段（录制 86.0s，1111,619 → 997,529，0.22s）"
+    },
+    "anchor": {
+      "迷域拖指针": "迷域_卡珊拖7"
+    }
+  },
+  "迷域_卡珊拖7": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Swipe",
+      "param": {
+        "begin": [
+          782,
+          236
+        ],
+        "end": [
+          [
+            802,
+            424
+          ]
+        ],
+        "duration": 239
+      }
+    },
+    "next": [
+      "迷域_卡珊判"
+    ],
+    "on_error": [
+      "迷域_卡珊判"
+    ],
+    "timeout": 3000,
+    "rate_limit": 0,
+    "post_delay": 500,
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🖐 空想迷域·卡珊德拉：拖动第 7/16 段（录制 90.9s，782,236 → 802,424，0.24s）"
+    },
+    "anchor": {
+      "迷域拖指针": "迷域_卡珊拖8"
+    }
+  },
+  "迷域_卡珊拖8": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Swipe",
+      "param": {
+        "begin": [
+          872,
+          449
+        ],
+        "end": [
+          [
+            923,
+            578
+          ]
+        ],
+        "duration": 311
+      }
+    },
+    "next": [
+      "迷域_卡珊判"
+    ],
+    "on_error": [
+      "迷域_卡珊判"
+    ],
+    "timeout": 3000,
+    "rate_limit": 0,
+    "post_delay": 500,
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🖐 空想迷域·卡珊德拉：拖动第 8/16 段（录制 92.2s，872,449 → 923,578，0.31s）"
+    },
+    "anchor": {
+      "迷域拖指针": "迷域_卡珊拖9"
+    }
+  },
+  "迷域_卡珊拖9": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Swipe",
+      "param": {
+        "begin": [
+          976,
+          394
+        ],
+        "end": [
+          [
+            779,
+            571
+          ]
+        ],
+        "duration": 209
+      }
+    },
+    "next": [
+      "迷域_卡珊判"
+    ],
+    "on_error": [
+      "迷域_卡珊判"
+    ],
+    "timeout": 3000,
+    "rate_limit": 0,
+    "post_delay": 500,
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🖐 空想迷域·卡珊德拉：拖动第 9/16 段（录制 93.2s，976,394 → 779,571，0.21s）"
+    },
+    "anchor": {
+      "迷域拖指针": "迷域_卡珊拖10"
+    }
+  },
+  "迷域_卡珊拖10": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Swipe",
+      "param": {
+        "begin": [
+          891,
+          250
+        ],
+        "end": [
+          [
+            557,
+            673
+          ]
+        ],
+        "duration": 248
+      }
+    },
+    "next": [
+      "迷域_卡珊判"
+    ],
+    "on_error": [
+      "迷域_卡珊判"
+    ],
+    "timeout": 3000,
+    "rate_limit": 0,
+    "post_delay": 500,
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🖐 空想迷域·卡珊德拉：拖动第 10/16 段（录制 111.0s，891,250 → 557,673，0.25s）"
+    },
+    "anchor": {
+      "迷域拖指针": "迷域_卡珊拖11"
+    }
+  },
+  "迷域_卡珊拖11": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Swipe",
+      "param": {
+        "begin": [
+          996,
+          345
+        ],
+        "end": [
+          [
+            718,
+            681
+          ]
+        ],
+        "duration": 240
+      }
+    },
+    "next": [
+      "迷域_卡珊判"
+    ],
+    "on_error": [
+      "迷域_卡珊判"
+    ],
+    "timeout": 3000,
+    "rate_limit": 0,
+    "post_delay": 500,
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🖐 空想迷域·卡珊德拉：拖动第 11/16 段（录制 112.0s，996,345 → 718,681，0.24s）"
+    },
+    "anchor": {
+      "迷域拖指针": "迷域_卡珊拖12"
+    }
+  },
+  "迷域_卡珊拖12": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Swipe",
+      "param": {
+        "begin": [
+          815,
+          657
+        ],
+        "end": [
+          [
+            777,
+            512
+          ]
+        ],
+        "duration": 313
+      }
+    },
+    "next": [
+      "迷域_卡珊判"
+    ],
+    "on_error": [
+      "迷域_卡珊判"
+    ],
+    "timeout": 3000,
+    "rate_limit": 0,
+    "post_delay": 500,
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🖐 空想迷域·卡珊德拉：拖动第 12/16 段（录制 113.2s，815,657 → 777,512，0.31s）"
+    },
+    "anchor": {
+      "迷域拖指针": "迷域_卡珊拖13"
+    }
+  },
+  "迷域_卡珊拖13": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Swipe",
+      "param": {
+        "begin": [
+          995,
+          571
+        ],
+        "end": [
+          [
+            981,
+            492
+          ]
+        ],
+        "duration": 167
+      }
+    },
+    "next": [
+      "迷域_卡珊判"
+    ],
+    "on_error": [
+      "迷域_卡珊判"
+    ],
+    "timeout": 3000,
+    "rate_limit": 0,
+    "post_delay": 500,
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🖐 空想迷域·卡珊德拉：拖动第 13/16 段（录制 128.9s，995,571 → 981,492，0.17s）"
+    },
+    "anchor": {
+      "迷域拖指针": "迷域_卡珊拖14"
+    }
+  },
+  "迷域_卡珊拖14": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Swipe",
+      "param": {
+        "begin": [
+          903,
+          609
+        ],
+        "end": [
+          [
+            874,
+            454
+          ]
+        ],
+        "duration": 240
+      }
+    },
+    "next": [
+      "迷域_卡珊判"
+    ],
+    "on_error": [
+      "迷域_卡珊判"
+    ],
+    "timeout": 3000,
+    "rate_limit": 0,
+    "post_delay": 500,
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🖐 空想迷域·卡珊德拉：拖动第 14/16 段（录制 158.6s，903,609 → 874,454，0.24s）"
+    },
+    "anchor": {
+      "迷域拖指针": "迷域_卡珊拖15"
+    }
+  },
+  "迷域_卡珊拖15": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Swipe",
+      "param": {
+        "begin": [
+          997,
+          546
+        ],
+        "end": [
+          [
+            854,
+            376
+          ]
+        ],
+        "duration": 192
+      }
+    },
+    "next": [
+      "迷域_卡珊判"
+    ],
+    "on_error": [
+      "迷域_卡珊判"
+    ],
+    "timeout": 3000,
+    "rate_limit": 0,
+    "post_delay": 500,
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🖐 空想迷域·卡珊德拉：拖动第 15/16 段（录制 160.8s，997,546 → 854,376，0.19s）"
+    },
+    "anchor": {
+      "迷域拖指针": "迷域_卡珊拖16"
+    }
+  },
+  "迷域_卡珊拖16": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Swipe",
+      "param": {
+        "begin": [
+          1082,
+          602
+        ],
+        "end": [
+          [
+            680,
+            322
+          ]
+        ],
+        "duration": 185
+      }
+    },
+    "next": [
+      "迷域_卡珊判"
+    ],
+    "on_error": [
+      "迷域_卡珊判"
+    ],
+    "timeout": 3000,
+    "rate_limit": 0,
+    "post_delay": 500,
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🖐 空想迷域·卡珊德拉：拖动第 16/16 段（录制 164.8s，1082,602 → 680,322，0.18s）"
+    },
+    "anchor": {
+      "迷域拖指针": "迷域_卡珊拖1"
+    }
+  },
+  "装备整理_跳到A": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1200,
+    "next": [
+      "装备整理_开筛选A"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 0,
+        "y": -120
+      }
+    }
+  },
+  "装备整理_跳到B": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1200,
+    "next": [
+      "装备整理_开筛选B"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 200,
+        "y": -120
+      }
+    }
+  },
+  "装备整理_跳到C": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1200,
+    "next": [
+      "装备整理_开筛选C"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 400,
+        "y": -120
+      }
+    }
+  },
+  "装备整理_跳到D": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1200,
+    "next": [
+      "装备整理_翻清筛选"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 600,
+        "y": -120
+      }
+    }
+  },
+  "装备整理_入口": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          868,
+          53
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 1300,
+    "next": [
+      "装备整理_判仓库入口"
+    ],
+    "on_error": [
+      "装备整理_入口2"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🎒 装备整理：打开装备页"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 0,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_判仓库入口": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^装备仓库$"
+        ],
+        "roi": [
+          900,
+          265,
+          220,
+          60
+        ]
+      }
+    },
+    "action": {
+      "type": "Click"
+    },
+    "timeout": 3000,
+    "post_delay": 1300,
+    "next": [
+      "装备整理_跳到A"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 200,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_入口2": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          868,
+          53
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 1300,
+    "next": [
+      "装备整理_判仓库入口2"
+    ],
+    "on_error": [
+      "装备整理_放弃"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 0,
+        "y": 120
+      }
+    }
+  },
+  "装备整理_判仓库入口2": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^装备仓库$"
+        ],
+        "roi": [
+          900,
+          265,
+          220,
+          60
+        ]
+      }
+    },
+    "action": {
+      "type": "Click"
+    },
+    "timeout": 3000,
+    "post_delay": 1300,
+    "next": [
+      "装备整理_跳到A"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 200,
+        "y": 120
+      }
+    }
+  },
+  "装备整理_放弃": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1200,
+    "next": [
+      "装备整理_未达成"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 400,
+        "y": 120
+      }
+    }
+  },
+  "装备整理_未达成": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^__装备整理未达成__$"
+        ],
+        "roi": [
+          0,
+          0,
+          10,
+          10
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1200,
+    "focus": {
+      "Node.PipelineNode.Failed": "❌ 装备整理：未能完成（进不去仓库或循环超限）"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 600,
+        "y": 120
+      }
+    }
+  },
+  "装备整理_开筛选A": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          894,
+          154
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 1000,
+    "next": [
+      "装备整理_清条件A"
+    ],
+    "on_error": [
+      "装备整理_放弃"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🔎 装备整理：打开筛选"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 200,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_清条件A": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          875,
+          632
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 600,
+    "next": [
+      "装备整理_选未锁定A"
+    ],
+    "on_error": [
+      "装备整理_放弃"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 420,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_选未锁定A": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^未锁定$"
+        ],
+        "roi": [
+          700,
+          324,
+          110,
+          42
+        ]
+      }
+    },
+    "action": {
+      "type": "Click"
+    },
+    "timeout": 2500,
+    "post_delay": 500,
+    "next": [
+      "装备整理_筛确定A"
+    ],
+    "on_error": [
+      "装备整理_放弃"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 640,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_筛确定A": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          1071,
+          632
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 1200,
+    "next": [
+      "装备整理_回顶A"
+    ],
+    "on_error": [
+      "装备整理_放弃"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🔎 装备整理：筛选条件已生效"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 900,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_回顶A": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Swipe",
+      "param": {
+        "begin": [
+          330,
+          280
+        ],
+        "end": [
+          [
+            330,
+            600
+          ]
+        ],
+        "duration": 400,
+        "pressure": 1
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 600,
+    "next": [
+      "装备整理_查列表A"
+    ],
+    "on_error": [
+      "装备整理_查列表A"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 1100,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_查列表A": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 2000,
+    "post_delay": 700,
+    "next": [
+      "装备整理_判空门A"
+    ],
+    "on_error": [
+      "结束"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 3600,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_判空门A": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1800,
+    "next": [
+      "装备整理_判空A"
+    ],
+    "on_error": [
+      "装备整理_下一件门A"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 3800,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_判空A": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "没有符合条件"
+        ],
+        "roi": [
+          520,
+          340,
+          340,
+          50
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1500,
+    "next": [
+      "装备整理_跳到B"
+    ],
+    "on_error": [
+      "装备整理_下一件门A"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "✅ 装备整理：未锁定装备已全部锁定，转入可进化"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 4000,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_下一件门A": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1500,
+    "next": [
+      "装备整理_点第一件A"
+    ],
+    "on_error": [
+      "装备整理_放弃"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 4200,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_点第一件A": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          225,
+          278
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 1100,
+    "next": [
+      "装备整理_判锁A"
+    ],
+    "on_error": [
+      "装备整理_放弃"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🎒 装备整理：打开第 1 件"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 4400,
+        "y": 0
+      }
+    },
+    "max_hit": 600
+  },
+  "装备整理_判锁A": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 2500,
+    "next": [
+      "装备整理_锁灰A"
+    ],
+    "on_error": [
+      "装备整理_进升级A"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 4600,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_锁灰A": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "zhuangbei/lock_grey.png"
+        ],
+        "threshold": 0.85,
+        "roi": [
+          780,
+          208,
+          52,
+          52
+        ],
+        "order_by": "Score"
+      }
+    },
+    "action": {
+      "type": "Click"
+    },
+    "timeout": 2000,
+    "post_delay": 700,
+    "next": [
+      "装备整理_进升级A"
+    ],
+    "on_error": [
+      "装备整理_进升级A"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🔒 装备整理：未锁定 → 已锁定"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 4800,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_进升级A": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          107,
+          310
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 800,
+    "next": [
+      "装备整理_判满级A1"
+    ],
+    "on_error": [
+      "装备整理_升级轮A"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 200,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_判满级A1": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "等级已满"
+        ],
+        "roi": [
+          1120,
+          160,
+          160,
+          36
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1500,
+    "next": [
+      "装备整理_判可进化A"
+    ],
+    "on_error": [
+      "装备整理_升级轮A"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 400,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_升级轮A": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1500,
+    "next": [
+      "装备整理_点一键选择A"
+    ],
+    "on_error": [
+      "装备整理_判开始升级A"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 600,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_点一键选择A": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^一键选择$"
+        ],
+        "roi": [
+          900,
+          618,
+          140,
+          56
+        ]
+      }
+    },
+    "action": {
+      "type": "Click"
+    },
+    "timeout": 1200,
+    "post_delay": 500,
+    "next": [
+      "装备整理_判开始升级A"
+    ],
+    "on_error": [
+      "装备整理_判开始升级A"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 800,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_判开始升级A": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 2600,
+    "next": [
+      "装备整理_点开始升级A"
+    ],
+    "on_error": [
+      "装备整理_返回A"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 1000,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_点开始升级A": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "zhuangbei/btn_start_up.png"
+        ],
+        "threshold": 0.75,
+        "roi": [
+          1060,
+          612,
+          185,
+          64
+        ],
+        "order_by": "Score"
+      }
+    },
+    "action": {
+      "type": "Click"
+    },
+    "timeout": 2500,
+    "post_delay": 300,
+    "next": [
+      "装备整理_连点升级A1"
+    ],
+    "on_error": [
+      "装备整理_返回A"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "⬆ 装备整理：开始升级"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 1200,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_连点升级A1": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          640,
+          580
+        ]
+      }
+    },
+    "timeout": 800,
+    "post_delay": 200,
+    "next": [
+      "装备整理_连点升级A2"
+    ],
+    "on_error": [
+      "装备整理_连点升级A2"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 6200,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_连点升级A2": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          640,
+          580
+        ]
+      }
+    },
+    "timeout": 800,
+    "post_delay": 200,
+    "next": [
+      "装备整理_连点升级A3"
+    ],
+    "on_error": [
+      "装备整理_连点升级A3"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 6400,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_连点升级A3": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          640,
+          580
+        ]
+      }
+    },
+    "timeout": 800,
+    "post_delay": 200,
+    "next": [
+      "装备整理_连点升级A4"
+    ],
+    "on_error": [
+      "装备整理_连点升级A4"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 6600,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_连点升级A4": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          640,
+          580
+        ]
+      }
+    },
+    "timeout": 800,
+    "post_delay": 200,
+    "next": [
+      "装备整理_判返还门A"
+    ],
+    "on_error": [
+      "装备整理_判返还门A"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 6800,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_判返还门A": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1800,
+    "next": [
+      "装备整理_判返还A"
+    ],
+    "on_error": [
+      "装备整理_判满级门A"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 1400,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_判返还A": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "经验返还"
+        ],
+        "roi": [
+          565,
+          218,
+          150,
+          40
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1500,
+    "next": [
+      "装备整理_点确定A"
+    ],
+    "on_error": [
+      "装备整理_判满级门A"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 1600,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_点确定A": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          636,
+          466
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 800,
+    "next": [
+      "装备整理_判满级门A"
+    ],
+    "on_error": [
+      "装备整理_升级轮A"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 1800,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_判满级门A": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1800,
+    "next": [
+      "装备整理_判满级A2"
+    ],
+    "on_error": [
+      "装备整理_升级轮A"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 2000,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_判满级A2": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "等级已满"
+        ],
+        "roi": [
+          1120,
+          160,
+          160,
+          36
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1500,
+    "next": [
+      "装备整理_判可进化A"
+    ],
+    "on_error": [
+      "装备整理_升级轮A"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 2200,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_判可进化A": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1800,
+    "next": [
+      "装备整理_判前往进化A"
+    ],
+    "on_error": [
+      "装备整理_返回A"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 2400,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_判前往进化A": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "前往进化"
+        ],
+        "roi": [
+          950,
+          608,
+          200,
+          66
+        ]
+      }
+    },
+    "action": {
+      "type": "Click"
+    },
+    "timeout": 1500,
+    "post_delay": 900,
+    "next": [
+      "装备整理_判开始进化A"
+    ],
+    "on_error": [
+      "装备整理_返回A"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🧬 装备整理：进入进化页"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 2600,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_判开始进化A": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1500,
+    "next": [
+      "装备整理_点开始进化A"
+    ],
+    "on_error": [
+      "装备整理_返回A"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 2800,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_点开始进化A": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "zhuangbei/btn_start_evo.png"
+        ],
+        "threshold": 0.85,
+        "roi": [
+          985,
+          618,
+          125,
+          50
+        ],
+        "order_by": "Score"
+      }
+    },
+    "action": {
+      "type": "Click"
+    },
+    "timeout": 1500,
+    "post_delay": 300,
+    "next": [
+      "装备整理_连点进化A1"
+    ],
+    "on_error": [
+      "装备整理_返回A"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🧬 装备整理：开始进化"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 3000,
+        "y": 0
+      }
+    },
+    "max_hit": 400
+  },
+  "装备整理_连点进化A1": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          640,
+          580
+        ]
+      }
+    },
+    "timeout": 800,
+    "post_delay": 200,
+    "next": [
+      "装备整理_连点进化A2"
+    ],
+    "on_error": [
+      "装备整理_连点进化A2"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 6200,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_连点进化A2": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          640,
+          580
+        ]
+      }
+    },
+    "timeout": 800,
+    "post_delay": 200,
+    "next": [
+      "装备整理_连点进化A3"
+    ],
+    "on_error": [
+      "装备整理_连点进化A3"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 6400,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_连点进化A3": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          640,
+          580
+        ]
+      }
+    },
+    "timeout": 800,
+    "post_delay": 200,
+    "next": [
+      "装备整理_连点进化A4"
+    ],
+    "on_error": [
+      "装备整理_连点进化A4"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 6600,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_连点进化A4": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          640,
+          580
+        ]
+      }
+    },
+    "timeout": 800,
+    "post_delay": 200,
+    "next": [
+      "装备整理_连点进化A5"
+    ],
+    "on_error": [
+      "装备整理_连点进化A5"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 6800,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_连点进化A5": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          640,
+          580
+        ]
+      }
+    },
+    "timeout": 800,
+    "post_delay": 200,
+    "next": [
+      "装备整理_连点进化A6"
+    ],
+    "on_error": [
+      "装备整理_连点进化A6"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 7000,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_连点进化A6": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          640,
+          580
+        ]
+      }
+    },
+    "timeout": 800,
+    "post_delay": 200,
+    "next": [
+      "装备整理_进化后A"
+    ],
+    "on_error": [
+      "装备整理_进化后A"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 7200,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_进化后A": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 2500,
+    "post_delay": 500,
+    "next": [
+      "装备整理_回升级页A"
+    ],
+    "on_error": [
+      "装备整理_返回A"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 3200,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_回升级页A": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          107,
+          310
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 900,
+    "next": [
+      "装备整理_判满级A1"
+    ],
+    "on_error": [
+      "装备整理_升级轮A"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 3400,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_返回A": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          51,
+          150
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 900,
+    "next": [
+      "装备整理_查列表A"
+    ],
+    "on_error": [
+      "装备整理_放弃"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 3600,
+        "y": 0
+      }
+    }
+  },
+  "装备整理_开筛选B": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          894,
+          154
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 1000,
+    "next": [
+      "装备整理_清条件B"
+    ],
+    "on_error": [
+      "装备整理_兜底B"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🔎 装备整理：打开筛选"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 200,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_清条件B": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          875,
+          632
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 600,
+    "next": [
+      "装备整理_选可进化B"
+    ],
+    "on_error": [
+      "装备整理_兜底B"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 420,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_选可进化B": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^可进化$"
+        ],
+        "roi": [
+          700,
+          516,
+          110,
+          42
+        ]
+      }
+    },
+    "action": {
+      "type": "Click"
+    },
+    "timeout": 2500,
+    "post_delay": 500,
+    "next": [
+      "装备整理_选已锁定B"
+    ],
+    "on_error": [
+      "装备整理_兜底B"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 640,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_选已锁定B": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^已锁定$"
+        ],
+        "roi": [
+          840,
+          324,
+          110,
+          42
+        ]
+      }
+    },
+    "action": {
+      "type": "Click"
+    },
+    "timeout": 2500,
+    "post_delay": 500,
+    "next": [
+      "装备整理_筛确定B"
+    ],
+    "on_error": [
+      "装备整理_兜底B"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 840,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_筛确定B": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          1071,
+          632
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 1200,
+    "next": [
+      "装备整理_回顶B"
+    ],
+    "on_error": [
+      "装备整理_兜底B"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🔎 装备整理：筛选条件已生效"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 900,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_回顶B": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Swipe",
+      "param": {
+        "begin": [
+          330,
+          280
+        ],
+        "end": [
+          [
+            330,
+            600
+          ]
+        ],
+        "duration": 400,
+        "pressure": 1
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 600,
+    "next": [
+      "装备整理_查列表B"
+    ],
+    "on_error": [
+      "装备整理_查列表B"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 1100,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_查列表B": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 2000,
+    "post_delay": 700,
+    "next": [
+      "装备整理_判空门B"
+    ],
+    "on_error": [
+      "装备整理_兜底B"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 3600,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_判空门B": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1800,
+    "next": [
+      "装备整理_判空B"
+    ],
+    "on_error": [
+      "装备整理_下一件门B"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 3800,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_判空B": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "没有符合条件"
+        ],
+        "roi": [
+          520,
+          340,
+          340,
+          50
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1500,
+    "next": [
+      "装备整理_跳到C"
+    ],
+    "on_error": [
+      "装备整理_下一件门B"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "✅ 装备整理：可进化装备已全部处理，开始锁回"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 4000,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_下一件门B": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1500,
+    "next": [
+      "装备整理_点第一件B"
+    ],
+    "on_error": [
+      "装备整理_兜底B"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 4200,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_点第一件B": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          225,
+          278
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 1100,
+    "next": [
+      "装备整理_判详情B"
+    ],
+    "on_error": [
+      "装备整理_兜底B"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🎒 装备整理：处理可进化装备"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 4400,
+        "y": 300
+      }
+    },
+    "max_hit": 600
+  },
+  "装备整理_判详情B": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "[Ll][Vv]"
+        ],
+        "roi": [
+          840,
+          150,
+          150,
+          48
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1500,
+    "next": [
+      "装备整理_解锁B"
+    ],
+    "on_error": [
+      "装备整理_兜底B"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 4600,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_解锁B": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          805,
+          232
+        ]
+      }
+    },
+    "timeout": 1500,
+    "post_delay": 700,
+    "next": [
+      "装备整理_进升级B"
+    ],
+    "on_error": [
+      "装备整理_返回B"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🔓 装备整理：临时解锁（作为已处理标记）"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 4800,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_进升级B": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          107,
+          310
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 800,
+    "next": [
+      "装备整理_判满级B1"
+    ],
+    "on_error": [
+      "装备整理_升级轮B"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 200,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_判满级B1": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "等级已满"
+        ],
+        "roi": [
+          1120,
+          160,
+          160,
+          36
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1500,
+    "next": [
+      "装备整理_判可进化B"
+    ],
+    "on_error": [
+      "装备整理_升级轮B"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 400,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_升级轮B": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1500,
+    "next": [
+      "装备整理_点一键选择B"
+    ],
+    "on_error": [
+      "装备整理_判开始升级B"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 600,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_点一键选择B": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^一键选择$"
+        ],
+        "roi": [
+          900,
+          618,
+          140,
+          56
+        ]
+      }
+    },
+    "action": {
+      "type": "Click"
+    },
+    "timeout": 1200,
+    "post_delay": 500,
+    "next": [
+      "装备整理_判开始升级B"
+    ],
+    "on_error": [
+      "装备整理_判开始升级B"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 800,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_判开始升级B": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 2600,
+    "next": [
+      "装备整理_点开始升级B"
+    ],
+    "on_error": [
+      "装备整理_返回B"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 1000,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_点开始升级B": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "zhuangbei/btn_start_up.png"
+        ],
+        "threshold": 0.75,
+        "roi": [
+          1060,
+          612,
+          185,
+          64
+        ],
+        "order_by": "Score"
+      }
+    },
+    "action": {
+      "type": "Click"
+    },
+    "timeout": 2500,
+    "post_delay": 300,
+    "next": [
+      "装备整理_连点升级B1"
+    ],
+    "on_error": [
+      "装备整理_返回B"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "⬆ 装备整理：开始升级"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 1200,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_连点升级B1": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          640,
+          580
+        ]
+      }
+    },
+    "timeout": 800,
+    "post_delay": 200,
+    "next": [
+      "装备整理_连点升级B2"
+    ],
+    "on_error": [
+      "装备整理_连点升级B2"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 6200,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_连点升级B2": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          640,
+          580
+        ]
+      }
+    },
+    "timeout": 800,
+    "post_delay": 200,
+    "next": [
+      "装备整理_连点升级B3"
+    ],
+    "on_error": [
+      "装备整理_连点升级B3"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 6400,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_连点升级B3": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          640,
+          580
+        ]
+      }
+    },
+    "timeout": 800,
+    "post_delay": 200,
+    "next": [
+      "装备整理_连点升级B4"
+    ],
+    "on_error": [
+      "装备整理_连点升级B4"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 6600,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_连点升级B4": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          640,
+          580
+        ]
+      }
+    },
+    "timeout": 800,
+    "post_delay": 200,
+    "next": [
+      "装备整理_判返还门B"
+    ],
+    "on_error": [
+      "装备整理_判返还门B"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 6800,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_判返还门B": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1800,
+    "next": [
+      "装备整理_判返还B"
+    ],
+    "on_error": [
+      "装备整理_判满级门B"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 1400,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_判返还B": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "经验返还"
+        ],
+        "roi": [
+          565,
+          218,
+          150,
+          40
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1500,
+    "next": [
+      "装备整理_点确定B"
+    ],
+    "on_error": [
+      "装备整理_判满级门B"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 1600,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_点确定B": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          636,
+          466
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 800,
+    "next": [
+      "装备整理_判满级门B"
+    ],
+    "on_error": [
+      "装备整理_升级轮B"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 1800,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_判满级门B": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1800,
+    "next": [
+      "装备整理_判满级B2"
+    ],
+    "on_error": [
+      "装备整理_升级轮B"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 2000,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_判满级B2": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "等级已满"
+        ],
+        "roi": [
+          1120,
+          160,
+          160,
+          36
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1500,
+    "next": [
+      "装备整理_判可进化B"
+    ],
+    "on_error": [
+      "装备整理_升级轮B"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 2200,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_判可进化B": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1800,
+    "next": [
+      "装备整理_判前往进化B"
+    ],
+    "on_error": [
+      "装备整理_返回B"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 2400,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_判前往进化B": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "前往进化"
+        ],
+        "roi": [
+          950,
+          608,
+          200,
+          66
+        ]
+      }
+    },
+    "action": {
+      "type": "Click"
+    },
+    "timeout": 1500,
+    "post_delay": 900,
+    "next": [
+      "装备整理_判开始进化B"
+    ],
+    "on_error": [
+      "装备整理_返回B"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🧬 装备整理：进入进化页"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 2600,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_判开始进化B": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1500,
+    "next": [
+      "装备整理_点开始进化B"
+    ],
+    "on_error": [
+      "装备整理_返回B"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 2800,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_点开始进化B": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "zhuangbei/btn_start_evo.png"
+        ],
+        "threshold": 0.85,
+        "roi": [
+          985,
+          618,
+          125,
+          50
+        ],
+        "order_by": "Score"
+      }
+    },
+    "action": {
+      "type": "Click"
+    },
+    "timeout": 1500,
+    "post_delay": 300,
+    "next": [
+      "装备整理_连点进化B1"
+    ],
+    "on_error": [
+      "装备整理_返回B"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🧬 装备整理：开始进化"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 3000,
+        "y": 300
+      }
+    },
+    "max_hit": 400
+  },
+  "装备整理_连点进化B1": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          640,
+          580
+        ]
+      }
+    },
+    "timeout": 800,
+    "post_delay": 200,
+    "next": [
+      "装备整理_连点进化B2"
+    ],
+    "on_error": [
+      "装备整理_连点进化B2"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 6200,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_连点进化B2": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          640,
+          580
+        ]
+      }
+    },
+    "timeout": 800,
+    "post_delay": 200,
+    "next": [
+      "装备整理_连点进化B3"
+    ],
+    "on_error": [
+      "装备整理_连点进化B3"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 6400,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_连点进化B3": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          640,
+          580
+        ]
+      }
+    },
+    "timeout": 800,
+    "post_delay": 200,
+    "next": [
+      "装备整理_连点进化B4"
+    ],
+    "on_error": [
+      "装备整理_连点进化B4"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 6600,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_连点进化B4": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          640,
+          580
+        ]
+      }
+    },
+    "timeout": 800,
+    "post_delay": 200,
+    "next": [
+      "装备整理_连点进化B5"
+    ],
+    "on_error": [
+      "装备整理_连点进化B5"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 6800,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_连点进化B5": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          640,
+          580
+        ]
+      }
+    },
+    "timeout": 800,
+    "post_delay": 200,
+    "next": [
+      "装备整理_连点进化B6"
+    ],
+    "on_error": [
+      "装备整理_连点进化B6"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 7000,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_连点进化B6": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          640,
+          580
+        ]
+      }
+    },
+    "timeout": 800,
+    "post_delay": 200,
+    "next": [
+      "装备整理_进化后B"
+    ],
+    "on_error": [
+      "装备整理_进化后B"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 7200,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_进化后B": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 2500,
+    "post_delay": 500,
+    "next": [
+      "装备整理_回升级页B"
+    ],
+    "on_error": [
+      "装备整理_返回B"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 3200,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_回升级页B": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          107,
+          310
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 900,
+    "next": [
+      "装备整理_判满级B1"
+    ],
+    "on_error": [
+      "装备整理_升级轮B"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 3400,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_返回B": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          51,
+          150
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 900,
+    "next": [
+      "装备整理_查列表B"
+    ],
+    "on_error": [
+      "装备整理_兜底B"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 3600,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_兜底B": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1500,
+    "next": [
+      "装备整理_判详情门B2"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 5200,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_判详情门B2": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1800,
+    "next": [
+      "装备整理_判详情B2"
+    ],
+    "on_error": [
+      "装备整理_开筛选C"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 5400,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_判详情B2": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "[Ll][Vv]"
+        ],
+        "roi": [
+          840,
+          150,
+          150,
+          48
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1500,
+    "next": [
+      "装备整理_返回B2"
+    ],
+    "on_error": [
+      "装备整理_开筛选C"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 5600,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_返回B2": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          51,
+          150
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 1200,
+    "next": [
+      "装备整理_开筛选C"
+    ],
+    "on_error": [
+      "装备整理_开筛选C"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 5800,
+        "y": 300
+      }
+    }
+  },
+  "装备整理_开筛选C": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          894,
+          154
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 1000,
+    "next": [
+      "装备整理_清条件C"
+    ],
+    "on_error": [
+      "装备整理_兜底C"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🔎 装备整理：打开筛选"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 200,
+        "y": 600
+      }
+    }
+  },
+  "装备整理_清条件C": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          875,
+          632
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 600,
+    "next": [
+      "装备整理_选未锁定C"
+    ],
+    "on_error": [
+      "装备整理_兜底C"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 420,
+        "y": 600
+      }
+    }
+  },
+  "装备整理_选未锁定C": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^未锁定$"
+        ],
+        "roi": [
+          700,
+          324,
+          110,
+          42
+        ]
+      }
+    },
+    "action": {
+      "type": "Click"
+    },
+    "timeout": 2500,
+    "post_delay": 500,
+    "next": [
+      "装备整理_筛确定C"
+    ],
+    "on_error": [
+      "装备整理_兜底C"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 640,
+        "y": 600
+      }
+    }
+  },
+  "装备整理_筛确定C": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          1071,
+          632
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 1200,
+    "next": [
+      "装备整理_回顶C"
+    ],
+    "on_error": [
+      "装备整理_兜底C"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🔎 装备整理：筛选条件已生效"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 900,
+        "y": 600
+      }
+    }
+  },
+  "装备整理_回顶C": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Swipe",
+      "param": {
+        "begin": [
+          330,
+          280
+        ],
+        "end": [
+          [
+            330,
+            600
+          ]
+        ],
+        "duration": 400,
+        "pressure": 1
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 600,
+    "next": [
+      "装备整理_查列表C"
+    ],
+    "on_error": [
+      "装备整理_查列表C"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 1100,
+        "y": 600
+      }
+    }
+  },
+  "装备整理_查列表C": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 2000,
+    "post_delay": 700,
+    "next": [
+      "装备整理_判空门C"
+    ],
+    "on_error": [
+      "装备整理_兜底C"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 3600,
+        "y": 600
+      }
+    }
+  },
+  "装备整理_判空门C": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1800,
+    "next": [
+      "装备整理_判空C"
+    ],
+    "on_error": [
+      "装备整理_下一件门C"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 3800,
+        "y": 600
+      }
+    }
+  },
+  "装备整理_判空C": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "没有符合条件"
+        ],
+        "roi": [
+          520,
+          340,
+          340,
+          50
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1500,
+    "next": [
+      "装备整理_跳到D"
+    ],
+    "on_error": [
+      "装备整理_下一件门C"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "✅ 装备整理：未锁定装备已全部锁回，转入翻页升满"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 4000,
+        "y": 600
+      }
+    }
+  },
+  "装备整理_下一件门C": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1500,
+    "next": [
+      "装备整理_点第一件C"
+    ],
+    "on_error": [
+      "装备整理_兜底C"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 4200,
+        "y": 600
+      }
+    }
+  },
+  "装备整理_点第一件C": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          225,
+          278
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 1100,
+    "next": [
+      "装备整理_判详情C"
+    ],
+    "on_error": [
+      "装备整理_兜底C"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 4400,
+        "y": 600
+      }
+    },
+    "max_hit": 600
+  },
+  "装备整理_判详情C": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "[Ll][Vv]"
+        ],
+        "roi": [
+          840,
+          150,
+          150,
+          48
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1500,
+    "next": [
+      "装备整理_锁定C"
+    ],
+    "on_error": [
+      "装备整理_兜底C"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 4600,
+        "y": 600
+      }
+    }
+  },
+  "装备整理_锁定C": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          805,
+          232
+        ]
+      }
+    },
+    "timeout": 1500,
+    "post_delay": 700,
+    "next": [
+      "装备整理_返回C"
+    ],
+    "on_error": [
+      "装备整理_返回C"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🔒 装备整理：锁回"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 4800,
+        "y": 600
+      }
+    }
+  },
+  "装备整理_返回C": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          51,
+          150
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 1100,
+    "next": [
+      "装备整理_查列表C"
+    ],
+    "on_error": [
+      "装备整理_兜底C"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 5000,
+        "y": 600
+      }
+    }
+  },
+  "装备整理_兜底C": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1500,
+    "next": [
+      "装备整理_判详情门C2"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 5200,
+        "y": 600
+      }
+    }
+  },
+  "装备整理_判详情门C2": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1800,
+    "next": [
+      "装备整理_判详情C2"
+    ],
+    "on_error": [
+      "装备整理_收尾开筛选"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 5400,
+        "y": 600
+      }
+    }
+  },
+  "装备整理_判详情C2": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "[Ll][Vv]"
+        ],
+        "roi": [
+          840,
+          150,
+          150,
+          48
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1500,
+    "next": [
+      "装备整理_返回C2"
+    ],
+    "on_error": [
+      "装备整理_收尾开筛选"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 5600,
+        "y": 600
+      }
+    }
+  },
+  "装备整理_返回C2": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          51,
+          150
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 1200,
+    "next": [
+      "装备整理_收尾开筛选"
+    ],
+    "on_error": [
+      "装备整理_收尾开筛选"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 5800,
+        "y": 600
+      }
+    }
+  },
+  "装备整理_翻清筛选": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          894,
+          154
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 1000,
+    "next": [
+      "装备整理_翻清条件"
+    ],
+    "on_error": [
+      "装备整理_翻找门"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "📖 装备整理：开始翻阅全部装备"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 600,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_翻清条件": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          875,
+          632
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 600,
+    "next": [
+      "装备整理_翻确定"
+    ],
+    "on_error": [
+      "装备整理_翻找门"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 800,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_翻确定": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          1071,
+          632
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 1200,
+    "next": [
+      "装备整理_翻回顶1"
+    ],
+    "on_error": [
+      "装备整理_翻找门"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 1000,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_翻回顶1": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          1257,
+          196
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 300,
+    "next": [
+      "装备整理_翻回顶2"
+    ],
+    "on_error": [
+      "装备整理_翻回顶2"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 1060,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_翻回顶2": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          1257,
+          196
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 300,
+    "next": [
+      "装备整理_翻回顶3"
+    ],
+    "on_error": [
+      "装备整理_翻回顶3"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 1120,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_翻回顶3": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          1257,
+          196
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 300,
+    "next": [
+      "装备整理_翻回顶4"
+    ],
+    "on_error": [
+      "装备整理_翻回顶4"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 1180,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_翻回顶4": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          1257,
+          196
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 300,
+    "next": [
+      "装备整理_翻回顶5"
+    ],
+    "on_error": [
+      "装备整理_翻回顶5"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 1240,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_翻回顶5": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          1257,
+          196
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 300,
+    "next": [
+      "装备整理_翻回顶6"
+    ],
+    "on_error": [
+      "装备整理_翻回顶6"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 1300,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_翻回顶6": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          1257,
+          196
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 300,
+    "next": [
+      "装备整理_翻找门"
+    ],
+    "on_error": [
+      "装备整理_翻找门"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 1360,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_翻找门": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1500,
+    "next": [
+      "装备整理_翻找"
+    ],
+    "on_error": [
+      "装备整理_翻滑动"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 3700,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_翻找": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "等级\\s*\\d"
+        ],
+        "roi": [
+          140,
+          190,
+          1085,
+          530
+        ]
+      }
+    },
+    "action": {
+      "type": "Click"
+    },
+    "timeout": 2200,
+    "post_delay": 1300,
+    "next": [
+      "装备整理_翻判详情门"
+    ],
+    "on_error": [
+      "装备整理_翻滑动"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "📖 装备整理：找到未满级装备"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 0,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_翻判详情门": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1500,
+    "next": [
+      "装备整理_翻判详情"
+    ],
+    "on_error": [
+      "装备整理_翻滑动"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 200,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_翻判详情": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "[Ll][Vv]"
+        ],
+        "roi": [
+          840,
+          150,
+          150,
+          48
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1500,
+    "next": [
+      "装备整理_翻进升级"
+    ],
+    "on_error": [
+      "装备整理_翻滑动"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 400,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_翻进升级": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          107,
+          310
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 800,
+    "next": [
+      "装备整理_翻判满级门1"
+    ],
+    "on_error": [
+      "装备整理_翻返回跳过"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 600,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_翻判满级门1": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1800,
+    "next": [
+      "装备整理_翻判满级1"
+    ],
+    "on_error": [
+      "装备整理_翻升级轮"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 700,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_翻判满级1": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "等级已满"
+        ],
+        "roi": [
+          1120,
+          160,
+          160,
+          36
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1500,
+    "next": [
+      "装备整理_翻返回"
+    ],
+    "on_error": [
+      "装备整理_翻升级轮"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 800,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_翻升级轮": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1500,
+    "next": [
+      "装备整理_翻点一键选择"
+    ],
+    "on_error": [
+      "装备整理_翻判开始升级"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 1000,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_翻点一键选择": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "^一键选择$"
+        ],
+        "roi": [
+          900,
+          618,
+          140,
+          56
+        ]
+      }
+    },
+    "action": {
+      "type": "Click"
+    },
+    "timeout": 1200,
+    "post_delay": 500,
+    "next": [
+      "装备整理_翻判开始升级"
+    ],
+    "on_error": [
+      "装备整理_翻判开始升级"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 1200,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_翻判开始升级": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 2500,
+    "next": [
+      "装备整理_翻点开始升级"
+    ],
+    "on_error": [
+      "装备整理_翻返回跳过"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 1400,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_翻点开始升级": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "zhuangbei/btn_start_up.png"
+        ],
+        "threshold": 0.75,
+        "roi": [
+          1060,
+          612,
+          185,
+          64
+        ],
+        "order_by": "Score"
+      }
+    },
+    "action": {
+      "type": "Click"
+    },
+    "timeout": 2000,
+    "post_delay": 300,
+    "next": [
+      "装备整理_连点升级翻1"
+    ],
+    "on_error": [
+      "装备整理_翻返回跳过"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "⬆ 装备整理：翻页升级"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 1600,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_连点升级翻1": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          640,
+          580
+        ]
+      }
+    },
+    "timeout": 800,
+    "post_delay": 200,
+    "next": [
+      "装备整理_连点升级翻2"
+    ],
+    "on_error": [
+      "装备整理_连点升级翻2"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 6200,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_连点升级翻2": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          640,
+          580
+        ]
+      }
+    },
+    "timeout": 800,
+    "post_delay": 200,
+    "next": [
+      "装备整理_连点升级翻3"
+    ],
+    "on_error": [
+      "装备整理_连点升级翻3"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 6400,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_连点升级翻3": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          640,
+          580
+        ]
+      }
+    },
+    "timeout": 800,
+    "post_delay": 200,
+    "next": [
+      "装备整理_连点升级翻4"
+    ],
+    "on_error": [
+      "装备整理_连点升级翻4"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 6600,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_连点升级翻4": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          640,
+          580
+        ]
+      }
+    },
+    "timeout": 800,
+    "post_delay": 200,
+    "next": [
+      "装备整理_翻判返还门"
+    ],
+    "on_error": [
+      "装备整理_翻判返还门"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 6800,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_翻判返还门": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1800,
+    "next": [
+      "装备整理_翻判返还"
+    ],
+    "on_error": [
+      "装备整理_翻判满级门"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 2000,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_翻判返还": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "经验返还"
+        ],
+        "roi": [
+          565,
+          218,
+          150,
+          40
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1500,
+    "next": [
+      "装备整理_翻点确定"
+    ],
+    "on_error": [
+      "装备整理_翻判满级门"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 2200,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_翻点确定": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          636,
+          466
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 800,
+    "next": [
+      "装备整理_翻判满级门"
+    ],
+    "on_error": [
+      "装备整理_翻升级轮"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 2400,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_翻判满级门": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1800,
+    "next": [
+      "装备整理_翻判满级2"
+    ],
+    "on_error": [
+      "装备整理_翻升级轮"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 2600,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_翻判满级2": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "等级已满"
+        ],
+        "roi": [
+          1120,
+          160,
+          160,
+          36
+        ]
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1500,
+    "next": [
+      "装备整理_翻返回"
+    ],
+    "on_error": [
+      "装备整理_翻升级轮"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 2800,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_翻返回": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          51,
+          150
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 1000,
+    "next": [
+      "装备整理_翻找"
+    ],
+    "on_error": [
+      "装备整理_翻找门"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 3000,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_翻返回跳过": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          51,
+          150
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 1000,
+    "next": [
+      "装备整理_翻滑动"
+    ],
+    "on_error": [
+      "装备整理_翻滑动"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 3200,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_翻滑动": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Swipe",
+      "param": {
+        "begin": [
+          600,
+          650
+        ],
+        "end": [
+          [
+            600,
+            230
+          ]
+        ],
+        "duration": 2000,
+        "pressure": 1
+      }
+    },
+    "timeout": 6000,
+    "post_delay": 600,
+    "next": [
+      "装备整理_翻判底门"
+    ],
+    "on_error": [
+      "装备整理_翻收尾"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 3400,
+        "y": 900
+      }
+    },
+    "max_hit": 90
+  },
+  "装备整理_翻判底门": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1500,
+    "next": [
+      "装备整理_翻判底"
+    ],
+    "on_error": [
+      "装备整理_翻找门"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 3500,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_翻判底": {
+    "recognition": {
+      "type": "ColorMatch",
+      "param": {
+        "method": 40,
+        "lower": [
+          0,
+          0,
+          250
+        ],
+        "upper": [
+          179,
+          40,
+          255
+        ],
+        "count": 150,
+        "connected": false,
+        "roi": [
+          1248,
+          682,
+          20,
+          16
+        ],
+        "order_by": "Area"
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1200,
+    "next": [
+      "装备整理_翻收尾"
+    ],
+    "on_error": [
+      "装备整理_翻找门"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "📖 装备整理：已翻到底，结束翻阅"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 3600,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_翻收尾": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1200,
+    "next": [
+      "装备整理_收尾开筛选"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 3800,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_收尾开筛选": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          894,
+          154
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 900,
+    "next": [
+      "装备整理_收尾清条件"
+    ],
+    "on_error": [
+      "结束"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 3600,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_收尾清条件": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          875,
+          632
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 600,
+    "next": [
+      "装备整理_收尾确定"
+    ],
+    "on_error": [
+      "结束"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 3800,
+        "y": 900
+      }
+    }
+  },
+  "装备整理_收尾确定": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          1071,
+          632
+        ]
+      }
+    },
+    "timeout": 3000,
+    "post_delay": 800,
+    "next": [
+      "结束"
+    ],
+    "on_error": [
+      "结束"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 4000,
+        "y": 900
+      }
+    }
+  },
+  "月常_判空1门": {
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1000,
+    "next": [
+      "月常_判空1快拖"
+    ],
+    "on_error": [
+      "月常_抖动_扫P1"
+    ]
+  },
+  "月常_判空1快拖": {
+    "action": {
+      "type": "Shell",
+      "param": {
+        "cmd": "for i in 1 2 3 4 5 6; do input swipe 985 412 285 412 250; sleep 0.25; done"
+      }
+    },
+    "post_delay": 1200,
+    "timeout": 15000,
+    "next": [
+      "月常_判空1判门"
+    ],
+    "on_error": [
+      "月常_抖动_扫P1"
+    ]
+  },
+  "月常_判空1判门": {
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1000,
+    "next": [
+      "月常_判空1判"
+    ],
+    "on_error": [
+      "月常_点活动返回_集合完"
+    ]
+  },
+  "月常_判空1判": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "yueguanka/2.png",
+          "yueguanka/7_green.png"
+        ],
+        "threshold": [
+          0.68,
+          0.68
+        ],
+        "order_by": "Score"
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 2000,
+    "next": [
+      "月常_判空1回左"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🔒 还有未解锁关卡，回左端清"
+    }
+  },
+  "月常_判空1回左": {
+    "action": {
+      "type": "Shell",
+      "param": {
+        "cmd": "for i in 1 2 3 4 5 6; do input swipe 285 412 985 412 250; sleep 0.25; done"
+      }
+    },
+    "post_delay": 1200,
+    "timeout": 15000,
+    "next": [
+      "月常_抖动_扫P1"
+    ],
+    "on_error": [
+      "月常_抖动_扫P1"
+    ]
+  },
+  "月常_判空2门": {
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1000,
+    "next": [
+      "月常_判空2快拖"
+    ],
+    "on_error": [
+      "月常2_扫P1_入口"
+    ]
+  },
+  "月常_判空2快拖": {
+    "action": {
+      "type": "Shell",
+      "param": {
+        "cmd": "for i in 1 2 3 4 5 6; do input swipe 985 412 285 412 250; sleep 0.25; done"
+      }
+    },
+    "post_delay": 1200,
+    "timeout": 15000,
+    "next": [
+      "月常_判空2判门"
+    ],
+    "on_error": [
+      "月常2_扫P1_入口"
+    ]
+  },
+  "月常_判空2判门": {
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1000,
+    "next": [
+      "月常_判空2判"
+    ],
+    "on_error": [
+      "月常_集合2收尾"
+    ]
+  },
+  "月常_判空2判": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "yueguanka/2.png",
+          "yueguanka/7_green.png"
+        ],
+        "threshold": [
+          0.68,
+          0.68
+        ],
+        "order_by": "Score"
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 2000,
+    "next": [
+      "月常_判空2回左"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🔒 还有未解锁关卡，回左端清"
+    }
+  },
+  "月常_判空2回左": {
+    "action": {
+      "type": "Shell",
+      "param": {
+        "cmd": "for i in 1 2 3 4 5 6; do input swipe 285 412 985 412 250; sleep 0.25; done"
+      }
+    },
+    "post_delay": 1200,
+    "timeout": 15000,
+    "next": [
+      "月常2_扫P1_入口"
+    ],
+    "on_error": [
+      "月常2_扫P1_入口"
+    ]
+  },
+  "月常_预判_点集合1": {
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          433,
+          367,
+          100,
+          100
+        ]
+      }
+    },
+    "post_delay": 2500,
+    "timeout": 6000,
+    "next": [
+      "月常_预判1存"
+    ],
+    "on_error": [
+      "月常_预判1存退门"
+    ]
+  },
+  "月常_预判1快拖": {
+    "action": {
+      "type": "Shell",
+      "param": {
+        "cmd": "for i in 1 2 3 4 5 6; do input swipe 985 412 285 412 250; sleep 0.25; done"
+      }
+    },
+    "post_delay": 1200,
+    "timeout": 15000,
+    "next": [
+      "月常_预判1判门"
+    ],
+    "on_error": [
+      "月常_加成_入口"
+    ]
+  },
+  "月常_预判1判门": {
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1000,
+    "next": [
+      "月常_预判1判"
+    ],
+    "on_error": [
+      "月常_预判1返回B",
+      "月常_结束"
+    ]
+  },
+  "月常_预判1判": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "yueguanka/2.png",
+          "yueguanka/7_green.png"
+        ],
+        "threshold": [
+          0.68,
+          0.68
+        ],
+        "order_by": "Score"
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 2000,
+    "next": [
+      "月常_预判1返回"
+    ],
+    "on_error": [
+      "月常_加成_入口"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🔒 有未解锁关卡，需要打"
+    }
+  },
+  "月常_预判1返回": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "huodongfanhui/11.png"
+        ],
+        "threshold": 0.85,
+        "order_by": "Score"
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "post_delay": 1500,
+    "timeout": 3000,
+    "next": [
+      "月常_加成_入口"
+    ],
+    "on_error": [
+      "月常_加成_入口"
+    ]
+  },
+  "月常_预判1返回B": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "huodongfanhui/11.png"
+        ],
+        "threshold": 0.85,
+        "order_by": "Score"
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "post_delay": 1500,
+    "timeout": 3000,
+    "next": [
+      "月常_预判_点集合2"
+    ],
+    "on_error": [
+      "月常_结束"
+    ]
+  },
+  "月常_预判_点集合2": {
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          833,
+          382,
+          70,
+          70
+        ]
+      }
+    },
+    "post_delay": 2500,
+    "timeout": 6000,
+    "next": [
+      "月常_预判2存"
+    ],
+    "on_error": [
+      "月常_预判2存退门"
+    ]
+  },
+  "月常_预判2快拖": {
+    "action": {
+      "type": "Shell",
+      "param": {
+        "cmd": "for i in 1 2 3 4 5 6; do input swipe 985 412 285 412 250; sleep 0.25; done"
+      }
+    },
+    "post_delay": 1200,
+    "timeout": 15000,
+    "next": [
+      "月常_预判2判门"
+    ],
+    "on_error": [
+      "月常_退出_入口"
+    ]
+  },
+  "月常_预判2判门": {
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 1000,
+    "next": [
+      "月常_预判2判"
+    ],
+    "on_error": [
+      "月常_预判2返回B",
+      "月常_退出_入口"
+    ]
+  },
+  "月常_预判2判": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "yueguanka/2.png",
+          "yueguanka/7_green.png"
+        ],
+        "threshold": [
+          0.68,
+          0.68
+        ],
+        "order_by": "Score"
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 2000,
+    "next": [
+      "月常_预判2返回"
+    ],
+    "on_error": [
+      "月常_加成_入口"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🔒 有未解锁关卡，需要打"
+    }
+  },
+  "月常_预判2返回": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "huodongfanhui/11.png"
+        ],
+        "threshold": 0.85,
+        "order_by": "Score"
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "post_delay": 1500,
+    "timeout": 3000,
+    "next": [
+      "月常_加成_入口"
+    ],
+    "on_error": [
+      "月常_加成_入口"
+    ]
+  },
+  "月常_预判2返回B": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "huodongfanhui/11.png"
+        ],
+        "threshold": 0.85,
+        "order_by": "Score"
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "post_delay": 1500,
+    "timeout": 3000,
+    "next": [
+      "月常_退出_入口"
+    ],
+    "on_error": [
+      "月常_退出_入口"
+    ]
+  },
+  "月常_预判1存": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "yueguanka"
+        ],
+        "threshold": 0.82,
+        "order_by": "Score"
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 2500,
+    "next": [
+      "月常_预判1快拖"
+    ],
+    "on_error": [
+      "月常_预判1存退门"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🎯 集合1 有关卡，继续判未解锁"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 12200,
+        "y": 300
+      }
+    }
+  },
+  "月常_预判1存退门": {
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 800,
+    "next": [
+      "月常_预判1已在页"
+    ],
+    "on_error": [
+      "月常_预判1重试"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 12400,
+        "y": 300
+      }
+    }
+  },
+  "月常_预判1已在页": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "huodongfanhui/11.png"
+        ],
+        "threshold": 0.85,
+        "order_by": "Score"
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 2000,
+    "next": [
+      "月常_预判1快拖"
+    ],
+    "on_error": [
+      "月常_预判1重试"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "📄 集合1 已在关卡列表，直接判锁"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 12600,
+        "y": 300
+      }
+    }
+  },
+  "月常_预判1重试": {
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          433,
+          367,
+          100,
+          100
+        ]
+      }
+    },
+    "post_delay": 2500,
+    "timeout": 6000,
+    "next": [
+      "月常_预判1存2"
+    ],
+    "on_error": [
+      "月常_预判1未开启"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🔁 集合1 第一屏没关卡，重点一次"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 12800,
+        "y": 300
+      }
+    }
+  },
+  "月常_预判1存2": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "yueguanka"
+        ],
+        "threshold": 0.82,
+        "order_by": "Score"
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 2500,
+    "next": [
+      "月常_预判1快拖"
+    ],
+    "on_error": [
+      "月常_预判1未开启"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🎯 集合1 重点后认到关卡"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 13000,
+        "y": 300
+      }
+    }
+  },
+  "月常_预判1未开启": {
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 800,
+    "focus": {
+      "Node.PipelineNode.Succeeded": "⚠️ 集合1 活动未开启（点两次都没关卡）→ 跳过"
+    },
+    "next": [
+      "月常_预判_点集合2"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 13200,
+        "y": 300
+      }
+    }
+  },
+  "月常_预判2存": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "yueguanka"
+        ],
+        "threshold": 0.82,
+        "order_by": "Score"
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 2500,
+    "next": [
+      "月常_预判2快拖"
+    ],
+    "on_error": [
+      "月常_预判2存退门"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🎯 集合2 有关卡，继续判未解锁"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 12200,
+        "y": 600
+      }
+    }
+  },
+  "月常_预判2存退门": {
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 800,
+    "next": [
+      "月常_预判2已在页"
+    ],
+    "on_error": [
+      "月常_预判2重试"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 12400,
+        "y": 600
+      }
+    }
+  },
+  "月常_预判2已在页": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "huodongfanhui/11.png"
+        ],
+        "threshold": 0.85,
+        "order_by": "Score"
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 2000,
+    "next": [
+      "月常_预判2快拖"
+    ],
+    "on_error": [
+      "月常_预判2重试"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "📄 集合2 已在关卡列表，直接判锁"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 12600,
+        "y": 600
+      }
+    }
+  },
+  "月常_预判2重试": {
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          833,
+          382,
+          70,
+          70
+        ]
+      }
+    },
+    "post_delay": 2500,
+    "timeout": 6000,
+    "next": [
+      "月常_预判2存2"
+    ],
+    "on_error": [
+      "月常_预判2未开启"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🔁 集合2 第一屏没关卡，重点一次"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 12800,
+        "y": 600
+      }
+    }
+  },
+  "月常_预判2存2": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "yueguanka"
+        ],
+        "threshold": 0.82,
+        "order_by": "Score"
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 2500,
+    "next": [
+      "月常_预判2快拖"
+    ],
+    "on_error": [
+      "月常_预判2未开启"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🎯 集合2 重点后认到关卡"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 13000,
+        "y": 600
+      }
+    }
+  },
+  "月常_预判2未开启": {
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 800,
+    "focus": {
+      "Node.PipelineNode.Succeeded": "⚠️ 集合2 活动未开启（点两次都没关卡）→ 跳过"
+    },
+    "next": [
+      "月常_退出_入口"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 13200,
+        "y": 600
+      }
+    }
+  },
+  "月常_清残_P1_0": {
+    "action": {
+      "type": "TouchUp",
+      "param": {
+        "contact": 0
+      }
+    },
+    "pre_delay": 0,
+    "post_delay": 30,
+    "timeout": 1000,
+    "next": [
+      "月常_清残_P1_1"
+    ],
+    "on_error": [
+      "月常_清残_P1_1"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 13400,
+        "y": 0
+      }
+    }
+  },
+  "月常_清残_P1_1": {
+    "action": {
+      "type": "TouchUp",
+      "param": {
+        "contact": 1
+      }
+    },
+    "pre_delay": 0,
+    "post_delay": 30,
+    "timeout": 1000,
+    "next": [
+      "月常_清残_P1_2"
+    ],
+    "on_error": [
+      "月常_清残_P1_2"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 13600,
+        "y": 0
+      }
+    }
+  },
+  "月常_清残_P1_2": {
+    "action": {
+      "type": "TouchUp",
+      "param": {
+        "contact": 2
+      }
+    },
+    "pre_delay": 0,
+    "post_delay": 30,
+    "timeout": 1000,
+    "next": [
+      "月常_扫P1",
+      "月常_扫P1b"
+    ],
+    "on_error": [
+      "月常_抖动_扫P2"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 13800,
+        "y": 0
+      }
+    }
+  },
+  "月常_清残_P2_0": {
+    "action": {
+      "type": "TouchUp",
+      "param": {
+        "contact": 0
+      }
+    },
+    "pre_delay": 0,
+    "post_delay": 30,
+    "timeout": 1000,
+    "next": [
+      "月常_清残_P2_1"
+    ],
+    "on_error": [
+      "月常_清残_P2_1"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 13400,
+        "y": 300
+      }
+    }
+  },
+  "月常_清残_P2_1": {
+    "action": {
+      "type": "TouchUp",
+      "param": {
+        "contact": 1
+      }
+    },
+    "pre_delay": 0,
+    "post_delay": 30,
+    "timeout": 1000,
+    "next": [
+      "月常_清残_P2_2"
+    ],
+    "on_error": [
+      "月常_清残_P2_2"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 13600,
+        "y": 300
+      }
+    }
+  },
+  "月常_清残_P2_2": {
+    "action": {
+      "type": "TouchUp",
+      "param": {
+        "contact": 2
+      }
+    },
+    "pre_delay": 0,
+    "post_delay": 30,
+    "timeout": 1000,
+    "next": [
+      "月常_扫P2"
+    ],
+    "on_error": [
+      "月常_拖右",
+      "月常_点活动返回_集合完",
+      "月常_结束"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 13800,
+        "y": 300
+      }
+    }
+  },
+  "月常2_清残_P1_0": {
+    "action": {
+      "type": "TouchUp",
+      "param": {
+        "contact": 0
+      }
+    },
+    "pre_delay": 0,
+    "post_delay": 30,
+    "timeout": 1000,
+    "next": [
+      "月常2_清残_P1_1"
+    ],
+    "on_error": [
+      "月常2_清残_P1_1"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 13400,
+        "y": 600
+      }
+    }
+  },
+  "月常2_清残_P1_1": {
+    "action": {
+      "type": "TouchUp",
+      "param": {
+        "contact": 1
+      }
+    },
+    "pre_delay": 0,
+    "post_delay": 30,
+    "timeout": 1000,
+    "next": [
+      "月常2_清残_P1_2"
+    ],
+    "on_error": [
+      "月常2_清残_P1_2"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 13600,
+        "y": 600
+      }
+    }
+  },
+  "月常2_清残_P1_2": {
+    "action": {
+      "type": "TouchUp",
+      "param": {
+        "contact": 2
+      }
+    },
+    "pre_delay": 0,
+    "post_delay": 30,
+    "timeout": 1000,
+    "next": [
+      "月常2_扫P1",
+      "月常2_扫P1b"
+    ],
+    "on_error": [
+      "月常2_扫P2_入口"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 13800,
+        "y": 600
+      }
+    }
+  },
+  "月常2_清残_P2_0": {
+    "action": {
+      "type": "TouchUp",
+      "param": {
+        "contact": 0
+      }
+    },
+    "pre_delay": 0,
+    "post_delay": 30,
+    "timeout": 1000,
+    "next": [
+      "月常2_清残_P2_1"
+    ],
+    "on_error": [
+      "月常2_清残_P2_1"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 13400,
+        "y": 900
+      }
+    }
+  },
+  "月常2_清残_P2_1": {
+    "action": {
+      "type": "TouchUp",
+      "param": {
+        "contact": 1
+      }
+    },
+    "pre_delay": 0,
+    "post_delay": 30,
+    "timeout": 1000,
+    "next": [
+      "月常2_清残_P2_2"
+    ],
+    "on_error": [
+      "月常2_清残_P2_2"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 13600,
+        "y": 900
+      }
+    }
+  },
+  "月常2_清残_P2_2": {
+    "action": {
+      "type": "TouchUp",
+      "param": {
+        "contact": 2
+      }
+    },
+    "pre_delay": 0,
+    "post_delay": 30,
+    "timeout": 1000,
+    "next": [
+      "月常2_扫P2"
+    ],
+    "on_error": [
+      "月常2_拖右",
+      "月常_点活动返回_集合完2",
+      "月常_结束"
+    ],
+    "$__mpe_code": {
+      "position": {
+        "x": 13800,
+        "y": 900
+      }
+    }
+  },
+  "塔15_兜底回首页": {
+    "recognition": {
+      "type": "DirectHit"
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 2000,
+    "next": [
+      "塔15_回首页"
+    ],
+    "on_error": [
+      "结束"
     ]
   }
 }
