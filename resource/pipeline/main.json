@@ -1332,18 +1332,32 @@
   },
   "关卡选择链_判断bonus": {
     "recognition": {
-      "type": "OCR",
+      "type": "Or",
       "param": {
-        "roi": [
-          0,
-          100,
-          1280,
-          520
-        ],
-        "expected": [
-          ".*B[O0]NUS.*"
-        ],
-        "order_by": "Expected"
+        "any_of": [
+          {
+            "recognition": "TemplateMatch",
+            "template": [
+              "bonus"
+            ],
+            "threshold": 0.85,
+            "green_mask": true,
+            "order_by": "Score"
+          },
+          {
+            "recognition": "OCR",
+            "expected": [
+              ".*B[O0]NUS.*"
+            ],
+            "order_by": "Expected",
+            "roi": [
+              0,
+              100,
+              1280,
+              520
+            ]
+          }
+        ]
       }
     },
     "action": {
@@ -1374,22 +1388,37 @@
     },
     "focus": {
       "Node.PipelineNode.Succeeded": "进入关卡"
-    }
+    },
+    "desc": "BONUS 有两种画法：老活动是白字（OCR 能读），新活动是橙色描边压在火焰背景上（整屏 OCR 读不出来，实测 score=0）。所以先用 green_mask 模板只比字母形状，认不到再退回整屏 OCR。模板不带 roi，标签出现在哪都能搜到。"
   },
   "关卡选择链_补体力后判断bonus": {
     "recognition": {
-      "type": "OCR",
+      "type": "Or",
       "param": {
-        "roi": [
-          0,
-          100,
-          1280,
-          520
-        ],
-        "expected": [
-          ".*B[O0]NUS.*"
-        ],
-        "order_by": "Expected"
+        "any_of": [
+          {
+            "recognition": "TemplateMatch",
+            "template": [
+              "bonus"
+            ],
+            "threshold": 0.85,
+            "green_mask": true,
+            "order_by": "Score"
+          },
+          {
+            "recognition": "OCR",
+            "expected": [
+              ".*B[O0]NUS.*"
+            ],
+            "order_by": "Expected",
+            "roi": [
+              0,
+              100,
+              1280,
+              520
+            ]
+          }
+        ]
       }
     },
     "action": {
@@ -1420,7 +1449,8 @@
     },
     "focus": {
       "Node.PipelineNode.Succeeded": "进入关卡"
-    }
+    },
+    "desc": "BONUS 有两种画法：老活动是白字（OCR 能读），新活动是橙色描边压在火焰背景上（整屏 OCR 读不出来，实测 score=0）。所以先用 green_mask 模板只比字母形状，认不到再退回整屏 OCR。模板不带 roi，标签出现在哪都能搜到。"
   },
   "日常_选助战好友": {
     "recognition": {
