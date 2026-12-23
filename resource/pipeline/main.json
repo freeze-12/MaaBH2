@@ -42,7 +42,8 @@
         "x": 621,
         "y": 617
       }
-    }
+    },
+    "max_hit": 10
   },
   "领取": {
     "max_hit": 5,
@@ -121,7 +122,8 @@
         "x": 267,
         "y": 1400
       }
-    }
+    },
+    "max_hit": 10
   },
   "清弹窗_点确定": {
     "recognition": {
@@ -145,7 +147,8 @@
         "x": 267,
         "y": 1630
       }
-    }
+    },
+    "max_hit": 10
   },
   "进入主界面": {
     "next": [
@@ -1409,7 +1412,7 @@
       "生日弹窗"
     ],
     "on_error": [
-      "首页"
+      "清弹窗_结尾入口"
     ],
     "$__mpe_code": {
       "position": {
@@ -3678,7 +3681,7 @@
       "type": "TemplateMatch",
       "param": {
         "template": [
-          "zhujiemian"
+          "shouye/1.png"
         ],
         "threshold": 0.7,
         "order_by": "Score",
@@ -3686,7 +3689,7 @@
       }
     },
     "focus": {
-      "Node.PipelineNode.Succeeded": "✅ 检测主界面通过：已确认停留在主界面，任务正常结束"
+      "Node.PipelineNode.Succeeded": "✅ 检测主界面通过：已确认停在首页"
     },
     "$__mpe_code": {
       "position": {
@@ -6097,9 +6100,6 @@
     "on_error": [
       "亲密_失败_没进编辑装备"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "已在装备菜单，直接点「编辑装备」"
-    },
     "desc": "幂等分支：已经在装备菜单页（比如上一次跑完停在这里）。",
     "$__mpe_code": {
       "position": {
@@ -6138,9 +6138,6 @@
     "on_error": [
       "亲密_失败_没进装备页"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "已点顶部「装备」"
-    },
     "desc": "从主界面点顶部「装备」进入装备菜单（抄 装备链_点装备）。",
     "$__mpe_code": {
       "position": {
@@ -6179,9 +6176,6 @@
     "on_error": [
       "亲密_失败_没进编辑装备"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "已点「编辑装备」"
-    },
     "desc": "点装备菜单里的「编辑装备」（抄 装备链_点编辑装备）。",
     "$__mpe_code": {
       "position": {
@@ -6220,9 +6214,6 @@
     "on_error": [
       "亲密_失败_没打开切换面板"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "已点「切换」，开始找预设套装"
-    },
     "desc": "点右上「切换」打开套装列表，后面接亲密套专用扫描链（亲密套_*）",
     "$__mpe_code": {
       "position": {
@@ -6234,9 +6225,6 @@
   "亲密_结束": {
     "action": {
       "type": "DoNothing"
-    },
-    "focus": {
-      "Node.PipelineNode.Succeeded": "✅ 已切到预设套装，停在装备界面，本任务结束"
     },
     "desc": "终结点：无 next，任务在这里成功结束。",
     "$__mpe_code": {
@@ -6367,9 +6355,6 @@
       "亲密_页1",
       "亲密_重按1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格（衣服）：已长按，打开这一格的装备详情"
-    },
     "desc": "第1格（衣服）：长按格子进详情——这样读到的一定是这一格装着的装备，不用在列表里猜。"
   },
   "亲密_判满1": {
@@ -6410,9 +6395,6 @@
     "next": [
       "亲密_格1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：亲密度已满（X==Y），退回装备界面准备换"
-    },
     "desc": "OCR 读到「X/Y」且 X==Y 才算满（0/0、50/50、99/99 都算满）。命中就点返回，回装备界面。"
   },
   "亲密_跳过1": {
@@ -6438,7 +6420,7 @@
       "亲密_按2"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：亲密度没满，不用换，跳下一格"
+      "Node.PipelineNode.Succeeded": "第1格（衣服）：亲密度没满，跳过"
     },
     "desc": "没满就不动它，退回装备界面继续下一格。"
   },
@@ -6480,10 +6462,6 @@
     "next": [
       "亲密_筛1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：已打开装备列表",
-      "Node.PipelineNode.Failed": "❌ 没找到「总负重」：当前不在装备界面（A01-亲密套），换装没法继续"
-    },
     "desc": "先用 OCR 确认「总负重」在，说明还在装备界面，再点这一格打开列表。",
     "on_error": [
       "亲密_再回1"
@@ -6522,10 +6500,6 @@
     "next": [
       "亲密_清1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：筛选面板已打开",
-      "Node.PipelineNode.Failed": "❌ 点了格子但没进装备列表：界面卡住或被弹窗挡住了"
-    },
     "desc": "确认在列表页后打开筛选面板（点 OCR 找到的坐标，不写死，因为面板高度随类别变）。"
   },
   "亲密_清1": {
@@ -6553,9 +6527,6 @@
     "next": [
       "亲密_未1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：已清除筛选条件"
-    },
     "desc": "先清空条件，否则同类装备上一格的「未满」还留着，再点会变成取消选中。"
   },
   "亲密_未1": {
@@ -6582,10 +6553,7 @@
     "post_delay": 500,
     "next": [
       "亲密_定1"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：已选「亲密度未满」"
-    }
+    ]
   },
   "亲密_定1": {
     "recognition": {
@@ -6615,9 +6583,6 @@
       "亲密_有11",
       "亲密_空1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：筛选已生效"
-    },
     "desc": "确定后列表只剩亲密度未满的装备。",
     "timeout": 6000
   },
@@ -6654,9 +6619,6 @@
     "next": [
       "亲密_核1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：原来那件满了，已换成未满的"
-    },
     "desc": "详情页底部有「选择」= 这件没装在这一格，换上它；点完自动回装备界面。"
   },
   "亲密_按2": {
@@ -6684,9 +6646,6 @@
       "亲密_页2",
       "亲密_重按2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格（武器）：已长按，打开这一格的装备详情"
-    },
     "desc": "第2格（武器）：长按格子进详情——这样读到的一定是这一格装着的装备，不用在列表里猜。"
   },
   "亲密_判满2": {
@@ -6727,9 +6686,6 @@
     "next": [
       "亲密_格2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：亲密度已满（X==Y），退回装备界面准备换"
-    },
     "desc": "OCR 读到「X/Y」且 X==Y 才算满（0/0、50/50、99/99 都算满）。命中就点返回，回装备界面。"
   },
   "亲密_跳过2": {
@@ -6755,7 +6711,7 @@
       "亲密_按3"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：亲密度没满，不用换，跳下一格"
+      "Node.PipelineNode.Succeeded": "第2格（武器）：亲密度没满，跳过"
     },
     "desc": "没满就不动它，退回装备界面继续下一格。"
   },
@@ -6797,10 +6753,6 @@
     "next": [
       "亲密_筛2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：已打开装备列表",
-      "Node.PipelineNode.Failed": "❌ 没找到「总负重」：当前不在装备界面（A01-亲密套），换装没法继续"
-    },
     "desc": "先用 OCR 确认「总负重」在，说明还在装备界面，再点这一格打开列表。",
     "on_error": [
       "亲密_再回2"
@@ -6839,10 +6791,6 @@
     "next": [
       "亲密_清2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：筛选面板已打开",
-      "Node.PipelineNode.Failed": "❌ 点了格子但没进装备列表：界面卡住或被弹窗挡住了"
-    },
     "desc": "确认在列表页后打开筛选面板（点 OCR 找到的坐标，不写死，因为面板高度随类别变）。"
   },
   "亲密_清2": {
@@ -6870,9 +6818,6 @@
     "next": [
       "亲密_未2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：已清除筛选条件"
-    },
     "desc": "先清空条件，否则同类装备上一格的「未满」还留着，再点会变成取消选中。"
   },
   "亲密_未2": {
@@ -6899,10 +6844,7 @@
     "post_delay": 500,
     "next": [
       "亲密_定2"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：已选「亲密度未满」"
-    }
+    ]
   },
   "亲密_定2": {
     "recognition": {
@@ -6932,9 +6874,6 @@
       "亲密_有12",
       "亲密_空2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：筛选已生效"
-    },
     "desc": "确定后列表只剩亲密度未满的装备。",
     "timeout": 6000
   },
@@ -6971,9 +6910,6 @@
     "next": [
       "亲密_核2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：原来那件满了，已换成未满的"
-    },
     "desc": "详情页底部有「选择」= 这件没装在这一格，换上它；点完自动回装备界面。"
   },
   "亲密_按3": {
@@ -7001,9 +6937,6 @@
       "亲密_页3",
       "亲密_重按3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格（武器）：已长按，打开这一格的装备详情"
-    },
     "desc": "第3格（武器）：长按格子进详情——这样读到的一定是这一格装着的装备，不用在列表里猜。"
   },
   "亲密_判满3": {
@@ -7044,9 +6977,6 @@
     "next": [
       "亲密_格3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：亲密度已满（X==Y），退回装备界面准备换"
-    },
     "desc": "OCR 读到「X/Y」且 X==Y 才算满（0/0、50/50、99/99 都算满）。命中就点返回，回装备界面。"
   },
   "亲密_跳过3": {
@@ -7072,7 +7002,7 @@
       "亲密_按4"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：亲密度没满，不用换，跳下一格"
+      "Node.PipelineNode.Succeeded": "第3格（武器）：亲密度没满，跳过"
     },
     "desc": "没满就不动它，退回装备界面继续下一格。"
   },
@@ -7114,10 +7044,6 @@
     "next": [
       "亲密_筛3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：已打开装备列表",
-      "Node.PipelineNode.Failed": "❌ 没找到「总负重」：当前不在装备界面（A01-亲密套），换装没法继续"
-    },
     "desc": "先用 OCR 确认「总负重」在，说明还在装备界面，再点这一格打开列表。",
     "on_error": [
       "亲密_再回3"
@@ -7156,10 +7082,6 @@
     "next": [
       "亲密_清3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：筛选面板已打开",
-      "Node.PipelineNode.Failed": "❌ 点了格子但没进装备列表：界面卡住或被弹窗挡住了"
-    },
     "desc": "确认在列表页后打开筛选面板（点 OCR 找到的坐标，不写死，因为面板高度随类别变）。"
   },
   "亲密_清3": {
@@ -7187,9 +7109,6 @@
     "next": [
       "亲密_未3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：已清除筛选条件"
-    },
     "desc": "先清空条件，否则同类装备上一格的「未满」还留着，再点会变成取消选中。"
   },
   "亲密_未3": {
@@ -7216,10 +7135,7 @@
     "post_delay": 500,
     "next": [
       "亲密_定3"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：已选「亲密度未满」"
-    }
+    ]
   },
   "亲密_定3": {
     "recognition": {
@@ -7249,9 +7165,6 @@
       "亲密_有13",
       "亲密_空3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：筛选已生效"
-    },
     "desc": "确定后列表只剩亲密度未满的装备。",
     "timeout": 6000
   },
@@ -7288,9 +7201,6 @@
     "next": [
       "亲密_核3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：原来那件满了，已换成未满的"
-    },
     "desc": "详情页底部有「选择」= 这件没装在这一格，换上它；点完自动回装备界面。"
   },
   "亲密_按4": {
@@ -7318,9 +7228,6 @@
       "亲密_页4",
       "亲密_重按4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格（武器）：已长按，打开这一格的装备详情"
-    },
     "desc": "第4格（武器）：长按格子进详情——这样读到的一定是这一格装着的装备，不用在列表里猜。"
   },
   "亲密_判满4": {
@@ -7361,9 +7268,6 @@
     "next": [
       "亲密_格4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：亲密度已满（X==Y），退回装备界面准备换"
-    },
     "desc": "OCR 读到「X/Y」且 X==Y 才算满（0/0、50/50、99/99 都算满）。命中就点返回，回装备界面。"
   },
   "亲密_跳过4": {
@@ -7389,7 +7293,7 @@
       "亲密_按5"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：亲密度没满，不用换，跳下一格"
+      "Node.PipelineNode.Succeeded": "第4格（武器）：亲密度没满，跳过"
     },
     "desc": "没满就不动它，退回装备界面继续下一格。"
   },
@@ -7431,10 +7335,6 @@
     "next": [
       "亲密_筛4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：已打开装备列表",
-      "Node.PipelineNode.Failed": "❌ 没找到「总负重」：当前不在装备界面（A01-亲密套），换装没法继续"
-    },
     "desc": "先用 OCR 确认「总负重」在，说明还在装备界面，再点这一格打开列表。",
     "on_error": [
       "亲密_再回4"
@@ -7473,10 +7373,6 @@
     "next": [
       "亲密_清4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：筛选面板已打开",
-      "Node.PipelineNode.Failed": "❌ 点了格子但没进装备列表：界面卡住或被弹窗挡住了"
-    },
     "desc": "确认在列表页后打开筛选面板（点 OCR 找到的坐标，不写死，因为面板高度随类别变）。"
   },
   "亲密_清4": {
@@ -7504,9 +7400,6 @@
     "next": [
       "亲密_未4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：已清除筛选条件"
-    },
     "desc": "先清空条件，否则同类装备上一格的「未满」还留着，再点会变成取消选中。"
   },
   "亲密_未4": {
@@ -7533,10 +7426,7 @@
     "post_delay": 500,
     "next": [
       "亲密_定4"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：已选「亲密度未满」"
-    }
+    ]
   },
   "亲密_定4": {
     "recognition": {
@@ -7566,9 +7456,6 @@
       "亲密_有14",
       "亲密_空4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：筛选已生效"
-    },
     "desc": "确定后列表只剩亲密度未满的装备。",
     "timeout": 6000
   },
@@ -7605,9 +7492,6 @@
     "next": [
       "亲密_核4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：原来那件满了，已换成未满的"
-    },
     "desc": "详情页底部有「选择」= 这件没装在这一格，换上它；点完自动回装备界面。"
   },
   "亲密_按5": {
@@ -7635,9 +7519,6 @@
       "亲密_页5",
       "亲密_重按5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格（使魔）：已长按，打开这一格的装备详情"
-    },
     "desc": "第5格（使魔）：长按格子进详情——这样读到的一定是这一格装着的装备，不用在列表里猜。"
   },
   "亲密_判满5": {
@@ -7678,9 +7559,6 @@
     "next": [
       "亲密_格5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：亲密度已满（X==Y），退回装备界面准备换"
-    },
     "desc": "OCR 读到「X/Y」且 X==Y 才算满（0/0、50/50、99/99 都算满）。命中就点返回，回装备界面。"
   },
   "亲密_跳过5": {
@@ -7706,7 +7584,7 @@
       "亲密_按6"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：亲密度没满，不用换，跳下一格"
+      "Node.PipelineNode.Succeeded": "第5格（使魔）：亲密度没满，跳过"
     },
     "desc": "没满就不动它，退回装备界面继续下一格。"
   },
@@ -7748,10 +7626,6 @@
     "next": [
       "亲密_筛5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：已打开装备列表",
-      "Node.PipelineNode.Failed": "❌ 没找到「总负重」：当前不在装备界面（A01-亲密套），换装没法继续"
-    },
     "desc": "先用 OCR 确认「总负重」在，说明还在装备界面，再点这一格打开列表。",
     "on_error": [
       "亲密_再回5"
@@ -7790,10 +7664,6 @@
     "next": [
       "亲密_清5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：筛选面板已打开",
-      "Node.PipelineNode.Failed": "❌ 点了格子但没进装备列表：界面卡住或被弹窗挡住了"
-    },
     "desc": "确认在列表页后打开筛选面板（点 OCR 找到的坐标，不写死，因为面板高度随类别变）。"
   },
   "亲密_清5": {
@@ -7821,9 +7691,6 @@
     "next": [
       "亲密_未5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：已清除筛选条件"
-    },
     "desc": "先清空条件，否则同类装备上一格的「未满」还留着，再点会变成取消选中。"
   },
   "亲密_未5": {
@@ -7850,10 +7717,7 @@
     "post_delay": 500,
     "next": [
       "亲密_定5"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：已选「亲密度未满」"
-    }
+    ]
   },
   "亲密_定5": {
     "recognition": {
@@ -7883,9 +7747,6 @@
       "亲密_有15",
       "亲密_空5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：筛选已生效"
-    },
     "desc": "确定后列表只剩亲密度未满的装备。",
     "timeout": 6000
   },
@@ -7922,9 +7783,6 @@
     "next": [
       "亲密_核5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：原来那件满了，已换成未满的"
-    },
     "desc": "详情页底部有「选择」= 这件没装在这一格，换上它；点完自动回装备界面。"
   },
   "亲密_按6": {
@@ -7952,9 +7810,6 @@
       "亲密_页6",
       "亲密_重按6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格（徽章）：已长按，打开这一格的装备详情"
-    },
     "desc": "第6格（徽章）：长按格子进详情——这样读到的一定是这一格装着的装备，不用在列表里猜。"
   },
   "亲密_判满6": {
@@ -7995,9 +7850,6 @@
     "next": [
       "亲密_格6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：亲密度已满（X==Y），退回装备界面准备换"
-    },
     "desc": "OCR 读到「X/Y」且 X==Y 才算满（0/0、50/50、99/99 都算满）。命中就点返回，回装备界面。"
   },
   "亲密_跳过6": {
@@ -8023,7 +7875,7 @@
       "亲密_按7"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：亲密度没满，不用换，跳下一格"
+      "Node.PipelineNode.Succeeded": "第6格（徽章）：亲密度没满，跳过"
     },
     "desc": "没满就不动它，退回装备界面继续下一格。"
   },
@@ -8065,10 +7917,6 @@
     "next": [
       "亲密_筛6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：已打开装备列表",
-      "Node.PipelineNode.Failed": "❌ 没找到「总负重」：当前不在装备界面（A01-亲密套），换装没法继续"
-    },
     "desc": "先用 OCR 确认「总负重」在，说明还在装备界面，再点这一格打开列表。",
     "on_error": [
       "亲密_再回6"
@@ -8107,10 +7955,6 @@
     "next": [
       "亲密_清6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：筛选面板已打开",
-      "Node.PipelineNode.Failed": "❌ 点了格子但没进装备列表：界面卡住或被弹窗挡住了"
-    },
     "desc": "确认在列表页后打开筛选面板（点 OCR 找到的坐标，不写死，因为面板高度随类别变）。"
   },
   "亲密_清6": {
@@ -8138,9 +7982,6 @@
     "next": [
       "亲密_未6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：已清除筛选条件"
-    },
     "desc": "先清空条件，否则同类装备上一格的「未满」还留着，再点会变成取消选中。"
   },
   "亲密_未6": {
@@ -8167,10 +8008,7 @@
     "post_delay": 500,
     "next": [
       "亲密_定6"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：已选「亲密度未满」"
-    }
+    ]
   },
   "亲密_定6": {
     "recognition": {
@@ -8200,9 +8038,6 @@
       "亲密_有16",
       "亲密_空6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：筛选已生效"
-    },
     "desc": "确定后列表只剩亲密度未满的装备。",
     "timeout": 6000
   },
@@ -8239,9 +8074,6 @@
     "next": [
       "亲密_核6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：原来那件满了，已换成未满的"
-    },
     "desc": "详情页底部有「选择」= 这件没装在这一格，换上它；点完自动回装备界面。"
   },
   "亲密_按7": {
@@ -8269,9 +8101,6 @@
       "亲密_页7",
       "亲密_重按7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格（徽章）：已长按，打开这一格的装备详情"
-    },
     "desc": "第7格（徽章）：长按格子进详情——这样读到的一定是这一格装着的装备，不用在列表里猜。"
   },
   "亲密_判满7": {
@@ -8312,9 +8141,6 @@
     "next": [
       "亲密_格7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：亲密度已满（X==Y），退回装备界面准备换"
-    },
     "desc": "OCR 读到「X/Y」且 X==Y 才算满（0/0、50/50、99/99 都算满）。命中就点返回，回装备界面。"
   },
   "亲密_跳过7": {
@@ -8340,7 +8166,7 @@
       "亲密_按8"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：亲密度没满，不用换，跳下一格"
+      "Node.PipelineNode.Succeeded": "第7格（徽章）：亲密度没满，跳过"
     },
     "desc": "没满就不动它，退回装备界面继续下一格。"
   },
@@ -8382,10 +8208,6 @@
     "next": [
       "亲密_筛7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：已打开装备列表",
-      "Node.PipelineNode.Failed": "❌ 没找到「总负重」：当前不在装备界面（A01-亲密套），换装没法继续"
-    },
     "desc": "先用 OCR 确认「总负重」在，说明还在装备界面，再点这一格打开列表。",
     "on_error": [
       "亲密_再回7"
@@ -8424,10 +8246,6 @@
     "next": [
       "亲密_清7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：筛选面板已打开",
-      "Node.PipelineNode.Failed": "❌ 点了格子但没进装备列表：界面卡住或被弹窗挡住了"
-    },
     "desc": "确认在列表页后打开筛选面板（点 OCR 找到的坐标，不写死，因为面板高度随类别变）。"
   },
   "亲密_清7": {
@@ -8455,9 +8273,6 @@
     "next": [
       "亲密_未7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：已清除筛选条件"
-    },
     "desc": "先清空条件，否则同类装备上一格的「未满」还留着，再点会变成取消选中。"
   },
   "亲密_未7": {
@@ -8484,10 +8299,7 @@
     "post_delay": 500,
     "next": [
       "亲密_定7"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：已选「亲密度未满」"
-    }
+    ]
   },
   "亲密_定7": {
     "recognition": {
@@ -8517,9 +8329,6 @@
       "亲密_有17",
       "亲密_空7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：筛选已生效"
-    },
     "desc": "确定后列表只剩亲密度未满的装备。",
     "timeout": 6000
   },
@@ -8556,9 +8365,6 @@
     "next": [
       "亲密_核7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：原来那件满了，已换成未满的"
-    },
     "desc": "详情页底部有「选择」= 这件没装在这一格，换上它；点完自动回装备界面。"
   },
   "亲密_按8": {
@@ -8586,9 +8392,6 @@
       "亲密_页8",
       "亲密_重按8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格（徽章）：已长按，打开这一格的装备详情"
-    },
     "desc": "第8格（徽章）：长按格子进详情——这样读到的一定是这一格装着的装备，不用在列表里猜。"
   },
   "亲密_判满8": {
@@ -8629,9 +8432,6 @@
     "next": [
       "亲密_格8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：亲密度已满（X==Y），退回装备界面准备换"
-    },
     "desc": "OCR 读到「X/Y」且 X==Y 才算满（0/0、50/50、99/99 都算满）。命中就点返回，回装备界面。"
   },
   "亲密_跳过8": {
@@ -8657,7 +8457,7 @@
       "亲密_尾1"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：亲密度没满，不用换，跳下一格"
+      "Node.PipelineNode.Succeeded": "第8格（徽章）：亲密度没满，跳过"
     },
     "desc": "没满就不动它，退回装备界面继续下一格。"
   },
@@ -8699,10 +8499,6 @@
     "next": [
       "亲密_筛8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：已打开装备列表",
-      "Node.PipelineNode.Failed": "❌ 没找到「总负重」：当前不在装备界面（A01-亲密套），换装没法继续"
-    },
     "desc": "先用 OCR 确认「总负重」在，说明还在装备界面，再点这一格打开列表。",
     "on_error": [
       "亲密_再回8"
@@ -8741,10 +8537,6 @@
     "next": [
       "亲密_清8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：筛选面板已打开",
-      "Node.PipelineNode.Failed": "❌ 点了格子但没进装备列表：界面卡住或被弹窗挡住了"
-    },
     "desc": "确认在列表页后打开筛选面板（点 OCR 找到的坐标，不写死，因为面板高度随类别变）。"
   },
   "亲密_清8": {
@@ -8772,9 +8564,6 @@
     "next": [
       "亲密_未8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：已清除筛选条件"
-    },
     "desc": "先清空条件，否则同类装备上一格的「未满」还留着，再点会变成取消选中。"
   },
   "亲密_未8": {
@@ -8801,10 +8590,7 @@
     "post_delay": 500,
     "next": [
       "亲密_定8"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：已选「亲密度未满」"
-    }
+    ]
   },
   "亲密_定8": {
     "recognition": {
@@ -8834,9 +8620,6 @@
       "亲密_有18",
       "亲密_空8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：筛选已生效"
-    },
     "desc": "确定后列表只剩亲密度未满的装备。",
     "timeout": 6000
   },
@@ -8873,17 +8656,11 @@
     "next": [
       "亲密_核8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：原来那件满了，已换成未满的"
-    },
     "desc": "详情页底部有「选择」= 这件没装在这一格，换上它；点完自动回装备界面。"
   },
   "亲密_完成": {
     "action": {
       "type": "DoNothing"
-    },
-    "focus": {
-      "Node.PipelineNode.Succeeded": "✅ 8 格检查完毕：亲密度满的已换成未满的，开始收尾"
     },
     "desc": "8 格都检查过，接着点首页并检测主界面（和其他任务同一套收尾链）。",
     "next": [
@@ -87946,17 +87723,20 @@
     },
     "timeout": 2000,
     "focus": {
-      "Node.PipelineNode.Succeeded": "💀 战斗失败（救救我）：终止任务"
+      "Node.PipelineNode.Succeeded": "💀 战斗失败（救救我）：退出关卡"
     },
     "next": [
-      "月常_救救我_终止"
+      "月常_败退_入口"
     ],
     "$__mpe_code": {
       "position": {
         "x": 10200,
         "y": 1680
       }
-    }
+    },
+    "on_error": [
+      "月常_败退_入口"
+    ]
   },
   "月常_救救我_终止": {
     "recognition": {
@@ -93590,9 +93370,6 @@
     "on_error": [
       "亲密_完成"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "收尾：打开这一类装备的列表"
-    },
     "desc": "收尾：从装备界面点开一个格子，进列表好清筛选条件。"
   },
   "亲密_尾2": {
@@ -93630,10 +93407,7 @@
     ],
     "on_error": [
       "亲密_完成"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "收尾：筛选面板已打开"
-    }
+    ]
   },
   "亲密_尾3": {
     "recognition": {
@@ -93663,10 +93437,7 @@
     ],
     "on_error": [
       "亲密_尾4"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "收尾：已清除筛选条件"
-    }
+    ]
   },
   "亲密_尾4": {
     "recognition": {
@@ -93696,10 +93467,7 @@
     ],
     "on_error": [
       "亲密_尾5"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "收尾：确定，关掉筛选面板"
-    }
+    ]
   },
   "亲密_尾5": {
     "action": {
@@ -93723,10 +93491,7 @@
     "timeout": 40000,
     "next": [
       "亲密_尾武1"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "收尾：退回装备界面"
-    }
+    ]
   },
   "亲密_页1": {
     "recognition": {
@@ -93755,9 +93520,6 @@
     "on_error": [
       "亲密_重按1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：已在详情页 初次"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_重按1": {
@@ -93785,9 +93547,6 @@
       "亲密_页21",
       "亲密_格1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：补长按一次"
-    },
     "desc": "第一次长按没进详情，再按一次。如果还是进不去（格子是空的），直接点格子打开装备列表去装一件。",
     "on_error": [
       "亲密_越1"
@@ -93820,9 +93579,6 @@
     "on_error": [
       "亲密_跳过1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：已在详情页 补按"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_再回1": {
@@ -93847,10 +93603,7 @@
     "timeout": 40000,
     "next": [
       "亲密_格21"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：多退一层再试"
-    }
+    ]
   },
   "亲密_格21": {
     "recognition": {
@@ -93893,9 +93646,6 @@
     "on_error": [
       "亲密_跳过1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：补退后打开了列表"
-    },
     "desc": "退一层后如果看到「总负重」就是回到装备界面了，再点格子。"
   },
   "亲密_核1": {
@@ -93923,9 +93673,6 @@
       "亲密_核页1",
       "亲密_核重1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：换完再看一眼亲密度"
-    },
     "desc": "换装后复核：重新长按这一格，确认亲密度真的不再是满的。"
   },
   "亲密_核页1": {
@@ -93955,9 +93702,6 @@
     "on_error": [
       "亲密_核重1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：已在详情页 复核"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_核重1": {
@@ -93983,10 +93727,7 @@
     "timeout": 40000,
     "next": [
       "亲密_核页21"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：复核补长按一次"
-    }
+    ]
   },
   "亲密_核页21": {
     "recognition": {
@@ -94015,9 +93756,6 @@
     "on_error": [
       "亲密_核败1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：已在详情页 复核补按"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_判核满1": {
@@ -94058,9 +93796,6 @@
     "next": [
       "亲密_核败1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：复核还是满的"
-    },
     "desc": "复核仍读到 X==Y = 这次没换上。"
   },
   "亲密_核过1": {
@@ -94085,17 +93820,14 @@
     "timeout": 40000,
     "next": [
       "亲密_核成1"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：亲密度已不满，换装生效"
-    }
+    ]
   },
   "亲密_核成1": {
     "action": {
       "type": "DoNothing"
     },
     "focus": {
-      "Node.PipelineNode.Succeeded": "✅ 第1格：已换上亲密度未满的装备"
+      "Node.PipelineNode.Succeeded": "第1格（衣服）：亲密度已满 → 已换成未满装备"
     },
     "next": [
       "亲密_按2"
@@ -94107,7 +93839,7 @@
       "type": "DoNothing"
     },
     "focus": {
-      "Node.PipelineNode.Failed": "❌ 第1格：点了选择但亲密度还是满的，这一格没换上"
+      "Node.PipelineNode.Succeeded": "第1格（衣服）：亲密度已满，但没换成未满装备"
     },
     "next": [
       "亲密_按2"
@@ -94141,9 +93873,6 @@
     "on_error": [
       "亲密_重按2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：已在详情页 初次"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_重按2": {
@@ -94171,9 +93900,6 @@
       "亲密_页22",
       "亲密_格2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：补长按一次"
-    },
     "desc": "第一次长按没进详情，再按一次。如果还是进不去（格子是空的），直接点格子打开装备列表去装一件。",
     "on_error": [
       "亲密_越2"
@@ -94206,9 +93932,6 @@
     "on_error": [
       "亲密_跳过2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：已在详情页 补按"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_再回2": {
@@ -94233,10 +93956,7 @@
     "timeout": 40000,
     "next": [
       "亲密_格22"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：多退一层再试"
-    }
+    ]
   },
   "亲密_格22": {
     "recognition": {
@@ -94279,9 +93999,6 @@
     "on_error": [
       "亲密_跳过2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：补退后打开了列表"
-    },
     "desc": "退一层后如果看到「总负重」就是回到装备界面了，再点格子。"
   },
   "亲密_核2": {
@@ -94309,9 +94026,6 @@
       "亲密_核页2",
       "亲密_核重2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：换完再看一眼亲密度"
-    },
     "desc": "换装后复核：重新长按这一格，确认亲密度真的不再是满的。"
   },
   "亲密_核页2": {
@@ -94341,9 +94055,6 @@
     "on_error": [
       "亲密_核重2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：已在详情页 复核"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_核重2": {
@@ -94369,10 +94080,7 @@
     "timeout": 40000,
     "next": [
       "亲密_核页22"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：复核补长按一次"
-    }
+    ]
   },
   "亲密_核页22": {
     "recognition": {
@@ -94401,9 +94109,6 @@
     "on_error": [
       "亲密_核败2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：已在详情页 复核补按"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_判核满2": {
@@ -94444,9 +94149,6 @@
     "next": [
       "亲密_核败2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：复核还是满的"
-    },
     "desc": "复核仍读到 X==Y = 这次没换上。"
   },
   "亲密_核过2": {
@@ -94471,17 +94173,14 @@
     "timeout": 40000,
     "next": [
       "亲密_核成2"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：亲密度已不满，换装生效"
-    }
+    ]
   },
   "亲密_核成2": {
     "action": {
       "type": "DoNothing"
     },
     "focus": {
-      "Node.PipelineNode.Succeeded": "✅ 第2格：已换上亲密度未满的装备"
+      "Node.PipelineNode.Succeeded": "第2格（武器）：亲密度已满 → 已换成未满装备"
     },
     "next": [
       "亲密_按3"
@@ -94493,7 +94192,7 @@
       "type": "DoNothing"
     },
     "focus": {
-      "Node.PipelineNode.Failed": "❌ 第2格：点了选择但亲密度还是满的，这一格没换上"
+      "Node.PipelineNode.Succeeded": "第2格（武器）：亲密度已满，但没换成未满装备"
     },
     "next": [
       "亲密_按3"
@@ -94527,9 +94226,6 @@
     "on_error": [
       "亲密_重按3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：已在详情页 初次"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_重按3": {
@@ -94557,9 +94253,6 @@
       "亲密_页23",
       "亲密_格3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：补长按一次"
-    },
     "desc": "第一次长按没进详情，再按一次。如果还是进不去（格子是空的），直接点格子打开装备列表去装一件。",
     "on_error": [
       "亲密_越3"
@@ -94592,9 +94285,6 @@
     "on_error": [
       "亲密_跳过3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：已在详情页 补按"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_再回3": {
@@ -94619,10 +94309,7 @@
     "timeout": 40000,
     "next": [
       "亲密_格23"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：多退一层再试"
-    }
+    ]
   },
   "亲密_格23": {
     "recognition": {
@@ -94665,9 +94352,6 @@
     "on_error": [
       "亲密_跳过3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：补退后打开了列表"
-    },
     "desc": "退一层后如果看到「总负重」就是回到装备界面了，再点格子。"
   },
   "亲密_核3": {
@@ -94695,9 +94379,6 @@
       "亲密_核页3",
       "亲密_核重3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：换完再看一眼亲密度"
-    },
     "desc": "换装后复核：重新长按这一格，确认亲密度真的不再是满的。"
   },
   "亲密_核页3": {
@@ -94727,9 +94408,6 @@
     "on_error": [
       "亲密_核重3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：已在详情页 复核"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_核重3": {
@@ -94755,10 +94433,7 @@
     "timeout": 40000,
     "next": [
       "亲密_核页23"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：复核补长按一次"
-    }
+    ]
   },
   "亲密_核页23": {
     "recognition": {
@@ -94787,9 +94462,6 @@
     "on_error": [
       "亲密_核败3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：已在详情页 复核补按"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_判核满3": {
@@ -94830,9 +94502,6 @@
     "next": [
       "亲密_核败3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：复核还是满的"
-    },
     "desc": "复核仍读到 X==Y = 这次没换上。"
   },
   "亲密_核过3": {
@@ -94857,17 +94526,14 @@
     "timeout": 40000,
     "next": [
       "亲密_核成3"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：亲密度已不满，换装生效"
-    }
+    ]
   },
   "亲密_核成3": {
     "action": {
       "type": "DoNothing"
     },
     "focus": {
-      "Node.PipelineNode.Succeeded": "✅ 第3格：已换上亲密度未满的装备"
+      "Node.PipelineNode.Succeeded": "第3格（武器）：亲密度已满 → 已换成未满装备"
     },
     "next": [
       "亲密_按4"
@@ -94879,7 +94545,7 @@
       "type": "DoNothing"
     },
     "focus": {
-      "Node.PipelineNode.Failed": "❌ 第3格：点了选择但亲密度还是满的，这一格没换上"
+      "Node.PipelineNode.Succeeded": "第3格（武器）：亲密度已满，但没换成未满装备"
     },
     "next": [
       "亲密_按4"
@@ -94913,9 +94579,6 @@
     "on_error": [
       "亲密_重按4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：已在详情页 初次"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_重按4": {
@@ -94943,9 +94606,6 @@
       "亲密_页24",
       "亲密_格4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：补长按一次"
-    },
     "desc": "第一次长按没进详情，再按一次。如果还是进不去（格子是空的），直接点格子打开装备列表去装一件。",
     "on_error": [
       "亲密_越4"
@@ -94978,9 +94638,6 @@
     "on_error": [
       "亲密_跳过4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：已在详情页 补按"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_再回4": {
@@ -95005,10 +94662,7 @@
     "timeout": 40000,
     "next": [
       "亲密_格24"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：多退一层再试"
-    }
+    ]
   },
   "亲密_格24": {
     "recognition": {
@@ -95051,9 +94705,6 @@
     "on_error": [
       "亲密_跳过4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：补退后打开了列表"
-    },
     "desc": "退一层后如果看到「总负重」就是回到装备界面了，再点格子。"
   },
   "亲密_核4": {
@@ -95081,9 +94732,6 @@
       "亲密_核页4",
       "亲密_核重4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：换完再看一眼亲密度"
-    },
     "desc": "换装后复核：重新长按这一格，确认亲密度真的不再是满的。"
   },
   "亲密_核页4": {
@@ -95113,9 +94761,6 @@
     "on_error": [
       "亲密_核重4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：已在详情页 复核"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_核重4": {
@@ -95141,10 +94786,7 @@
     "timeout": 40000,
     "next": [
       "亲密_核页24"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：复核补长按一次"
-    }
+    ]
   },
   "亲密_核页24": {
     "recognition": {
@@ -95173,9 +94815,6 @@
     "on_error": [
       "亲密_核败4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：已在详情页 复核补按"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_判核满4": {
@@ -95216,9 +94855,6 @@
     "next": [
       "亲密_核败4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：复核还是满的"
-    },
     "desc": "复核仍读到 X==Y = 这次没换上。"
   },
   "亲密_核过4": {
@@ -95243,17 +94879,14 @@
     "timeout": 40000,
     "next": [
       "亲密_核成4"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：亲密度已不满，换装生效"
-    }
+    ]
   },
   "亲密_核成4": {
     "action": {
       "type": "DoNothing"
     },
     "focus": {
-      "Node.PipelineNode.Succeeded": "✅ 第4格：已换上亲密度未满的装备"
+      "Node.PipelineNode.Succeeded": "第4格（武器）：亲密度已满 → 已换成未满装备"
     },
     "next": [
       "亲密_按5"
@@ -95265,7 +94898,7 @@
       "type": "DoNothing"
     },
     "focus": {
-      "Node.PipelineNode.Failed": "❌ 第4格：点了选择但亲密度还是满的，这一格没换上"
+      "Node.PipelineNode.Succeeded": "第4格（武器）：亲密度已满，但没换成未满装备"
     },
     "next": [
       "亲密_按5"
@@ -95299,9 +94932,6 @@
     "on_error": [
       "亲密_重按5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：已在详情页 初次"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_重按5": {
@@ -95329,9 +94959,6 @@
       "亲密_页25",
       "亲密_格5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：补长按一次"
-    },
     "desc": "第一次长按没进详情，再按一次。如果还是进不去（格子是空的），直接点格子打开装备列表去装一件。",
     "on_error": [
       "亲密_越5"
@@ -95364,9 +94991,6 @@
     "on_error": [
       "亲密_跳过5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：已在详情页 补按"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_再回5": {
@@ -95391,10 +95015,7 @@
     "timeout": 40000,
     "next": [
       "亲密_格25"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：多退一层再试"
-    }
+    ]
   },
   "亲密_格25": {
     "recognition": {
@@ -95437,9 +95058,6 @@
     "on_error": [
       "亲密_跳过5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：补退后打开了列表"
-    },
     "desc": "退一层后如果看到「总负重」就是回到装备界面了，再点格子。"
   },
   "亲密_核5": {
@@ -95467,9 +95085,6 @@
       "亲密_核页5",
       "亲密_核重5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：换完再看一眼亲密度"
-    },
     "desc": "换装后复核：重新长按这一格，确认亲密度真的不再是满的。"
   },
   "亲密_核页5": {
@@ -95499,9 +95114,6 @@
     "on_error": [
       "亲密_核重5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：已在详情页 复核"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_核重5": {
@@ -95527,10 +95139,7 @@
     "timeout": 40000,
     "next": [
       "亲密_核页25"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：复核补长按一次"
-    }
+    ]
   },
   "亲密_核页25": {
     "recognition": {
@@ -95559,9 +95168,6 @@
     "on_error": [
       "亲密_核败5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：已在详情页 复核补按"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_判核满5": {
@@ -95602,9 +95208,6 @@
     "next": [
       "亲密_核败5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：复核还是满的"
-    },
     "desc": "复核仍读到 X==Y = 这次没换上。"
   },
   "亲密_核过5": {
@@ -95629,17 +95232,14 @@
     "timeout": 40000,
     "next": [
       "亲密_核成5"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：亲密度已不满，换装生效"
-    }
+    ]
   },
   "亲密_核成5": {
     "action": {
       "type": "DoNothing"
     },
     "focus": {
-      "Node.PipelineNode.Succeeded": "✅ 第5格：已换上亲密度未满的装备"
+      "Node.PipelineNode.Succeeded": "第5格（使魔）：亲密度已满 → 已换成未满装备"
     },
     "next": [
       "亲密_按6"
@@ -95651,7 +95251,7 @@
       "type": "DoNothing"
     },
     "focus": {
-      "Node.PipelineNode.Failed": "❌ 第5格：点了选择但亲密度还是满的，这一格没换上"
+      "Node.PipelineNode.Succeeded": "第5格（使魔）：亲密度已满，但没换成未满装备"
     },
     "next": [
       "亲密_按6"
@@ -95685,9 +95285,6 @@
     "on_error": [
       "亲密_重按6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：已在详情页 初次"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_重按6": {
@@ -95715,9 +95312,6 @@
       "亲密_页26",
       "亲密_格6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：补长按一次"
-    },
     "desc": "第一次长按没进详情，再按一次。如果还是进不去（格子是空的），直接点格子打开装备列表去装一件。",
     "on_error": [
       "亲密_越6"
@@ -95750,9 +95344,6 @@
     "on_error": [
       "亲密_跳过6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：已在详情页 补按"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_再回6": {
@@ -95777,10 +95368,7 @@
     "timeout": 40000,
     "next": [
       "亲密_格26"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：多退一层再试"
-    }
+    ]
   },
   "亲密_格26": {
     "recognition": {
@@ -95823,9 +95411,6 @@
     "on_error": [
       "亲密_跳过6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：补退后打开了列表"
-    },
     "desc": "退一层后如果看到「总负重」就是回到装备界面了，再点格子。"
   },
   "亲密_核6": {
@@ -95853,9 +95438,6 @@
       "亲密_核页6",
       "亲密_核重6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：换完再看一眼亲密度"
-    },
     "desc": "换装后复核：重新长按这一格，确认亲密度真的不再是满的。"
   },
   "亲密_核页6": {
@@ -95885,9 +95467,6 @@
     "on_error": [
       "亲密_核重6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：已在详情页 复核"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_核重6": {
@@ -95913,10 +95492,7 @@
     "timeout": 40000,
     "next": [
       "亲密_核页26"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：复核补长按一次"
-    }
+    ]
   },
   "亲密_核页26": {
     "recognition": {
@@ -95945,9 +95521,6 @@
     "on_error": [
       "亲密_核败6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：已在详情页 复核补按"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_判核满6": {
@@ -95988,9 +95561,6 @@
     "next": [
       "亲密_核败6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：复核还是满的"
-    },
     "desc": "复核仍读到 X==Y = 这次没换上。"
   },
   "亲密_核过6": {
@@ -96015,17 +95585,14 @@
     "timeout": 40000,
     "next": [
       "亲密_核成6"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：亲密度已不满，换装生效"
-    }
+    ]
   },
   "亲密_核成6": {
     "action": {
       "type": "DoNothing"
     },
     "focus": {
-      "Node.PipelineNode.Succeeded": "✅ 第6格：已换上亲密度未满的装备"
+      "Node.PipelineNode.Succeeded": "第6格（徽章）：亲密度已满 → 已换成未满装备"
     },
     "next": [
       "亲密_按7"
@@ -96037,7 +95604,7 @@
       "type": "DoNothing"
     },
     "focus": {
-      "Node.PipelineNode.Failed": "❌ 第6格：点了选择但亲密度还是满的，这一格没换上"
+      "Node.PipelineNode.Succeeded": "第6格（徽章）：亲密度已满，但没换成未满装备"
     },
     "next": [
       "亲密_按7"
@@ -96071,9 +95638,6 @@
     "on_error": [
       "亲密_重按7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：已在详情页 初次"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_重按7": {
@@ -96101,9 +95665,6 @@
       "亲密_页27",
       "亲密_格7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：补长按一次"
-    },
     "desc": "第一次长按没进详情，再按一次。如果还是进不去（格子是空的），直接点格子打开装备列表去装一件。",
     "on_error": [
       "亲密_越7"
@@ -96136,9 +95697,6 @@
     "on_error": [
       "亲密_跳过7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：已在详情页 补按"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_再回7": {
@@ -96163,10 +95721,7 @@
     "timeout": 40000,
     "next": [
       "亲密_格27"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：多退一层再试"
-    }
+    ]
   },
   "亲密_格27": {
     "recognition": {
@@ -96209,9 +95764,6 @@
     "on_error": [
       "亲密_跳过7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：补退后打开了列表"
-    },
     "desc": "退一层后如果看到「总负重」就是回到装备界面了，再点格子。"
   },
   "亲密_核7": {
@@ -96239,9 +95791,6 @@
       "亲密_核页7",
       "亲密_核重7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：换完再看一眼亲密度"
-    },
     "desc": "换装后复核：重新长按这一格，确认亲密度真的不再是满的。"
   },
   "亲密_核页7": {
@@ -96271,9 +95820,6 @@
     "on_error": [
       "亲密_核重7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：已在详情页 复核"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_核重7": {
@@ -96299,10 +95845,7 @@
     "timeout": 40000,
     "next": [
       "亲密_核页27"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：复核补长按一次"
-    }
+    ]
   },
   "亲密_核页27": {
     "recognition": {
@@ -96331,9 +95874,6 @@
     "on_error": [
       "亲密_核败7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：已在详情页 复核补按"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_判核满7": {
@@ -96374,9 +95914,6 @@
     "next": [
       "亲密_核败7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：复核还是满的"
-    },
     "desc": "复核仍读到 X==Y = 这次没换上。"
   },
   "亲密_核过7": {
@@ -96401,17 +95938,14 @@
     "timeout": 40000,
     "next": [
       "亲密_核成7"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：亲密度已不满，换装生效"
-    }
+    ]
   },
   "亲密_核成7": {
     "action": {
       "type": "DoNothing"
     },
     "focus": {
-      "Node.PipelineNode.Succeeded": "✅ 第7格：已换上亲密度未满的装备"
+      "Node.PipelineNode.Succeeded": "第7格（徽章）：亲密度已满 → 已换成未满装备"
     },
     "next": [
       "亲密_按8"
@@ -96423,7 +95957,7 @@
       "type": "DoNothing"
     },
     "focus": {
-      "Node.PipelineNode.Failed": "❌ 第7格：点了选择但亲密度还是满的，这一格没换上"
+      "Node.PipelineNode.Succeeded": "第7格（徽章）：亲密度已满，但没换成未满装备"
     },
     "next": [
       "亲密_按8"
@@ -96457,9 +95991,6 @@
     "on_error": [
       "亲密_重按8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：已在详情页 初次"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_重按8": {
@@ -96487,9 +96018,6 @@
       "亲密_页28",
       "亲密_格8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：补长按一次"
-    },
     "desc": "第一次长按没进详情，再按一次。如果还是进不去（格子是空的），直接点格子打开装备列表去装一件。",
     "on_error": [
       "亲密_越8"
@@ -96522,9 +96050,6 @@
     "on_error": [
       "亲密_跳过8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：已在详情页 补按"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_再回8": {
@@ -96549,10 +96074,7 @@
     "timeout": 40000,
     "next": [
       "亲密_格28"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：多退一层再试"
-    }
+    ]
   },
   "亲密_格28": {
     "recognition": {
@@ -96595,9 +96117,6 @@
     "on_error": [
       "亲密_跳过8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：补退后打开了列表"
-    },
     "desc": "退一层后如果看到「总负重」就是回到装备界面了，再点格子。"
   },
   "亲密_核8": {
@@ -96625,9 +96144,6 @@
       "亲密_核页8",
       "亲密_核重8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：换完再看一眼亲密度"
-    },
     "desc": "换装后复核：重新长按这一格，确认亲密度真的不再是满的。"
   },
   "亲密_核页8": {
@@ -96657,9 +96173,6 @@
     "on_error": [
       "亲密_核重8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：已在详情页 复核"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_核重8": {
@@ -96685,10 +96198,7 @@
     "timeout": 40000,
     "next": [
       "亲密_核页28"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：复核补长按一次"
-    }
+    ]
   },
   "亲密_核页28": {
     "recognition": {
@@ -96717,9 +96227,6 @@
     "on_error": [
       "亲密_核败8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：已在详情页 复核补按"
-    },
     "desc": "详情页右上角一定有「LV.」；读不到就是没进详情。"
   },
   "亲密_判核满8": {
@@ -96760,9 +96267,6 @@
     "next": [
       "亲密_核败8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：复核还是满的"
-    },
     "desc": "复核仍读到 X==Y = 这次没换上。"
   },
   "亲密_核过8": {
@@ -96787,17 +96291,14 @@
     "timeout": 40000,
     "next": [
       "亲密_核成8"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：亲密度已不满，换装生效"
-    }
+    ]
   },
   "亲密_核成8": {
     "action": {
       "type": "DoNothing"
     },
     "focus": {
-      "Node.PipelineNode.Succeeded": "✅ 第8格：已换上亲密度未满的装备"
+      "Node.PipelineNode.Succeeded": "第8格（徽章）：亲密度已满 → 已换成未满装备"
     },
     "next": [
       "亲密_尾1"
@@ -96809,7 +96310,7 @@
       "type": "DoNothing"
     },
     "focus": {
-      "Node.PipelineNode.Failed": "❌ 第8格：点了选择但亲密度还是满的，这一格没换上"
+      "Node.PipelineNode.Succeeded": "第8格（徽章）：亲密度已满，但没换成未满装备"
     },
     "next": [
       "亲密_尾1"
@@ -96842,9 +96343,6 @@
       "亲密_有21",
       "亲密_空1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第1张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。"
   },
   "亲密_检21": {
@@ -96873,9 +96371,6 @@
       "亲密_有31",
       "亲密_空1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第2张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。"
   },
   "亲密_检31": {
@@ -96904,9 +96399,6 @@
       "亲密_有41",
       "亲密_空1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第3张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。"
   },
   "亲密_点11": {
@@ -96936,9 +96428,6 @@
       "亲密_选1",
       "亲密_退11"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：点开第1张候选"
-    },
     "desc": "点开筛选后第1张卡（前0张都带对号被跳过了）。"
   },
   "亲密_点21": {
@@ -96968,9 +96457,6 @@
       "亲密_选1",
       "亲密_退21"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：点开第2张候选"
-    },
     "desc": "点开筛选后第2张卡（前1张都带对号被跳过了）。"
   },
   "亲密_点31": {
@@ -97000,9 +96486,6 @@
       "亲密_选1",
       "亲密_退31"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：点开第3张候选"
-    },
     "desc": "点开筛选后第3张卡（前2张都带对号被跳过了）。"
   },
   "亲密_点41": {
@@ -97032,9 +96515,6 @@
       "亲密_选1",
       "亲密_退41"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：点开第4张候选"
-    },
     "desc": "点开筛选后第4张卡（前3张都带对号被跳过了）。"
   },
   "亲密_判11": {
@@ -97077,9 +96557,6 @@
       "亲密_有21",
       "亲密_空1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第1张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退11": {
@@ -97107,9 +96584,6 @@
       "亲密_有21",
       "亲密_空1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第1张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_判21": {
@@ -97152,9 +96626,6 @@
       "亲密_有31",
       "亲密_空1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第2张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退21": {
@@ -97182,9 +96653,6 @@
       "亲密_有31",
       "亲密_空1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第2张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_判31": {
@@ -97227,9 +96695,6 @@
       "亲密_有41",
       "亲密_空1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第3张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退31": {
@@ -97257,9 +96722,6 @@
       "亲密_有41",
       "亲密_空1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第3张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_判41": {
@@ -97302,9 +96764,6 @@
       "亲密_有51",
       "亲密_空1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第4张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退41": {
@@ -97332,9 +96791,6 @@
       "亲密_有51",
       "亲密_空1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第4张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_放1": {
@@ -97361,7 +96817,7 @@
       "亲密_完成"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：前 4 张都是满的，这一格没有未满的可换"
+      "Node.PipelineNode.Succeeded": "第1格（衣服）：亲密度已满，没有可换的未满装备"
     },
     "desc": "列表里没有真正未满的装备，这一格保持原样。"
   },
@@ -97391,9 +96847,6 @@
       "亲密_有22",
       "亲密_空2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第1张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。"
   },
   "亲密_检22": {
@@ -97422,9 +96875,6 @@
       "亲密_有32",
       "亲密_空2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第2张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。"
   },
   "亲密_检32": {
@@ -97453,9 +96903,6 @@
       "亲密_有42",
       "亲密_空2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第3张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。"
   },
   "亲密_点12": {
@@ -97485,9 +96932,6 @@
       "亲密_选2",
       "亲密_退12"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：点开第1张候选"
-    },
     "desc": "点开筛选后第1张卡（前0张都带对号被跳过了）。"
   },
   "亲密_点22": {
@@ -97517,9 +96961,6 @@
       "亲密_选2",
       "亲密_退22"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：点开第2张候选"
-    },
     "desc": "点开筛选后第2张卡（前1张都带对号被跳过了）。"
   },
   "亲密_点32": {
@@ -97549,9 +96990,6 @@
       "亲密_选2",
       "亲密_退32"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：点开第3张候选"
-    },
     "desc": "点开筛选后第3张卡（前2张都带对号被跳过了）。"
   },
   "亲密_点42": {
@@ -97581,9 +97019,6 @@
       "亲密_选2",
       "亲密_退42"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：点开第4张候选"
-    },
     "desc": "点开筛选后第4张卡（前3张都带对号被跳过了）。"
   },
   "亲密_判12": {
@@ -97626,9 +97061,6 @@
       "亲密_有22",
       "亲密_空2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第1张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退12": {
@@ -97656,9 +97088,6 @@
       "亲密_有22",
       "亲密_空2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第1张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_判22": {
@@ -97701,9 +97130,6 @@
       "亲密_有32",
       "亲密_空2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第2张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退22": {
@@ -97731,9 +97157,6 @@
       "亲密_有32",
       "亲密_空2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第2张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_判32": {
@@ -97776,9 +97199,6 @@
       "亲密_有42",
       "亲密_空2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第3张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退32": {
@@ -97806,9 +97226,6 @@
       "亲密_有42",
       "亲密_空2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第3张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_判42": {
@@ -97851,9 +97268,6 @@
       "亲密_有52",
       "亲密_空2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第4张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退42": {
@@ -97881,9 +97295,6 @@
       "亲密_有52",
       "亲密_空2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第4张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_放2": {
@@ -97910,7 +97321,7 @@
       "亲密_完成"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：前 4 张都是满的，这一格没有未满的可换"
+      "Node.PipelineNode.Succeeded": "第2格（武器）：亲密度已满，没有可换的未满装备"
     },
     "desc": "列表里没有真正未满的装备，这一格保持原样。"
   },
@@ -97940,9 +97351,6 @@
       "亲密_有23",
       "亲密_空3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第1张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。"
   },
   "亲密_检23": {
@@ -97971,9 +97379,6 @@
       "亲密_有33",
       "亲密_空3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第2张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。"
   },
   "亲密_检33": {
@@ -98002,9 +97407,6 @@
       "亲密_有43",
       "亲密_空3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第3张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。"
   },
   "亲密_点13": {
@@ -98034,9 +97436,6 @@
       "亲密_选3",
       "亲密_退13"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：点开第1张候选"
-    },
     "desc": "点开筛选后第1张卡（前0张都带对号被跳过了）。"
   },
   "亲密_点23": {
@@ -98066,9 +97465,6 @@
       "亲密_选3",
       "亲密_退23"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：点开第2张候选"
-    },
     "desc": "点开筛选后第2张卡（前1张都带对号被跳过了）。"
   },
   "亲密_点33": {
@@ -98098,9 +97494,6 @@
       "亲密_选3",
       "亲密_退33"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：点开第3张候选"
-    },
     "desc": "点开筛选后第3张卡（前2张都带对号被跳过了）。"
   },
   "亲密_点43": {
@@ -98130,9 +97523,6 @@
       "亲密_选3",
       "亲密_退43"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：点开第4张候选"
-    },
     "desc": "点开筛选后第4张卡（前3张都带对号被跳过了）。"
   },
   "亲密_判13": {
@@ -98175,9 +97565,6 @@
       "亲密_有23",
       "亲密_空3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第1张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退13": {
@@ -98205,9 +97592,6 @@
       "亲密_有23",
       "亲密_空3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第1张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_判23": {
@@ -98250,9 +97634,6 @@
       "亲密_有33",
       "亲密_空3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第2张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退23": {
@@ -98280,9 +97661,6 @@
       "亲密_有33",
       "亲密_空3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第2张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_判33": {
@@ -98325,9 +97703,6 @@
       "亲密_有43",
       "亲密_空3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第3张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退33": {
@@ -98355,9 +97730,6 @@
       "亲密_有43",
       "亲密_空3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第3张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_判43": {
@@ -98400,9 +97772,6 @@
       "亲密_有53",
       "亲密_空3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第4张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退43": {
@@ -98430,9 +97799,6 @@
       "亲密_有53",
       "亲密_空3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第4张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_放3": {
@@ -98459,7 +97825,7 @@
       "亲密_完成"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：前 4 张都是满的，这一格没有未满的可换"
+      "Node.PipelineNode.Succeeded": "第3格（武器）：亲密度已满，没有可换的未满装备"
     },
     "desc": "列表里没有真正未满的装备，这一格保持原样。"
   },
@@ -98489,9 +97855,6 @@
       "亲密_有24",
       "亲密_空4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第1张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。"
   },
   "亲密_检24": {
@@ -98520,9 +97883,6 @@
       "亲密_有34",
       "亲密_空4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第2张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。"
   },
   "亲密_检34": {
@@ -98551,9 +97911,6 @@
       "亲密_有44",
       "亲密_空4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第3张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。"
   },
   "亲密_点14": {
@@ -98583,9 +97940,6 @@
       "亲密_选4",
       "亲密_退14"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：点开第1张候选"
-    },
     "desc": "点开筛选后第1张卡（前0张都带对号被跳过了）。"
   },
   "亲密_点24": {
@@ -98615,9 +97969,6 @@
       "亲密_选4",
       "亲密_退24"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：点开第2张候选"
-    },
     "desc": "点开筛选后第2张卡（前1张都带对号被跳过了）。"
   },
   "亲密_点34": {
@@ -98647,9 +97998,6 @@
       "亲密_选4",
       "亲密_退34"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：点开第3张候选"
-    },
     "desc": "点开筛选后第3张卡（前2张都带对号被跳过了）。"
   },
   "亲密_点44": {
@@ -98679,9 +98027,6 @@
       "亲密_选4",
       "亲密_退44"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：点开第4张候选"
-    },
     "desc": "点开筛选后第4张卡（前3张都带对号被跳过了）。"
   },
   "亲密_判14": {
@@ -98724,9 +98069,6 @@
       "亲密_有24",
       "亲密_空4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第1张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退14": {
@@ -98754,9 +98096,6 @@
       "亲密_有24",
       "亲密_空4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第1张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_判24": {
@@ -98799,9 +98138,6 @@
       "亲密_有34",
       "亲密_空4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第2张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退24": {
@@ -98829,9 +98165,6 @@
       "亲密_有34",
       "亲密_空4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第2张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_判34": {
@@ -98874,9 +98207,6 @@
       "亲密_有44",
       "亲密_空4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第3张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退34": {
@@ -98904,9 +98234,6 @@
       "亲密_有44",
       "亲密_空4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第3张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_判44": {
@@ -98949,9 +98276,6 @@
       "亲密_有54",
       "亲密_空4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第4张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退44": {
@@ -98979,9 +98303,6 @@
       "亲密_有54",
       "亲密_空4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第4张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_放4": {
@@ -99008,7 +98329,7 @@
       "亲密_完成"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：前 4 张都是满的，这一格没有未满的可换"
+      "Node.PipelineNode.Succeeded": "第4格（武器）：亲密度已满，没有可换的未满装备"
     },
     "desc": "列表里没有真正未满的装备，这一格保持原样。"
   },
@@ -99038,9 +98359,6 @@
       "亲密_有25",
       "亲密_空5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第1张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。"
   },
   "亲密_检25": {
@@ -99069,9 +98387,6 @@
       "亲密_有35",
       "亲密_空5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第2张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。"
   },
   "亲密_检35": {
@@ -99100,9 +98415,6 @@
       "亲密_有45",
       "亲密_空5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第3张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。"
   },
   "亲密_点15": {
@@ -99132,9 +98444,6 @@
       "亲密_选5",
       "亲密_退15"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：点开第1张候选"
-    },
     "desc": "点开筛选后第1张卡（前0张都带对号被跳过了）。"
   },
   "亲密_点25": {
@@ -99164,9 +98473,6 @@
       "亲密_选5",
       "亲密_退25"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：点开第2张候选"
-    },
     "desc": "点开筛选后第2张卡（前1张都带对号被跳过了）。"
   },
   "亲密_点35": {
@@ -99196,9 +98502,6 @@
       "亲密_选5",
       "亲密_退35"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：点开第3张候选"
-    },
     "desc": "点开筛选后第3张卡（前2张都带对号被跳过了）。"
   },
   "亲密_点45": {
@@ -99228,9 +98531,6 @@
       "亲密_选5",
       "亲密_退45"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：点开第4张候选"
-    },
     "desc": "点开筛选后第4张卡（前3张都带对号被跳过了）。"
   },
   "亲密_判15": {
@@ -99273,9 +98573,6 @@
       "亲密_有25",
       "亲密_空5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第1张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退15": {
@@ -99303,9 +98600,6 @@
       "亲密_有25",
       "亲密_空5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第1张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_判25": {
@@ -99348,9 +98642,6 @@
       "亲密_有35",
       "亲密_空5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第2张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退25": {
@@ -99378,9 +98669,6 @@
       "亲密_有35",
       "亲密_空5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第2张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_判35": {
@@ -99423,9 +98711,6 @@
       "亲密_有45",
       "亲密_空5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第3张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退35": {
@@ -99453,9 +98738,6 @@
       "亲密_有45",
       "亲密_空5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第3张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_判45": {
@@ -99498,9 +98780,6 @@
       "亲密_有55",
       "亲密_空5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第4张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退45": {
@@ -99528,9 +98807,6 @@
       "亲密_有55",
       "亲密_空5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第4张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_放5": {
@@ -99557,7 +98833,7 @@
       "亲密_完成"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：前 4 张都是满的，这一格没有未满的可换"
+      "Node.PipelineNode.Succeeded": "第5格（使魔）：亲密度已满，没有可换的未满装备"
     },
     "desc": "列表里没有真正未满的装备，这一格保持原样。"
   },
@@ -99587,9 +98863,6 @@
       "亲密_有26",
       "亲密_空6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第1张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。"
   },
   "亲密_检26": {
@@ -99618,9 +98891,6 @@
       "亲密_有36",
       "亲密_空6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第2张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。"
   },
   "亲密_检36": {
@@ -99649,9 +98919,6 @@
       "亲密_有46",
       "亲密_空6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第3张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。"
   },
   "亲密_点16": {
@@ -99681,9 +98948,6 @@
       "亲密_选6",
       "亲密_退16"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：点开第1张候选"
-    },
     "desc": "点开筛选后第1张卡（前0张都带对号被跳过了）。"
   },
   "亲密_点26": {
@@ -99713,9 +98977,6 @@
       "亲密_选6",
       "亲密_退26"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：点开第2张候选"
-    },
     "desc": "点开筛选后第2张卡（前1张都带对号被跳过了）。"
   },
   "亲密_点36": {
@@ -99745,9 +99006,6 @@
       "亲密_选6",
       "亲密_退36"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：点开第3张候选"
-    },
     "desc": "点开筛选后第3张卡（前2张都带对号被跳过了）。"
   },
   "亲密_点46": {
@@ -99777,9 +99035,6 @@
       "亲密_选6",
       "亲密_退46"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：点开第4张候选"
-    },
     "desc": "点开筛选后第4张卡（前3张都带对号被跳过了）。"
   },
   "亲密_判16": {
@@ -99822,9 +99077,6 @@
       "亲密_有26",
       "亲密_空6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第1张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退16": {
@@ -99852,9 +99104,6 @@
       "亲密_有26",
       "亲密_空6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第1张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_判26": {
@@ -99897,9 +99146,6 @@
       "亲密_有36",
       "亲密_空6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第2张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退26": {
@@ -99927,9 +99173,6 @@
       "亲密_有36",
       "亲密_空6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第2张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_判36": {
@@ -99972,9 +99215,6 @@
       "亲密_有46",
       "亲密_空6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第3张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退36": {
@@ -100002,9 +99242,6 @@
       "亲密_有46",
       "亲密_空6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第3张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_判46": {
@@ -100047,9 +99284,6 @@
       "亲密_有56",
       "亲密_空6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第4张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退46": {
@@ -100077,9 +99311,6 @@
       "亲密_有56",
       "亲密_空6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第4张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_放6": {
@@ -100106,7 +99337,7 @@
       "亲密_完成"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：前 4 张都是满的，这一格没有未满的可换"
+      "Node.PipelineNode.Succeeded": "第6格（徽章）：亲密度已满，没有可换的未满装备"
     },
     "desc": "列表里没有真正未满的装备，这一格保持原样。"
   },
@@ -100136,9 +99367,6 @@
       "亲密_有27",
       "亲密_空7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第1张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。"
   },
   "亲密_检27": {
@@ -100167,9 +99395,6 @@
       "亲密_有37",
       "亲密_空7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第2张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。"
   },
   "亲密_检37": {
@@ -100198,9 +99423,6 @@
       "亲密_有47",
       "亲密_空7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第3张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。"
   },
   "亲密_点17": {
@@ -100230,9 +99452,6 @@
       "亲密_选7",
       "亲密_退17"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：点开第1张候选"
-    },
     "desc": "点开筛选后第1张卡（前0张都带对号被跳过了）。"
   },
   "亲密_点27": {
@@ -100262,9 +99481,6 @@
       "亲密_选7",
       "亲密_退27"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：点开第2张候选"
-    },
     "desc": "点开筛选后第2张卡（前1张都带对号被跳过了）。"
   },
   "亲密_点37": {
@@ -100294,9 +99510,6 @@
       "亲密_选7",
       "亲密_退37"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：点开第3张候选"
-    },
     "desc": "点开筛选后第3张卡（前2张都带对号被跳过了）。"
   },
   "亲密_点47": {
@@ -100326,9 +99539,6 @@
       "亲密_选7",
       "亲密_退47"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：点开第4张候选"
-    },
     "desc": "点开筛选后第4张卡（前3张都带对号被跳过了）。"
   },
   "亲密_判17": {
@@ -100371,9 +99581,6 @@
       "亲密_有27",
       "亲密_空7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第1张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退17": {
@@ -100401,9 +99608,6 @@
       "亲密_有27",
       "亲密_空7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第1张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_判27": {
@@ -100446,9 +99650,6 @@
       "亲密_有37",
       "亲密_空7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第2张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退27": {
@@ -100476,9 +99677,6 @@
       "亲密_有37",
       "亲密_空7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第2张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_判37": {
@@ -100521,9 +99719,6 @@
       "亲密_有47",
       "亲密_空7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第3张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退37": {
@@ -100551,9 +99746,6 @@
       "亲密_有47",
       "亲密_空7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第3张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_判47": {
@@ -100596,9 +99788,6 @@
       "亲密_有57",
       "亲密_空7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第4张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退47": {
@@ -100626,9 +99815,6 @@
       "亲密_有57",
       "亲密_空7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第4张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_放7": {
@@ -100655,7 +99841,7 @@
       "亲密_完成"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：前 4 张都是满的，这一格没有未满的可换"
+      "Node.PipelineNode.Succeeded": "第7格（徽章）：亲密度已满，没有可换的未满装备"
     },
     "desc": "列表里没有真正未满的装备，这一格保持原样。"
   },
@@ -100685,9 +99871,6 @@
       "亲密_有28",
       "亲密_空8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第1张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。"
   },
   "亲密_检28": {
@@ -100716,9 +99899,6 @@
       "亲密_有38",
       "亲密_空8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第2张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。"
   },
   "亲密_检38": {
@@ -100747,9 +99927,6 @@
       "亲密_有48",
       "亲密_空8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第3张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。"
   },
   "亲密_点18": {
@@ -100779,9 +99956,6 @@
       "亲密_选8",
       "亲密_退18"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：点开第1张候选"
-    },
     "desc": "点开筛选后第1张卡（前0张都带对号被跳过了）。"
   },
   "亲密_点28": {
@@ -100811,9 +99985,6 @@
       "亲密_选8",
       "亲密_退28"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：点开第2张候选"
-    },
     "desc": "点开筛选后第2张卡（前1张都带对号被跳过了）。"
   },
   "亲密_点38": {
@@ -100843,9 +100014,6 @@
       "亲密_选8",
       "亲密_退38"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：点开第3张候选"
-    },
     "desc": "点开筛选后第3张卡（前2张都带对号被跳过了）。"
   },
   "亲密_点48": {
@@ -100875,9 +100043,6 @@
       "亲密_选8",
       "亲密_退48"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：点开第4张候选"
-    },
     "desc": "点开筛选后第4张卡（前3张都带对号被跳过了）。"
   },
   "亲密_判18": {
@@ -100920,9 +100085,6 @@
       "亲密_有28",
       "亲密_空8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第1张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退18": {
@@ -100950,9 +100112,6 @@
       "亲密_有28",
       "亲密_空8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第1张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_判28": {
@@ -100995,9 +100154,6 @@
       "亲密_有38",
       "亲密_空8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第2张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退28": {
@@ -101025,9 +100181,6 @@
       "亲密_有38",
       "亲密_空8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第2张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_判38": {
@@ -101070,9 +100223,6 @@
       "亲密_有48",
       "亲密_空8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第3张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退38": {
@@ -101100,9 +100250,6 @@
       "亲密_有48",
       "亲密_空8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第3张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_判48": {
@@ -101145,9 +100292,6 @@
       "亲密_有58",
       "亲密_空8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第4张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退48": {
@@ -101175,9 +100319,6 @@
       "亲密_有58",
       "亲密_空8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第4张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_放8": {
@@ -101204,7 +100345,7 @@
       "亲密_完成"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：前 4 张都是满的，这一格没有未满的可换"
+      "Node.PipelineNode.Succeeded": "第8格（徽章）：亲密度已满，没有可换的未满装备"
     },
     "desc": "列表里没有真正未满的装备，这一格保持原样。"
   },
@@ -101351,7 +100492,7 @@
       "亲密_按2"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：筛完一件能用的都没有（这一格不用换），退回装备界面"
+      "Node.PipelineNode.Succeeded": "第1格（衣服）：亲密度已满，没有可换的未满装备"
     },
     "desc": "还停在列表页却找不到可换的卡：说明这一格没有未满装备可换，退回装备界面，看下一格。"
   },
@@ -101498,7 +100639,7 @@
       "亲密_按3"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：筛完一件能用的都没有（这一格不用换），退回装备界面"
+      "Node.PipelineNode.Succeeded": "第2格（武器）：亲密度已满，没有可换的未满装备"
     },
     "desc": "还停在列表页却找不到可换的卡：说明这一格没有未满装备可换，退回装备界面，看下一格。"
   },
@@ -101645,7 +100786,7 @@
       "亲密_按4"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：筛完一件能用的都没有（这一格不用换），退回装备界面"
+      "Node.PipelineNode.Succeeded": "第3格（武器）：亲密度已满，没有可换的未满装备"
     },
     "desc": "还停在列表页却找不到可换的卡：说明这一格没有未满装备可换，退回装备界面，看下一格。"
   },
@@ -101792,7 +100933,7 @@
       "亲密_按5"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：筛完一件能用的都没有（这一格不用换），退回装备界面"
+      "Node.PipelineNode.Succeeded": "第4格（武器）：亲密度已满，没有可换的未满装备"
     },
     "desc": "还停在列表页却找不到可换的卡：说明这一格没有未满装备可换，退回装备界面，看下一格。"
   },
@@ -101939,7 +101080,7 @@
       "亲密_按6"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：筛完一件能用的都没有（这一格不用换），退回装备界面"
+      "Node.PipelineNode.Succeeded": "第5格（使魔）：亲密度已满，没有可换的未满装备"
     },
     "desc": "还停在列表页却找不到可换的卡：说明这一格没有未满装备可换，退回装备界面，看下一格。"
   },
@@ -102086,7 +101227,7 @@
       "亲密_按7"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：筛完一件能用的都没有（这一格不用换），退回装备界面"
+      "Node.PipelineNode.Succeeded": "第6格（徽章）：亲密度已满，没有可换的未满装备"
     },
     "desc": "还停在列表页却找不到可换的卡：说明这一格没有未满装备可换，退回装备界面，看下一格。"
   },
@@ -102233,7 +101374,7 @@
       "亲密_按8"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：筛完一件能用的都没有（这一格不用换），退回装备界面"
+      "Node.PipelineNode.Succeeded": "第7格（徽章）：亲密度已满，没有可换的未满装备"
     },
     "desc": "还停在列表页却找不到可换的卡：说明这一格没有未满装备可换，退回装备界面，看下一格。"
   },
@@ -102380,7 +101521,7 @@
       "亲密_尾1"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：筛完一件能用的都没有（这一格不用换），退回装备界面"
+      "Node.PipelineNode.Succeeded": "第8格（徽章）：亲密度已满，没有可换的未满装备"
     },
     "desc": "还停在列表页却找不到可换的卡：说明这一格没有未满装备可换，退回装备界面，看下一格。"
   },
@@ -102425,9 +101566,6 @@
     "on_error": [
       "亲密_完成"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "收尾：打开这一类装备的列表"
-    },
     "desc": "收尾：从装备界面点开一个格子，进列表好清筛选条件。"
   },
   "亲密_尾武2": {
@@ -102465,10 +101603,7 @@
     ],
     "on_error": [
       "亲密_完成"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "收尾：筛选面板已打开"
-    }
+    ]
   },
   "亲密_尾武3": {
     "recognition": {
@@ -102498,10 +101633,7 @@
     ],
     "on_error": [
       "亲密_尾武4"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "收尾：已清除筛选条件"
-    }
+    ]
   },
   "亲密_尾武4": {
     "recognition": {
@@ -102531,10 +101663,7 @@
     ],
     "on_error": [
       "亲密_尾武5"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "收尾：确定，关掉筛选面板"
-    }
+    ]
   },
   "亲密_尾武5": {
     "action": {
@@ -102558,10 +101687,7 @@
     "timeout": 40000,
     "next": [
       "亲密_尾使1"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "收尾：退回装备界面"
-    }
+    ]
   },
   "亲密_尾使1": {
     "recognition": {
@@ -102604,9 +101730,6 @@
     "on_error": [
       "亲密_完成"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "收尾：打开这一类装备的列表"
-    },
     "desc": "收尾：从装备界面点开一个格子，进列表好清筛选条件。"
   },
   "亲密_尾使2": {
@@ -102644,10 +101767,7 @@
     ],
     "on_error": [
       "亲密_完成"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "收尾：筛选面板已打开"
-    }
+    ]
   },
   "亲密_尾使3": {
     "recognition": {
@@ -102677,10 +101797,7 @@
     ],
     "on_error": [
       "亲密_尾使4"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "收尾：已清除筛选条件"
-    }
+    ]
   },
   "亲密_尾使4": {
     "recognition": {
@@ -102710,10 +101827,7 @@
     ],
     "on_error": [
       "亲密_尾使5"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "收尾：确定，关掉筛选面板"
-    }
+    ]
   },
   "亲密_尾使5": {
     "action": {
@@ -102737,10 +101851,7 @@
     "timeout": 40000,
     "next": [
       "亲密_尾徽1"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "收尾：退回装备界面"
-    }
+    ]
   },
   "亲密_尾徽1": {
     "recognition": {
@@ -102783,9 +101894,6 @@
     "on_error": [
       "亲密_完成"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "收尾：打开这一类装备的列表"
-    },
     "desc": "收尾：从装备界面点开一个格子，进列表好清筛选条件。"
   },
   "亲密_尾徽2": {
@@ -102823,10 +101931,7 @@
     ],
     "on_error": [
       "亲密_完成"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "收尾：筛选面板已打开"
-    }
+    ]
   },
   "亲密_尾徽3": {
     "recognition": {
@@ -102856,10 +101961,7 @@
     ],
     "on_error": [
       "亲密_尾徽4"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "收尾：已清除筛选条件"
-    }
+    ]
   },
   "亲密_尾徽4": {
     "recognition": {
@@ -102889,10 +101991,7 @@
     ],
     "on_error": [
       "亲密_尾徽5"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "收尾：确定，关掉筛选面板"
-    }
+    ]
   },
   "亲密_尾徽5": {
     "action": {
@@ -102916,10 +102015,7 @@
     "timeout": 40000,
     "next": [
       "亲密_完成"
-    ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "收尾：退回装备界面"
-    }
+    ]
   },
   "亲密套_回顶1": {
     "action": {
@@ -103195,9 +102291,6 @@
       "亲密套_屏1C收",
       "亲密套_翻1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "A 组 ▼ 已展开，跳过"
-    },
     "$__mpe_code": {
       "position": {
         "x": 4900,
@@ -103240,9 +102333,6 @@
     "next": [
       "亲密套_扫1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "A 组 ▶ 收起 → 已点开"
-    },
     "$__mpe_code": {
       "position": {
         "x": 4900,
@@ -103276,9 +102366,6 @@
       "亲密套_屏1C收",
       "亲密套_翻1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "B 组 ▼ 已展开，跳过"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5120,
@@ -103321,9 +102408,6 @@
     "next": [
       "亲密套_扫1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "B 组 ▶ 收起 → 已点开"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5120,
@@ -103355,9 +102439,6 @@
     "next": [
       "亲密套_翻1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "C 组 ▼ 已展开，跳过"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5340,
@@ -103400,9 +102481,6 @@
     "next": [
       "亲密套_扫1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "C 组 ▶ 收起 → 已点开"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5340,
@@ -103438,9 +102516,6 @@
       "亲密套_屏2C收",
       "亲密套_翻2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "A 组 ▼ 已展开，跳过"
-    },
     "$__mpe_code": {
       "position": {
         "x": 4900,
@@ -103483,9 +102558,6 @@
     "next": [
       "亲密套_扫2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "A 组 ▶ 收起 → 已点开"
-    },
     "$__mpe_code": {
       "position": {
         "x": 4900,
@@ -103519,9 +102591,6 @@
       "亲密套_屏2C收",
       "亲密套_翻2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "B 组 ▼ 已展开，跳过"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5120,
@@ -103564,9 +102633,6 @@
     "next": [
       "亲密套_扫2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "B 组 ▶ 收起 → 已点开"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5120,
@@ -103598,9 +102664,6 @@
     "next": [
       "亲密套_翻2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "C 组 ▼ 已展开，跳过"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5340,
@@ -103643,9 +102706,6 @@
     "next": [
       "亲密套_扫2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "C 组 ▶ 收起 → 已点开"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5340,
@@ -103681,9 +102741,6 @@
       "亲密套_屏3C收",
       "亲密套_翻3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "A 组 ▼ 已展开，跳过"
-    },
     "$__mpe_code": {
       "position": {
         "x": 4900,
@@ -103726,9 +102783,6 @@
     "next": [
       "亲密套_扫3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "A 组 ▶ 收起 → 已点开"
-    },
     "$__mpe_code": {
       "position": {
         "x": 4900,
@@ -103762,9 +102816,6 @@
       "亲密套_屏3C收",
       "亲密套_翻3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "B 组 ▼ 已展开，跳过"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5120,
@@ -103807,9 +102858,6 @@
     "next": [
       "亲密套_扫3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "B 组 ▶ 收起 → 已点开"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5120,
@@ -103841,9 +102889,6 @@
     "next": [
       "亲密套_翻3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "C 组 ▼ 已展开，跳过"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5340,
@@ -103886,9 +102931,6 @@
     "next": [
       "亲密套_扫3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "C 组 ▶ 收起 → 已点开"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5340,
@@ -103924,9 +102966,6 @@
       "亲密套_屏4C收",
       "亲密套_翻4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "A 组 ▼ 已展开，跳过"
-    },
     "$__mpe_code": {
       "position": {
         "x": 4900,
@@ -103969,9 +103008,6 @@
     "next": [
       "亲密套_扫4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "A 组 ▶ 收起 → 已点开"
-    },
     "$__mpe_code": {
       "position": {
         "x": 4900,
@@ -104005,9 +103041,6 @@
       "亲密套_屏4C收",
       "亲密套_翻4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "B 组 ▼ 已展开，跳过"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5120,
@@ -104050,9 +103083,6 @@
     "next": [
       "亲密套_扫4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "B 组 ▶ 收起 → 已点开"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5120,
@@ -104084,9 +103114,6 @@
     "next": [
       "亲密套_翻4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "C 组 ▼ 已展开，跳过"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5340,
@@ -104129,9 +103156,6 @@
     "next": [
       "亲密套_扫4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "C 组 ▶ 收起 → 已点开"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5340,
@@ -104167,9 +103191,6 @@
       "亲密套_屏5C收",
       "亲密套_翻5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "A 组 ▼ 已展开，跳过"
-    },
     "$__mpe_code": {
       "position": {
         "x": 4900,
@@ -104212,9 +103233,6 @@
     "next": [
       "亲密套_扫5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "A 组 ▶ 收起 → 已点开"
-    },
     "$__mpe_code": {
       "position": {
         "x": 4900,
@@ -104248,9 +103266,6 @@
       "亲密套_屏5C收",
       "亲密套_翻5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "B 组 ▼ 已展开，跳过"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5120,
@@ -104293,9 +103308,6 @@
     "next": [
       "亲密套_扫5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "B 组 ▶ 收起 → 已点开"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5120,
@@ -104327,9 +103339,6 @@
     "next": [
       "亲密套_翻5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "C 组 ▼ 已展开，跳过"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5340,
@@ -104372,9 +103381,6 @@
     "next": [
       "亲密套_扫5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "C 组 ▶ 收起 → 已点开"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5340,
@@ -104410,9 +103416,6 @@
       "亲密套_屏6C收",
       "亲密套_翻6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "A 组 ▼ 已展开，跳过"
-    },
     "$__mpe_code": {
       "position": {
         "x": 4900,
@@ -104455,9 +103458,6 @@
     "next": [
       "亲密套_扫6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "A 组 ▶ 收起 → 已点开"
-    },
     "$__mpe_code": {
       "position": {
         "x": 4900,
@@ -104491,9 +103491,6 @@
       "亲密套_屏6C收",
       "亲密套_翻6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "B 组 ▼ 已展开，跳过"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5120,
@@ -104536,9 +103533,6 @@
     "next": [
       "亲密套_扫6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "B 组 ▶ 收起 → 已点开"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5120,
@@ -104570,9 +103564,6 @@
     "next": [
       "亲密套_翻6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "C 组 ▼ 已展开，跳过"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5340,
@@ -104615,9 +103606,6 @@
     "next": [
       "亲密套_扫6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "C 组 ▶ 收起 → 已点开"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5340,
@@ -104653,9 +103641,6 @@
       "亲密套_屏7C收",
       "亲密套_翻7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "A 组 ▼ 已展开，跳过"
-    },
     "$__mpe_code": {
       "position": {
         "x": 4900,
@@ -104698,9 +103683,6 @@
     "next": [
       "亲密套_扫7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "A 组 ▶ 收起 → 已点开"
-    },
     "$__mpe_code": {
       "position": {
         "x": 4900,
@@ -104734,9 +103716,6 @@
       "亲密套_屏7C收",
       "亲密套_翻7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "B 组 ▼ 已展开，跳过"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5120,
@@ -104779,9 +103758,6 @@
     "next": [
       "亲密套_扫7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "B 组 ▶ 收起 → 已点开"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5120,
@@ -104813,9 +103789,6 @@
     "next": [
       "亲密套_翻7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "C 组 ▼ 已展开，跳过"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5340,
@@ -104858,9 +103831,6 @@
     "next": [
       "亲密套_扫7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "C 组 ▶ 收起 → 已点开"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5340,
@@ -104896,9 +103866,6 @@
       "亲密套_屏8C收",
       "亲密套_翻8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "A 组 ▼ 已展开，跳过"
-    },
     "$__mpe_code": {
       "position": {
         "x": 4900,
@@ -104941,9 +103908,6 @@
     "next": [
       "亲密套_扫8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "A 组 ▶ 收起 → 已点开"
-    },
     "$__mpe_code": {
       "position": {
         "x": 4900,
@@ -104977,9 +103941,6 @@
       "亲密套_屏8C收",
       "亲密套_翻8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "B 组 ▼ 已展开，跳过"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5120,
@@ -105022,9 +103983,6 @@
     "next": [
       "亲密套_扫8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "B 组 ▶ 收起 → 已点开"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5120,
@@ -105056,9 +104014,6 @@
     "next": [
       "亲密套_翻8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "C 组 ▼ 已展开，跳过"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5340,
@@ -105101,9 +104056,6 @@
     "next": [
       "亲密套_扫8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "C 组 ▶ 收起 → 已点开"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5340,
@@ -105139,9 +104091,6 @@
       "亲密套_屏9C收",
       "亲密套_翻9"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "A 组 ▼ 已展开，跳过"
-    },
     "$__mpe_code": {
       "position": {
         "x": 4900,
@@ -105184,9 +104133,6 @@
     "next": [
       "亲密套_扫9"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "A 组 ▶ 收起 → 已点开"
-    },
     "$__mpe_code": {
       "position": {
         "x": 4900,
@@ -105220,9 +104166,6 @@
       "亲密套_屏9C收",
       "亲密套_翻9"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "B 组 ▼ 已展开，跳过"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5120,
@@ -105265,9 +104208,6 @@
     "next": [
       "亲密套_扫9"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "B 组 ▶ 收起 → 已点开"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5120,
@@ -105299,9 +104239,6 @@
     "next": [
       "亲密套_翻9"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "C 组 ▼ 已展开，跳过"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5340,
@@ -105344,9 +104281,6 @@
     "next": [
       "亲密套_扫9"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "C 组 ▶ 收起 → 已点开"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5340,
@@ -105382,9 +104316,6 @@
       "亲密套_屏10C收",
       "亲密套_翻10"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "A 组 ▼ 已展开，跳过"
-    },
     "$__mpe_code": {
       "position": {
         "x": 4900,
@@ -105427,9 +104358,6 @@
     "next": [
       "亲密套_扫10"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "A 组 ▶ 收起 → 已点开"
-    },
     "$__mpe_code": {
       "position": {
         "x": 4900,
@@ -105463,9 +104391,6 @@
       "亲密套_屏10C收",
       "亲密套_翻10"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "B 组 ▼ 已展开，跳过"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5120,
@@ -105508,9 +104433,6 @@
     "next": [
       "亲密套_扫10"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "B 组 ▶ 收起 → 已点开"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5120,
@@ -105542,9 +104464,6 @@
     "next": [
       "亲密套_翻10"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "C 组 ▼ 已展开，跳过"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5340,
@@ -105587,9 +104506,6 @@
     "next": [
       "亲密套_扫10"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "C 组 ▶ 收起 → 已点开"
-    },
     "$__mpe_code": {
       "position": {
         "x": 5340,
@@ -105910,10 +104826,6 @@
     "next": [
       "亲密套_验"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "✅ 已识别到对应装备并点击",
-      "Node.PipelineNode.Failed": "（这一屏没有目标装备）"
-    },
     "$__mpe_code": {
       "position": {
         "x": 4700,
@@ -105959,10 +104871,6 @@
     "next": [
       "亲密套_验"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "✅ 已识别到对应装备并点击",
-      "Node.PipelineNode.Failed": "（这一屏没有目标装备）"
-    },
     "$__mpe_code": {
       "position": {
         "x": 4700,
@@ -106007,10 +104915,6 @@
     "next": [
       "亲密套_验"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "✅ 已识别到对应装备并点击",
-      "Node.PipelineNode.Failed": "（这一屏没有目标装备）"
-    },
     "$__mpe_code": {
       "position": {
         "x": 4700,
@@ -106055,10 +104959,6 @@
     "next": [
       "亲密套_验"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "✅ 已识别到对应装备并点击",
-      "Node.PipelineNode.Failed": "（这一屏没有目标装备）"
-    },
     "$__mpe_code": {
       "position": {
         "x": 4700,
@@ -106103,10 +105003,6 @@
     "next": [
       "亲密套_验"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "✅ 已识别到对应装备并点击",
-      "Node.PipelineNode.Failed": "（这一屏没有目标装备）"
-    },
     "$__mpe_code": {
       "position": {
         "x": 4700,
@@ -106151,10 +105047,6 @@
     "next": [
       "亲密套_验"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "✅ 已识别到对应装备并点击",
-      "Node.PipelineNode.Failed": "（这一屏没有目标装备）"
-    },
     "$__mpe_code": {
       "position": {
         "x": 4700,
@@ -106199,10 +105091,6 @@
     "next": [
       "亲密套_验"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "✅ 已识别到对应装备并点击",
-      "Node.PipelineNode.Failed": "（这一屏没有目标装备）"
-    },
     "$__mpe_code": {
       "position": {
         "x": 4700,
@@ -106247,10 +105135,6 @@
     "next": [
       "亲密套_验"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "✅ 已识别到对应装备并点击",
-      "Node.PipelineNode.Failed": "（这一屏没有目标装备）"
-    },
     "$__mpe_code": {
       "position": {
         "x": 4700,
@@ -106295,10 +105179,6 @@
     "next": [
       "亲密套_验"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "✅ 已识别到对应装备并点击",
-      "Node.PipelineNode.Failed": "（这一屏没有目标装备）"
-    },
     "$__mpe_code": {
       "position": {
         "x": 4700,
@@ -106343,10 +105223,6 @@
     "next": [
       "亲密套_验"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "✅ 已识别到对应装备并点击",
-      "Node.PipelineNode.Failed": "（这一屏没有目标装备）"
-    },
     "$__mpe_code": {
       "position": {
         "x": 4700,
@@ -106379,10 +105255,6 @@
       "type": "DoNothing"
     },
     "timeout": 2500,
-    "focus": {
-      "Node.PipelineNode.Succeeded": "✅ 标题栏已显示目标套装，本次点击生效",
-      "Node.PipelineNode.Failed": "⚠️ 标题栏不是目标套装，这一下点歪了"
-    },
     "next": [
       "亲密套_完成"
     ],
@@ -106399,10 +105271,6 @@
     },
     "timeout": 2000,
     "max_hit": 3,
-    "focus": {
-      "Node.PipelineNode.Succeeded": "🔁 重新在列表里找目标并再点一次",
-      "Node.PipelineNode.Failed": "⏹️ 重试次数用尽，按已选中处理继续"
-    },
     "next": [
       "亲密套_重点",
       "亲密套_完成"
@@ -106447,10 +105315,6 @@
     },
     "post_delay": 900,
     "timeout": 3500,
-    "focus": {
-      "Node.PipelineNode.Succeeded": "🖱️ 已重新点击目标套装，再验一次",
-      "Node.PipelineNode.Failed": "（列表里已经找不到目标文本，放弃重试）"
-    },
     "next": [
       "亲密套_验"
     ],
@@ -106466,9 +105330,6 @@
     }
   },
   "亲密套_完成": {
-    "focus": {
-      "Node.PipelineNode.Succeeded": "✅ 已选中目标装备，接着点「选择方案」"
-    },
     "next": [
       "亲密套_点选方案"
     ],
@@ -106505,10 +105366,6 @@
     "on_error": [
       "亲密_失败_没点成选方案"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "✅ 已切到亲密套，回到第 1 格继续检查",
-      "Node.PipelineNode.Failed": "没找到「选择方案」按钮"
-    },
     "$__mpe_code": {
       "position": {
         "x": 6900,
@@ -106565,9 +105422,6 @@
     "next": [
       "亲密_冲确11"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第1张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确11": {
@@ -106599,9 +105453,6 @@
       "亲密_有21",
       "亲密_空1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_冲21": {
@@ -106622,9 +105473,6 @@
     "next": [
       "亲密_冲确21"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第2张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确21": {
@@ -106656,9 +105504,6 @@
       "亲密_有31",
       "亲密_空1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_冲31": {
@@ -106679,9 +105524,6 @@
     "next": [
       "亲密_冲确31"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第3张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确31": {
@@ -106713,9 +105555,6 @@
       "亲密_有41",
       "亲密_空1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_冲41": {
@@ -106736,9 +105575,6 @@
     "next": [
       "亲密_冲确41"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第4张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确41": {
@@ -106770,9 +105606,6 @@
       "亲密_有51",
       "亲密_空1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_冲12": {
@@ -106793,9 +105626,6 @@
     "next": [
       "亲密_冲确12"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第1张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确12": {
@@ -106827,9 +105657,6 @@
       "亲密_有22",
       "亲密_空2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_冲22": {
@@ -106850,9 +105677,6 @@
     "next": [
       "亲密_冲确22"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第2张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确22": {
@@ -106884,9 +105708,6 @@
       "亲密_有32",
       "亲密_空2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_冲32": {
@@ -106907,9 +105728,6 @@
     "next": [
       "亲密_冲确32"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第3张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确32": {
@@ -106941,9 +105759,6 @@
       "亲密_有42",
       "亲密_空2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_冲42": {
@@ -106964,9 +105779,6 @@
     "next": [
       "亲密_冲确42"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第4张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确42": {
@@ -106998,9 +105810,6 @@
       "亲密_有52",
       "亲密_空2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_冲13": {
@@ -107021,9 +105830,6 @@
     "next": [
       "亲密_冲确13"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第1张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确13": {
@@ -107055,9 +105861,6 @@
       "亲密_有23",
       "亲密_空3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_冲23": {
@@ -107078,9 +105881,6 @@
     "next": [
       "亲密_冲确23"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第2张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确23": {
@@ -107112,9 +105912,6 @@
       "亲密_有33",
       "亲密_空3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_冲33": {
@@ -107135,9 +105932,6 @@
     "next": [
       "亲密_冲确33"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第3张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确33": {
@@ -107169,9 +105963,6 @@
       "亲密_有43",
       "亲密_空3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_冲43": {
@@ -107192,9 +105983,6 @@
     "next": [
       "亲密_冲确43"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第4张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确43": {
@@ -107226,9 +106014,6 @@
       "亲密_有53",
       "亲密_空3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_冲14": {
@@ -107249,9 +106034,6 @@
     "next": [
       "亲密_冲确14"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第1张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确14": {
@@ -107283,9 +106065,6 @@
       "亲密_有24",
       "亲密_空4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_冲24": {
@@ -107306,9 +106085,6 @@
     "next": [
       "亲密_冲确24"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第2张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确24": {
@@ -107340,9 +106116,6 @@
       "亲密_有34",
       "亲密_空4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_冲34": {
@@ -107363,9 +106136,6 @@
     "next": [
       "亲密_冲确34"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第3张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确34": {
@@ -107397,9 +106167,6 @@
       "亲密_有44",
       "亲密_空4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_冲44": {
@@ -107420,9 +106187,6 @@
     "next": [
       "亲密_冲确44"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第4张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确44": {
@@ -107454,9 +106218,6 @@
       "亲密_有54",
       "亲密_空4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_冲15": {
@@ -107477,9 +106238,6 @@
     "next": [
       "亲密_冲确15"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第1张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确15": {
@@ -107511,9 +106269,6 @@
       "亲密_有25",
       "亲密_空5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_冲25": {
@@ -107534,9 +106289,6 @@
     "next": [
       "亲密_冲确25"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第2张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确25": {
@@ -107568,9 +106320,6 @@
       "亲密_有35",
       "亲密_空5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_冲35": {
@@ -107591,9 +106340,6 @@
     "next": [
       "亲密_冲确35"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第3张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确35": {
@@ -107625,9 +106371,6 @@
       "亲密_有45",
       "亲密_空5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_冲45": {
@@ -107648,9 +106391,6 @@
     "next": [
       "亲密_冲确45"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第4张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确45": {
@@ -107682,9 +106422,6 @@
       "亲密_有55",
       "亲密_空5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_冲16": {
@@ -107705,9 +106442,6 @@
     "next": [
       "亲密_冲确16"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第1张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确16": {
@@ -107739,9 +106473,6 @@
       "亲密_有26",
       "亲密_空6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_冲26": {
@@ -107762,9 +106493,6 @@
     "next": [
       "亲密_冲确26"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第2张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确26": {
@@ -107796,9 +106524,6 @@
       "亲密_有36",
       "亲密_空6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_冲36": {
@@ -107819,9 +106544,6 @@
     "next": [
       "亲密_冲确36"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第3张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确36": {
@@ -107853,9 +106575,6 @@
       "亲密_有46",
       "亲密_空6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_冲46": {
@@ -107876,9 +106595,6 @@
     "next": [
       "亲密_冲确46"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第4张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确46": {
@@ -107910,9 +106626,6 @@
       "亲密_有56",
       "亲密_空6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_冲17": {
@@ -107933,9 +106646,6 @@
     "next": [
       "亲密_冲确17"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第1张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确17": {
@@ -107967,9 +106677,6 @@
       "亲密_有27",
       "亲密_空7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_冲27": {
@@ -107990,9 +106697,6 @@
     "next": [
       "亲密_冲确27"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第2张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确27": {
@@ -108024,9 +106728,6 @@
       "亲密_有37",
       "亲密_空7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_冲37": {
@@ -108047,9 +106748,6 @@
     "next": [
       "亲密_冲确37"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第3张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确37": {
@@ -108081,9 +106779,6 @@
       "亲密_有47",
       "亲密_空7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_冲47": {
@@ -108104,9 +106799,6 @@
     "next": [
       "亲密_冲确47"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第4张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确47": {
@@ -108138,9 +106830,6 @@
       "亲密_有57",
       "亲密_空7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_冲18": {
@@ -108161,9 +106850,6 @@
     "next": [
       "亲密_冲确18"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第1张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确18": {
@@ -108195,9 +106881,6 @@
       "亲密_有28",
       "亲密_空8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_冲28": {
@@ -108218,9 +106901,6 @@
     "next": [
       "亲密_冲确28"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第2张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确28": {
@@ -108252,9 +106932,6 @@
       "亲密_有38",
       "亲密_空8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_冲38": {
@@ -108275,9 +106952,6 @@
     "next": [
       "亲密_冲确38"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第3张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确38": {
@@ -108309,9 +106983,6 @@
       "亲密_有48",
       "亲密_空8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_冲48": {
@@ -108332,9 +107003,6 @@
     "next": [
       "亲密_冲确48"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第4张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确48": {
@@ -108366,9 +107034,6 @@
       "亲密_有58",
       "亲密_空8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_越1": {
@@ -108379,7 +107044,7 @@
       "亲密_按2"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：长按和格子都判不出来，先跳过这一格"
+      "Node.PipelineNode.Succeeded": "第1格（衣服）：亲密度识别失败，跳过"
     },
     "desc": "既没进详情页、也看不到「总负重」（不在装备界面），不乱点，直接交给下一格。"
   },
@@ -108391,7 +107056,7 @@
       "亲密_按3"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：长按和格子都判不出来，先跳过这一格"
+      "Node.PipelineNode.Succeeded": "第2格（武器）：亲密度识别失败，跳过"
     },
     "desc": "既没进详情页、也看不到「总负重」（不在装备界面），不乱点，直接交给下一格。"
   },
@@ -108403,7 +107068,7 @@
       "亲密_按4"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：长按和格子都判不出来，先跳过这一格"
+      "Node.PipelineNode.Succeeded": "第3格（武器）：亲密度识别失败，跳过"
     },
     "desc": "既没进详情页、也看不到「总负重」（不在装备界面），不乱点，直接交给下一格。"
   },
@@ -108415,7 +107080,7 @@
       "亲密_按5"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：长按和格子都判不出来，先跳过这一格"
+      "Node.PipelineNode.Succeeded": "第4格（武器）：亲密度识别失败，跳过"
     },
     "desc": "既没进详情页、也看不到「总负重」（不在装备界面），不乱点，直接交给下一格。"
   },
@@ -108427,7 +107092,7 @@
       "亲密_按6"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：长按和格子都判不出来，先跳过这一格"
+      "Node.PipelineNode.Succeeded": "第5格（使魔）：亲密度识别失败，跳过"
     },
     "desc": "既没进详情页、也看不到「总负重」（不在装备界面），不乱点，直接交给下一格。"
   },
@@ -108439,7 +107104,7 @@
       "亲密_按7"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：长按和格子都判不出来，先跳过这一格"
+      "Node.PipelineNode.Succeeded": "第6格（徽章）：亲密度识别失败，跳过"
     },
     "desc": "既没进详情页、也看不到「总负重」（不在装备界面），不乱点，直接交给下一格。"
   },
@@ -108451,7 +107116,7 @@
       "亲密_按8"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：长按和格子都判不出来，先跳过这一格"
+      "Node.PipelineNode.Succeeded": "第7格（徽章）：亲密度识别失败，跳过"
     },
     "desc": "既没进详情页、也看不到「总负重」（不在装备界面），不乱点，直接交给下一格。"
   },
@@ -108463,7 +107128,7 @@
       "亲密_尾1"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：长按和格子都判不出来，先跳过这一格"
+      "Node.PipelineNode.Succeeded": "第8格（徽章）：亲密度识别失败，跳过"
     },
     "desc": "既没进详情页、也看不到「总负重」（不在装备界面），不乱点，直接交给下一格。"
   },
@@ -108492,9 +107157,6 @@
       "亲密_有21",
       "亲密_空1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第1张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -108528,9 +107190,6 @@
       "亲密_有31",
       "亲密_空1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第2张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -108564,9 +107223,6 @@
       "亲密_有41",
       "亲密_空1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第3张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -108600,9 +107256,6 @@
       "亲密_有51",
       "亲密_空1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第4张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -108635,7 +107288,7 @@
       "亲密_按2"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：前 7 张都点不出详情，这一格当没有可换的装备"
+      "Node.PipelineNode.Succeeded": "第1格（衣服）：亲密度已满，候选都打不开，没换成"
     },
     "desc": "列表里 7 张候选都点不出反应，退回装备界面继续下一格。",
     "$__mpe_code": {
@@ -108670,9 +107323,6 @@
       "亲密_有22",
       "亲密_空2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第1张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -108706,9 +107356,6 @@
       "亲密_有32",
       "亲密_空2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第2张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -108742,9 +107389,6 @@
       "亲密_有42",
       "亲密_空2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第3张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -108778,9 +107422,6 @@
       "亲密_有52",
       "亲密_空2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第4张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -108813,7 +107454,7 @@
       "亲密_按3"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：前 7 张都点不出详情，这一格当没有可换的装备"
+      "Node.PipelineNode.Succeeded": "第2格（武器）：亲密度已满，候选都打不开，没换成"
     },
     "desc": "列表里 7 张候选都点不出反应，退回装备界面继续下一格。",
     "$__mpe_code": {
@@ -108848,9 +107489,6 @@
       "亲密_有23",
       "亲密_空3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第1张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -108884,9 +107522,6 @@
       "亲密_有33",
       "亲密_空3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第2张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -108920,9 +107555,6 @@
       "亲密_有43",
       "亲密_空3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第3张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -108956,9 +107588,6 @@
       "亲密_有53",
       "亲密_空3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第4张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -108991,7 +107620,7 @@
       "亲密_按4"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：前 7 张都点不出详情，这一格当没有可换的装备"
+      "Node.PipelineNode.Succeeded": "第3格（武器）：亲密度已满，候选都打不开，没换成"
     },
     "desc": "列表里 7 张候选都点不出反应，退回装备界面继续下一格。",
     "$__mpe_code": {
@@ -109026,9 +107655,6 @@
       "亲密_有24",
       "亲密_空4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第1张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -109062,9 +107688,6 @@
       "亲密_有34",
       "亲密_空4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第2张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -109098,9 +107721,6 @@
       "亲密_有44",
       "亲密_空4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第3张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -109134,9 +107754,6 @@
       "亲密_有54",
       "亲密_空4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第4张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -109169,7 +107786,7 @@
       "亲密_按5"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：前 7 张都点不出详情，这一格当没有可换的装备"
+      "Node.PipelineNode.Succeeded": "第4格（武器）：亲密度已满，候选都打不开，没换成"
     },
     "desc": "列表里 7 张候选都点不出反应，退回装备界面继续下一格。",
     "$__mpe_code": {
@@ -109204,9 +107821,6 @@
       "亲密_有25",
       "亲密_空5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第1张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -109240,9 +107854,6 @@
       "亲密_有35",
       "亲密_空5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第2张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -109276,9 +107887,6 @@
       "亲密_有45",
       "亲密_空5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第3张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -109312,9 +107920,6 @@
       "亲密_有55",
       "亲密_空5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第4张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -109347,7 +107952,7 @@
       "亲密_按6"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：前 7 张都点不出详情，这一格当没有可换的装备"
+      "Node.PipelineNode.Succeeded": "第5格（使魔）：亲密度已满，候选都打不开，没换成"
     },
     "desc": "列表里 7 张候选都点不出反应，退回装备界面继续下一格。",
     "$__mpe_code": {
@@ -109382,9 +107987,6 @@
       "亲密_有26",
       "亲密_空6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第1张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -109418,9 +108020,6 @@
       "亲密_有36",
       "亲密_空6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第2张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -109454,9 +108053,6 @@
       "亲密_有46",
       "亲密_空6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第3张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -109490,9 +108086,6 @@
       "亲密_有56",
       "亲密_空6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第4张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -109525,7 +108118,7 @@
       "亲密_按7"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：前 7 张都点不出详情，这一格当没有可换的装备"
+      "Node.PipelineNode.Succeeded": "第6格（徽章）：亲密度已满，候选都打不开，没换成"
     },
     "desc": "列表里 7 张候选都点不出反应，退回装备界面继续下一格。",
     "$__mpe_code": {
@@ -109560,9 +108153,6 @@
       "亲密_有27",
       "亲密_空7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第1张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -109596,9 +108186,6 @@
       "亲密_有37",
       "亲密_空7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第2张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -109632,9 +108219,6 @@
       "亲密_有47",
       "亲密_空7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第3张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -109668,9 +108252,6 @@
       "亲密_有57",
       "亲密_空7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第4张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -109703,7 +108284,7 @@
       "亲密_按8"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：前 7 张都点不出详情，这一格当没有可换的装备"
+      "Node.PipelineNode.Succeeded": "第7格（徽章）：亲密度已满，候选都打不开，没换成"
     },
     "desc": "列表里 7 张候选都点不出反应，退回装备界面继续下一格。",
     "$__mpe_code": {
@@ -109738,9 +108319,6 @@
       "亲密_有28",
       "亲密_空8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第1张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -109774,9 +108352,6 @@
       "亲密_有38",
       "亲密_空8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第2张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -109810,9 +108385,6 @@
       "亲密_有48",
       "亲密_空8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第3张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -109846,9 +108418,6 @@
       "亲密_有58",
       "亲密_空8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第4张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -109881,7 +108450,7 @@
       "亲密_尾1"
     ],
     "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：前 7 张都点不出详情，这一格当没有可换的装备"
+      "Node.PipelineNode.Succeeded": "第8格（徽章）：亲密度已满，候选都打不开，没换成"
     },
     "desc": "列表里 7 张候选都点不出反应，退回装备界面继续下一格。",
     "$__mpe_code": {
@@ -109917,9 +108486,6 @@
       "亲密_有51",
       "亲密_空1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第4张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。",
     "$__mpe_code": {
       "position": {
@@ -109953,9 +108519,6 @@
       "亲密_有61",
       "亲密_空1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第5张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。",
     "$__mpe_code": {
       "position": {
@@ -109991,9 +108554,6 @@
       "亲密_选1",
       "亲密_退51"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：点开第5张候选"
-    },
     "desc": "点开筛选后第5张卡（前4张都带对号被跳过了）。",
     "$__mpe_code": {
       "position": {
@@ -110029,9 +108589,6 @@
       "亲密_选1",
       "亲密_退61"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：点开第6张候选"
-    },
     "desc": "点开筛选后第6张卡（前5张都带对号被跳过了）。",
     "$__mpe_code": {
       "position": {
@@ -110131,9 +108688,6 @@
       "亲密_有61",
       "亲密_空1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第5张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退51": {
@@ -110160,9 +108714,6 @@
       "亲密_有61",
       "亲密_空1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第5张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_冲51": {
@@ -110183,9 +108734,6 @@
     "next": [
       "亲密_冲确51"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第5张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确51": {
@@ -110216,9 +108764,6 @@
       "亲密_有61",
       "亲密_空1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_停51": {
@@ -110245,9 +108790,6 @@
       "亲密_有61",
       "亲密_空1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第5张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -110295,9 +108837,6 @@
       "亲密_有71",
       "亲密_空1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第6张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退61": {
@@ -110324,9 +108863,6 @@
       "亲密_有71",
       "亲密_空1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第6张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_冲61": {
@@ -110347,9 +108883,6 @@
     "next": [
       "亲密_冲确61"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第6张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确61": {
@@ -110380,9 +108913,6 @@
       "亲密_有71",
       "亲密_空1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_停61": {
@@ -110409,9 +108939,6 @@
       "亲密_有71",
       "亲密_空1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第6张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -110446,9 +108973,6 @@
       "亲密_有52",
       "亲密_空2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第4张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。",
     "$__mpe_code": {
       "position": {
@@ -110482,9 +109006,6 @@
       "亲密_有62",
       "亲密_空2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第5张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。",
     "$__mpe_code": {
       "position": {
@@ -110520,9 +109041,6 @@
       "亲密_选2",
       "亲密_退52"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：点开第5张候选"
-    },
     "desc": "点开筛选后第5张卡（前4张都带对号被跳过了）。",
     "$__mpe_code": {
       "position": {
@@ -110558,9 +109076,6 @@
       "亲密_选2",
       "亲密_退62"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：点开第6张候选"
-    },
     "desc": "点开筛选后第6张卡（前5张都带对号被跳过了）。",
     "$__mpe_code": {
       "position": {
@@ -110660,9 +109175,6 @@
       "亲密_有62",
       "亲密_空2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第5张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退52": {
@@ -110689,9 +109201,6 @@
       "亲密_有62",
       "亲密_空2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第5张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_冲52": {
@@ -110712,9 +109221,6 @@
     "next": [
       "亲密_冲确52"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第5张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确52": {
@@ -110745,9 +109251,6 @@
       "亲密_有62",
       "亲密_空2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_停52": {
@@ -110774,9 +109277,6 @@
       "亲密_有62",
       "亲密_空2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第5张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -110824,9 +109324,6 @@
       "亲密_有72",
       "亲密_空2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第6张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退62": {
@@ -110853,9 +109350,6 @@
       "亲密_有72",
       "亲密_空2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第6张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_冲62": {
@@ -110876,9 +109370,6 @@
     "next": [
       "亲密_冲确62"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第6张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确62": {
@@ -110909,9 +109400,6 @@
       "亲密_有72",
       "亲密_空2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_停62": {
@@ -110938,9 +109426,6 @@
       "亲密_有72",
       "亲密_空2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第6张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -110975,9 +109460,6 @@
       "亲密_有53",
       "亲密_空3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第4张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。",
     "$__mpe_code": {
       "position": {
@@ -111011,9 +109493,6 @@
       "亲密_有63",
       "亲密_空3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第5张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。",
     "$__mpe_code": {
       "position": {
@@ -111049,9 +109528,6 @@
       "亲密_选3",
       "亲密_退53"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：点开第5张候选"
-    },
     "desc": "点开筛选后第5张卡（前4张都带对号被跳过了）。",
     "$__mpe_code": {
       "position": {
@@ -111087,9 +109563,6 @@
       "亲密_选3",
       "亲密_退63"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：点开第6张候选"
-    },
     "desc": "点开筛选后第6张卡（前5张都带对号被跳过了）。",
     "$__mpe_code": {
       "position": {
@@ -111189,9 +109662,6 @@
       "亲密_有63",
       "亲密_空3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第5张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退53": {
@@ -111218,9 +109688,6 @@
       "亲密_有63",
       "亲密_空3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第5张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_冲53": {
@@ -111241,9 +109708,6 @@
     "next": [
       "亲密_冲确53"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第5张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确53": {
@@ -111274,9 +109738,6 @@
       "亲密_有63",
       "亲密_空3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_停53": {
@@ -111303,9 +109764,6 @@
       "亲密_有63",
       "亲密_空3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第5张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -111353,9 +109811,6 @@
       "亲密_有73",
       "亲密_空3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第6张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退63": {
@@ -111382,9 +109837,6 @@
       "亲密_有73",
       "亲密_空3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第6张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_冲63": {
@@ -111405,9 +109857,6 @@
     "next": [
       "亲密_冲确63"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第6张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确63": {
@@ -111438,9 +109887,6 @@
       "亲密_有73",
       "亲密_空3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_停63": {
@@ -111467,9 +109913,6 @@
       "亲密_有73",
       "亲密_空3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第6张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -111504,9 +109947,6 @@
       "亲密_有54",
       "亲密_空4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第4张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。",
     "$__mpe_code": {
       "position": {
@@ -111540,9 +109980,6 @@
       "亲密_有64",
       "亲密_空4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第5张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。",
     "$__mpe_code": {
       "position": {
@@ -111578,9 +110015,6 @@
       "亲密_选4",
       "亲密_退54"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：点开第5张候选"
-    },
     "desc": "点开筛选后第5张卡（前4张都带对号被跳过了）。",
     "$__mpe_code": {
       "position": {
@@ -111616,9 +110050,6 @@
       "亲密_选4",
       "亲密_退64"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：点开第6张候选"
-    },
     "desc": "点开筛选后第6张卡（前5张都带对号被跳过了）。",
     "$__mpe_code": {
       "position": {
@@ -111718,9 +110149,6 @@
       "亲密_有64",
       "亲密_空4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第5张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退54": {
@@ -111747,9 +110175,6 @@
       "亲密_有64",
       "亲密_空4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第5张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_冲54": {
@@ -111770,9 +110195,6 @@
     "next": [
       "亲密_冲确54"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第5张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确54": {
@@ -111803,9 +110225,6 @@
       "亲密_有64",
       "亲密_空4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_停54": {
@@ -111832,9 +110251,6 @@
       "亲密_有64",
       "亲密_空4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第5张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -111882,9 +110298,6 @@
       "亲密_有74",
       "亲密_空4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第6张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退64": {
@@ -111911,9 +110324,6 @@
       "亲密_有74",
       "亲密_空4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第6张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_冲64": {
@@ -111934,9 +110344,6 @@
     "next": [
       "亲密_冲确64"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第6张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确64": {
@@ -111967,9 +110374,6 @@
       "亲密_有74",
       "亲密_空4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_停64": {
@@ -111996,9 +110400,6 @@
       "亲密_有74",
       "亲密_空4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第6张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -112033,9 +110434,6 @@
       "亲密_有55",
       "亲密_空5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第4张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。",
     "$__mpe_code": {
       "position": {
@@ -112069,9 +110467,6 @@
       "亲密_有65",
       "亲密_空5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第5张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。",
     "$__mpe_code": {
       "position": {
@@ -112107,9 +110502,6 @@
       "亲密_选5",
       "亲密_退55"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：点开第5张候选"
-    },
     "desc": "点开筛选后第5张卡（前4张都带对号被跳过了）。",
     "$__mpe_code": {
       "position": {
@@ -112145,9 +110537,6 @@
       "亲密_选5",
       "亲密_退65"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：点开第6张候选"
-    },
     "desc": "点开筛选后第6张卡（前5张都带对号被跳过了）。",
     "$__mpe_code": {
       "position": {
@@ -112247,9 +110636,6 @@
       "亲密_有65",
       "亲密_空5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第5张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退55": {
@@ -112276,9 +110662,6 @@
       "亲密_有65",
       "亲密_空5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第5张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_冲55": {
@@ -112299,9 +110682,6 @@
     "next": [
       "亲密_冲确55"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第5张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确55": {
@@ -112332,9 +110712,6 @@
       "亲密_有65",
       "亲密_空5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_停55": {
@@ -112361,9 +110738,6 @@
       "亲密_有65",
       "亲密_空5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第5张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -112411,9 +110785,6 @@
       "亲密_有75",
       "亲密_空5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第6张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退65": {
@@ -112440,9 +110811,6 @@
       "亲密_有75",
       "亲密_空5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第6张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_冲65": {
@@ -112463,9 +110831,6 @@
     "next": [
       "亲密_冲确65"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第6张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确65": {
@@ -112496,9 +110861,6 @@
       "亲密_有75",
       "亲密_空5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_停65": {
@@ -112525,9 +110887,6 @@
       "亲密_有75",
       "亲密_空5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第6张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -112562,9 +110921,6 @@
       "亲密_有56",
       "亲密_空6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第4张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。",
     "$__mpe_code": {
       "position": {
@@ -112598,9 +110954,6 @@
       "亲密_有66",
       "亲密_空6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第5张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。",
     "$__mpe_code": {
       "position": {
@@ -112636,9 +110989,6 @@
       "亲密_选6",
       "亲密_退56"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：点开第5张候选"
-    },
     "desc": "点开筛选后第5张卡（前4张都带对号被跳过了）。",
     "$__mpe_code": {
       "position": {
@@ -112674,9 +111024,6 @@
       "亲密_选6",
       "亲密_退66"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：点开第6张候选"
-    },
     "desc": "点开筛选后第6张卡（前5张都带对号被跳过了）。",
     "$__mpe_code": {
       "position": {
@@ -112776,9 +111123,6 @@
       "亲密_有66",
       "亲密_空6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第5张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退56": {
@@ -112805,9 +111149,6 @@
       "亲密_有66",
       "亲密_空6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第5张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_冲56": {
@@ -112828,9 +111169,6 @@
     "next": [
       "亲密_冲确56"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第5张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确56": {
@@ -112861,9 +111199,6 @@
       "亲密_有66",
       "亲密_空6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_停56": {
@@ -112890,9 +111225,6 @@
       "亲密_有66",
       "亲密_空6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第5张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -112940,9 +111272,6 @@
       "亲密_有76",
       "亲密_空6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第6张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退66": {
@@ -112969,9 +111298,6 @@
       "亲密_有76",
       "亲密_空6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第6张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_冲66": {
@@ -112992,9 +111318,6 @@
     "next": [
       "亲密_冲确66"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第6张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确66": {
@@ -113025,9 +111348,6 @@
       "亲密_有76",
       "亲密_空6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_停66": {
@@ -113054,9 +111374,6 @@
       "亲密_有76",
       "亲密_空6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第6张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -113091,9 +111408,6 @@
       "亲密_有57",
       "亲密_空7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第4张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。",
     "$__mpe_code": {
       "position": {
@@ -113127,9 +111441,6 @@
       "亲密_有67",
       "亲密_空7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第5张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。",
     "$__mpe_code": {
       "position": {
@@ -113165,9 +111476,6 @@
       "亲密_选7",
       "亲密_退57"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：点开第5张候选"
-    },
     "desc": "点开筛选后第5张卡（前4张都带对号被跳过了）。",
     "$__mpe_code": {
       "position": {
@@ -113203,9 +111511,6 @@
       "亲密_选7",
       "亲密_退67"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：点开第6张候选"
-    },
     "desc": "点开筛选后第6张卡（前5张都带对号被跳过了）。",
     "$__mpe_code": {
       "position": {
@@ -113305,9 +111610,6 @@
       "亲密_有67",
       "亲密_空7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第5张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退57": {
@@ -113334,9 +111636,6 @@
       "亲密_有67",
       "亲密_空7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第5张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_冲57": {
@@ -113357,9 +111656,6 @@
     "next": [
       "亲密_冲确57"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第5张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确57": {
@@ -113390,9 +111686,6 @@
       "亲密_有67",
       "亲密_空7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_停57": {
@@ -113419,9 +111712,6 @@
       "亲密_有67",
       "亲密_空7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第5张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -113469,9 +111759,6 @@
       "亲密_有77",
       "亲密_空7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第6张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退67": {
@@ -113498,9 +111785,6 @@
       "亲密_有77",
       "亲密_空7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第6张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_冲67": {
@@ -113521,9 +111805,6 @@
     "next": [
       "亲密_冲确67"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第6张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确67": {
@@ -113554,9 +111835,6 @@
       "亲密_有77",
       "亲密_空7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_停67": {
@@ -113583,9 +111861,6 @@
       "亲密_有77",
       "亲密_空7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第6张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -113620,9 +111895,6 @@
       "亲密_有58",
       "亲密_空8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第4张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。",
     "$__mpe_code": {
       "position": {
@@ -113656,9 +111928,6 @@
       "亲密_有68",
       "亲密_空8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第5张带着对号（已被别的格装备），跳过"
-    },
     "desc": "卡右上角有蓝色对号 = 这件正被同类别某个格子装备着，不能抢。",
     "$__mpe_code": {
       "position": {
@@ -113694,9 +111963,6 @@
       "亲密_选8",
       "亲密_退58"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：点开第5张候选"
-    },
     "desc": "点开筛选后第5张卡（前4张都带对号被跳过了）。",
     "$__mpe_code": {
       "position": {
@@ -113732,9 +111998,6 @@
       "亲密_选8",
       "亲密_退68"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：点开第6张候选"
-    },
     "desc": "点开筛选后第6张卡（前5张都带对号被跳过了）。",
     "$__mpe_code": {
       "position": {
@@ -113834,9 +112097,6 @@
       "亲密_有68",
       "亲密_空8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第5张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退58": {
@@ -113863,9 +112123,6 @@
       "亲密_有68",
       "亲密_空8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第5张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_冲58": {
@@ -113886,9 +112143,6 @@
     "next": [
       "亲密_冲确58"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第5张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确58": {
@@ -113919,9 +112173,6 @@
       "亲密_有68",
       "亲密_空8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_停58": {
@@ -113948,9 +112199,6 @@
       "亲密_有68",
       "亲密_空8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第5张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -113998,9 +112246,6 @@
       "亲密_有78",
       "亲密_空8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第6张自己也满了（0/0 也算满），换下一张"
-    },
     "desc": "候选自己满就不能要，退回列表看下一张。"
   },
   "亲密_退68": {
@@ -114027,9 +112272,6 @@
       "亲密_有78",
       "亲密_空8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第6张没得选，换下一张"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表继续。"
   },
   "亲密_冲68": {
@@ -114050,9 +112292,6 @@
     "next": [
       "亲密_冲确68"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第6张弹「装备冲突」，点掉提示后换下一张"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确68": {
@@ -114083,9 +112322,6 @@
       "亲密_有78",
       "亲密_空8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：已关掉冲突提示，接着看下一张"
-    },
     "desc": "点「确定」关掉装备冲突提示，然后按原来的「看下一张」继续。"
   },
   "亲密_停68": {
@@ -114112,9 +112348,6 @@
       "亲密_有78",
       "亲密_空8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第6张点了没反应（可能是超负重不能装），当它不存在"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈，跳过它看下一张。",
     "$__mpe_code": {
       "position": {
@@ -114471,9 +112704,6 @@
       "亲密_有21",
       "亲密_空1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第1张是「移除」卡片，跳过它从第2张看起"
-    },
     "desc": "筛选后武器/徽章/使魔的列表第一格固定是「移除」卡片（衣服没有，没有未满装备时也会消失）。认到「移除」就跳过这一格，从列2 开始找可换的卡。"
   },
   "亲密_移2": {
@@ -114502,9 +112732,6 @@
       "亲密_有22",
       "亲密_空2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第1张是「移除」卡片，跳过它从第2张看起"
-    },
     "desc": "筛选后武器/徽章/使魔的列表第一格固定是「移除」卡片（衣服没有，没有未满装备时也会消失）。认到「移除」就跳过这一格，从列2 开始找可换的卡。"
   },
   "亲密_移3": {
@@ -114533,9 +112760,6 @@
       "亲密_有23",
       "亲密_空3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第1张是「移除」卡片，跳过它从第2张看起"
-    },
     "desc": "筛选后武器/徽章/使魔的列表第一格固定是「移除」卡片（衣服没有，没有未满装备时也会消失）。认到「移除」就跳过这一格，从列2 开始找可换的卡。"
   },
   "亲密_移4": {
@@ -114564,9 +112788,6 @@
       "亲密_有24",
       "亲密_空4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第1张是「移除」卡片，跳过它从第2张看起"
-    },
     "desc": "筛选后武器/徽章/使魔的列表第一格固定是「移除」卡片（衣服没有，没有未满装备时也会消失）。认到「移除」就跳过这一格，从列2 开始找可换的卡。"
   },
   "亲密_移5": {
@@ -114595,9 +112816,6 @@
       "亲密_有25",
       "亲密_空5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第1张是「移除」卡片，跳过它从第2张看起"
-    },
     "desc": "筛选后武器/徽章/使魔的列表第一格固定是「移除」卡片（衣服没有，没有未满装备时也会消失）。认到「移除」就跳过这一格，从列2 开始找可换的卡。"
   },
   "亲密_移6": {
@@ -114626,9 +112844,6 @@
       "亲密_有26",
       "亲密_空6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第1张是「移除」卡片，跳过它从第2张看起"
-    },
     "desc": "筛选后武器/徽章/使魔的列表第一格固定是「移除」卡片（衣服没有，没有未满装备时也会消失）。认到「移除」就跳过这一格，从列2 开始找可换的卡。"
   },
   "亲密_移7": {
@@ -114657,9 +112872,6 @@
       "亲密_有27",
       "亲密_空7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第1张是「移除」卡片，跳过它从第2张看起"
-    },
     "desc": "筛选后武器/徽章/使魔的列表第一格固定是「移除」卡片（衣服没有，没有未满装备时也会消失）。认到「移除」就跳过这一格，从列2 开始找可换的卡。"
   },
   "亲密_移8": {
@@ -114688,9 +112900,6 @@
       "亲密_有28",
       "亲密_空8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第1张是「移除」卡片，跳过它从第2张看起"
-    },
     "desc": "筛选后武器/徽章/使魔的列表第一格固定是「移除」卡片（衣服没有，没有未满装备时也会消失）。认到「移除」就跳过这一格，从列2 开始找可换的卡。"
   },
   "亲密_有71": {
@@ -114746,9 +112955,6 @@
       "亲密_选1",
       "亲密_退71"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：点开第7张候选"
-    },
     "desc": "点开筛选后第7张卡（前6张都已跳过）。"
   },
   "亲密_冲71": {
@@ -114769,9 +112975,6 @@
     "next": [
       "亲密_冲确71"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第7张弹「装备冲突」，点掉提示后放弃本格"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确71": {
@@ -114801,9 +113004,6 @@
     "next": [
       "亲密_停出1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：已关掉冲突提示，退回装备界面"
-    },
     "desc": "点「确定」关掉装备冲突提示；第7张是最后一张，退回装备界面看下一格。"
   },
   "亲密_停71": {
@@ -114829,9 +113029,6 @@
     "next": [
       "亲密_停出1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第7张点了没反应（可能是超负重不能装），本格放弃"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈；第7张是最后一张，退回装备界面看下一格。"
   },
   "亲密_判71": {
@@ -114872,9 +113069,6 @@
     "next": [
       "亲密_停出1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第7张自己也满了（0/0 也算满），本格放弃"
-    },
     "desc": "候选自己满就不能要，退回列表；没有第8张了，退回装备界面看下一格。"
   },
   "亲密_退71": {
@@ -114900,9 +113094,6 @@
     "next": [
       "亲密_停出1"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第1格：第7张没得选，本格放弃"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表；没有第8张了，退回装备界面看下一格。"
   },
   "亲密_有72": {
@@ -114958,9 +113149,6 @@
       "亲密_选2",
       "亲密_退72"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：点开第7张候选"
-    },
     "desc": "点开筛选后第7张卡（前6张都已跳过）。"
   },
   "亲密_冲72": {
@@ -114981,9 +113169,6 @@
     "next": [
       "亲密_冲确72"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第7张弹「装备冲突」，点掉提示后放弃本格"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确72": {
@@ -115013,9 +113198,6 @@
     "next": [
       "亲密_停出2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：已关掉冲突提示，退回装备界面"
-    },
     "desc": "点「确定」关掉装备冲突提示；第7张是最后一张，退回装备界面看下一格。"
   },
   "亲密_停72": {
@@ -115041,9 +113223,6 @@
     "next": [
       "亲密_停出2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第7张点了没反应（可能是超负重不能装），本格放弃"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈；第7张是最后一张，退回装备界面看下一格。"
   },
   "亲密_判72": {
@@ -115084,9 +113263,6 @@
     "next": [
       "亲密_停出2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第7张自己也满了（0/0 也算满），本格放弃"
-    },
     "desc": "候选自己满就不能要，退回列表；没有第8张了，退回装备界面看下一格。"
   },
   "亲密_退72": {
@@ -115112,9 +113288,6 @@
     "next": [
       "亲密_停出2"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第2格：第7张没得选，本格放弃"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表；没有第8张了，退回装备界面看下一格。"
   },
   "亲密_有73": {
@@ -115170,9 +113343,6 @@
       "亲密_选3",
       "亲密_退73"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：点开第7张候选"
-    },
     "desc": "点开筛选后第7张卡（前6张都已跳过）。"
   },
   "亲密_冲73": {
@@ -115193,9 +113363,6 @@
     "next": [
       "亲密_冲确73"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第7张弹「装备冲突」，点掉提示后放弃本格"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确73": {
@@ -115225,9 +113392,6 @@
     "next": [
       "亲密_停出3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：已关掉冲突提示，退回装备界面"
-    },
     "desc": "点「确定」关掉装备冲突提示；第7张是最后一张，退回装备界面看下一格。"
   },
   "亲密_停73": {
@@ -115253,9 +113417,6 @@
     "next": [
       "亲密_停出3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第7张点了没反应（可能是超负重不能装），本格放弃"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈；第7张是最后一张，退回装备界面看下一格。"
   },
   "亲密_判73": {
@@ -115296,9 +113457,6 @@
     "next": [
       "亲密_停出3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第7张自己也满了（0/0 也算满），本格放弃"
-    },
     "desc": "候选自己满就不能要，退回列表；没有第8张了，退回装备界面看下一格。"
   },
   "亲密_退73": {
@@ -115324,9 +113482,6 @@
     "next": [
       "亲密_停出3"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第3格：第7张没得选，本格放弃"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表；没有第8张了，退回装备界面看下一格。"
   },
   "亲密_有74": {
@@ -115382,9 +113537,6 @@
       "亲密_选4",
       "亲密_退74"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：点开第7张候选"
-    },
     "desc": "点开筛选后第7张卡（前6张都已跳过）。"
   },
   "亲密_冲74": {
@@ -115405,9 +113557,6 @@
     "next": [
       "亲密_冲确74"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第7张弹「装备冲突」，点掉提示后放弃本格"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确74": {
@@ -115437,9 +113586,6 @@
     "next": [
       "亲密_停出4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：已关掉冲突提示，退回装备界面"
-    },
     "desc": "点「确定」关掉装备冲突提示；第7张是最后一张，退回装备界面看下一格。"
   },
   "亲密_停74": {
@@ -115465,9 +113611,6 @@
     "next": [
       "亲密_停出4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第7张点了没反应（可能是超负重不能装），本格放弃"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈；第7张是最后一张，退回装备界面看下一格。"
   },
   "亲密_判74": {
@@ -115508,9 +113651,6 @@
     "next": [
       "亲密_停出4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第7张自己也满了（0/0 也算满），本格放弃"
-    },
     "desc": "候选自己满就不能要，退回列表；没有第8张了，退回装备界面看下一格。"
   },
   "亲密_退74": {
@@ -115536,9 +113676,6 @@
     "next": [
       "亲密_停出4"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第4格：第7张没得选，本格放弃"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表；没有第8张了，退回装备界面看下一格。"
   },
   "亲密_有75": {
@@ -115594,9 +113731,6 @@
       "亲密_选5",
       "亲密_退75"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：点开第7张候选"
-    },
     "desc": "点开筛选后第7张卡（前6张都已跳过）。"
   },
   "亲密_冲75": {
@@ -115617,9 +113751,6 @@
     "next": [
       "亲密_冲确75"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第7张弹「装备冲突」，点掉提示后放弃本格"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确75": {
@@ -115649,9 +113780,6 @@
     "next": [
       "亲密_停出5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：已关掉冲突提示，退回装备界面"
-    },
     "desc": "点「确定」关掉装备冲突提示；第7张是最后一张，退回装备界面看下一格。"
   },
   "亲密_停75": {
@@ -115677,9 +113805,6 @@
     "next": [
       "亲密_停出5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第7张点了没反应（可能是超负重不能装），本格放弃"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈；第7张是最后一张，退回装备界面看下一格。"
   },
   "亲密_判75": {
@@ -115720,9 +113845,6 @@
     "next": [
       "亲密_停出5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第7张自己也满了（0/0 也算满），本格放弃"
-    },
     "desc": "候选自己满就不能要，退回列表；没有第8张了，退回装备界面看下一格。"
   },
   "亲密_退75": {
@@ -115748,9 +113870,6 @@
     "next": [
       "亲密_停出5"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第5格：第7张没得选，本格放弃"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表；没有第8张了，退回装备界面看下一格。"
   },
   "亲密_有76": {
@@ -115806,9 +113925,6 @@
       "亲密_选6",
       "亲密_退76"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：点开第7张候选"
-    },
     "desc": "点开筛选后第7张卡（前6张都已跳过）。"
   },
   "亲密_冲76": {
@@ -115829,9 +113945,6 @@
     "next": [
       "亲密_冲确76"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第7张弹「装备冲突」，点掉提示后放弃本格"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确76": {
@@ -115861,9 +113974,6 @@
     "next": [
       "亲密_停出6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：已关掉冲突提示，退回装备界面"
-    },
     "desc": "点「确定」关掉装备冲突提示；第7张是最后一张，退回装备界面看下一格。"
   },
   "亲密_停76": {
@@ -115889,9 +113999,6 @@
     "next": [
       "亲密_停出6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第7张点了没反应（可能是超负重不能装），本格放弃"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈；第7张是最后一张，退回装备界面看下一格。"
   },
   "亲密_判76": {
@@ -115932,9 +114039,6 @@
     "next": [
       "亲密_停出6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第7张自己也满了（0/0 也算满），本格放弃"
-    },
     "desc": "候选自己满就不能要，退回列表；没有第8张了，退回装备界面看下一格。"
   },
   "亲密_退76": {
@@ -115960,9 +114064,6 @@
     "next": [
       "亲密_停出6"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第6格：第7张没得选，本格放弃"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表；没有第8张了，退回装备界面看下一格。"
   },
   "亲密_有77": {
@@ -116018,9 +114119,6 @@
       "亲密_选7",
       "亲密_退77"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：点开第7张候选"
-    },
     "desc": "点开筛选后第7张卡（前6张都已跳过）。"
   },
   "亲密_冲77": {
@@ -116041,9 +114139,6 @@
     "next": [
       "亲密_冲确77"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第7张弹「装备冲突」，点掉提示后放弃本格"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确77": {
@@ -116073,9 +114168,6 @@
     "next": [
       "亲密_停出7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：已关掉冲突提示，退回装备界面"
-    },
     "desc": "点「确定」关掉装备冲突提示；第7张是最后一张，退回装备界面看下一格。"
   },
   "亲密_停77": {
@@ -116101,9 +114193,6 @@
     "next": [
       "亲密_停出7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第7张点了没反应（可能是超负重不能装），本格放弃"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈；第7张是最后一张，退回装备界面看下一格。"
   },
   "亲密_判77": {
@@ -116144,9 +114233,6 @@
     "next": [
       "亲密_停出7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第7张自己也满了（0/0 也算满），本格放弃"
-    },
     "desc": "候选自己满就不能要，退回列表；没有第8张了，退回装备界面看下一格。"
   },
   "亲密_退77": {
@@ -116172,9 +114258,6 @@
     "next": [
       "亲密_停出7"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第7格：第7张没得选，本格放弃"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表；没有第8张了，退回装备界面看下一格。"
   },
   "亲密_有78": {
@@ -116230,9 +114313,6 @@
       "亲密_选8",
       "亲密_退78"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：点开第7张候选"
-    },
     "desc": "点开筛选后第7张卡（前6张都已跳过）。"
   },
   "亲密_冲78": {
@@ -116253,9 +114333,6 @@
     "next": [
       "亲密_冲确78"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第7张弹「装备冲突」，点掉提示后放弃本格"
-    },
     "desc": "点开候选后如果弹「装备冲突 / 原装和备用冲突」——这件装备在备用栏里装着了，点掉提示跳过这张。"
   },
   "亲密_冲确78": {
@@ -116285,9 +114362,6 @@
     "next": [
       "亲密_停出8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：已关掉冲突提示，退回装备界面"
-    },
     "desc": "点「确定」关掉装备冲突提示；第7张是最后一张，退回装备界面看下一格。"
   },
   "亲密_停78": {
@@ -116313,9 +114387,6 @@
     "next": [
       "亲密_停出8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第7张点了没反应（可能是超负重不能装），本格放弃"
-    },
     "desc": "点开卡后还停在列表页（顶部「筛选中」还在）= 这张点了没有任何反馈；第7张是最后一张，退回装备界面看下一格。"
   },
   "亲密_判78": {
@@ -116356,9 +114427,6 @@
     "next": [
       "亲密_停出8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第7张自己也满了（0/0 也算满），本格放弃"
-    },
     "desc": "候选自己满就不能要，退回列表；没有第8张了，退回装备界面看下一格。"
   },
   "亲密_退78": {
@@ -116384,9 +114452,6 @@
     "next": [
       "亲密_停出8"
     ],
-    "focus": {
-      "Node.PipelineNode.Succeeded": "第8格：第7张没得选，本格放弃"
-    },
     "desc": "详情页既不满也没有「选择」按钮时的兜底，退回列表；没有第8张了，退回装备界面看下一格。"
   },
   "月常_集合1未开回退": {
@@ -117067,12 +115132,18 @@
   },
   "月常_射_失败终止": {
     "action": {
-      "type": "StopTask"
+      "type": "DoNothing"
     },
     "pre_delay": 0,
     "post_delay": 0,
     "timeout": 1000,
-    "rate_limit": 1
+    "rate_limit": 1,
+    "next": [
+      "月常_败退_入口"
+    ],
+    "on_error": [
+      "月常_败退_入口"
+    ]
   },
   "月常_射_循环头": {
     "recognition": {
@@ -122605,12 +120676,18 @@
   },
   "月常2_射_失败终止": {
     "action": {
-      "type": "StopTask"
+      "type": "DoNothing"
     },
     "pre_delay": 0,
     "post_delay": 0,
     "timeout": 1000,
-    "rate_limit": 1
+    "rate_limit": 1,
+    "next": [
+      "月常_败退_入口"
+    ],
+    "on_error": [
+      "月常_败退_入口"
+    ]
   },
   "月常2_射_判失败_快_A": {
     "recognition": {
@@ -123059,12 +121136,18 @@
   },
   "月常_雷_失败终止": {
     "action": {
-      "type": "StopTask"
+      "type": "DoNothing"
     },
     "pre_delay": 0,
     "post_delay": 0,
     "timeout": 1000,
-    "rate_limit": 1
+    "rate_limit": 1,
+    "next": [
+      "月常_败退_入口"
+    ],
+    "on_error": [
+      "月常_败退_入口"
+    ]
   },
   "月常_雷_判失败_快_A": {
     "recognition": {
@@ -129460,12 +127543,18 @@
   },
   "月常2_雷_失败终止": {
     "action": {
-      "type": "StopTask"
+      "type": "DoNothing"
     },
     "pre_delay": 0,
     "post_delay": 0,
     "timeout": 1000,
-    "rate_limit": 1
+    "rate_limit": 1,
+    "next": [
+      "月常_败退_入口"
+    ],
+    "on_error": [
+      "月常_败退_入口"
+    ]
   },
   "月常2_雷_判失败_快_A": {
     "recognition": {
@@ -135861,12 +133950,18 @@
   },
   "月常_金_失败终止": {
     "action": {
-      "type": "StopTask"
+      "type": "DoNothing"
     },
     "pre_delay": 0,
     "post_delay": 0,
     "timeout": 1000,
-    "rate_limit": 1
+    "rate_limit": 1,
+    "next": [
+      "月常_败退_入口"
+    ],
+    "on_error": [
+      "月常_败退_入口"
+    ]
   },
   "月常_金_判失败_快_A": {
     "recognition": {
@@ -143411,12 +141506,18 @@
   },
   "月常2_金_失败终止": {
     "action": {
-      "type": "StopTask"
+      "type": "DoNothing"
     },
     "pre_delay": 0,
     "post_delay": 0,
     "timeout": 1000,
-    "rate_limit": 1
+    "rate_limit": 1,
+    "next": [
+      "月常_败退_入口"
+    ],
+    "on_error": [
+      "月常_败退_入口"
+    ]
   },
   "月常2_金_判失败_快_A": {
     "recognition": {
@@ -150961,12 +149062,18 @@
   },
   "月常_鱼_失败终止": {
     "action": {
-      "type": "StopTask"
+      "type": "DoNothing"
     },
     "pre_delay": 0,
     "post_delay": 0,
     "timeout": 1000,
-    "rate_limit": 1
+    "rate_limit": 1,
+    "next": [
+      "月常_败退_入口"
+    ],
+    "on_error": [
+      "月常_败退_入口"
+    ]
   },
   "月常_鱼_判失败_快_A": {
     "recognition": {
@@ -163130,12 +161237,18 @@
   },
   "月常2_鱼_失败终止": {
     "action": {
-      "type": "StopTask"
+      "type": "DoNothing"
     },
     "pre_delay": 0,
     "post_delay": 0,
     "timeout": 1000,
-    "rate_limit": 1
+    "rate_limit": 1,
+    "next": [
+      "月常_败退_入口"
+    ],
+    "on_error": [
+      "月常_败退_入口"
+    ]
   },
   "月常2_鱼_判失败_快_A": {
     "recognition": {
@@ -175299,12 +173412,18 @@
   },
   "月常_蝎_失败终止": {
     "action": {
-      "type": "StopTask"
+      "type": "DoNothing"
     },
     "pre_delay": 0,
     "post_delay": 0,
     "timeout": 1000,
-    "rate_limit": 1
+    "rate_limit": 1,
+    "next": [
+      "月常_败退_入口"
+    ],
+    "on_error": [
+      "月常_败退_入口"
+    ]
   },
   "月常_蝎_判失败_快_A": {
     "recognition": {
@@ -180256,12 +178375,18 @@
   },
   "月常2_蝎_失败终止": {
     "action": {
-      "type": "StopTask"
+      "type": "DoNothing"
     },
     "pre_delay": 0,
     "post_delay": 0,
     "timeout": 1000,
-    "rate_limit": 1
+    "rate_limit": 1,
+    "next": [
+      "月常_败退_入口"
+    ],
+    "on_error": [
+      "月常_败退_入口"
+    ]
   },
   "月常2_蝎_判失败_快_A": {
     "recognition": {
@@ -185213,12 +183338,18 @@
   },
   "月常_炮_失败终止": {
     "action": {
-      "type": "StopTask"
+      "type": "DoNothing"
     },
     "pre_delay": 0,
     "post_delay": 0,
     "timeout": 1000,
-    "rate_limit": 1
+    "rate_limit": 1,
+    "next": [
+      "月常_败退_入口"
+    ],
+    "on_error": [
+      "月常_败退_入口"
+    ]
   },
   "月常_炮_判失败_快_A": {
     "recognition": {
@@ -192978,12 +191109,18 @@
   },
   "月常2_炮_失败终止": {
     "action": {
-      "type": "StopTask"
+      "type": "DoNothing"
     },
     "pre_delay": 0,
     "post_delay": 0,
     "timeout": 1000,
-    "rate_limit": 1
+    "rate_limit": 1,
+    "next": [
+      "月常_败退_入口"
+    ],
+    "on_error": [
+      "月常_败退_入口"
+    ]
   },
   "月常2_炮_判失败_快_A": {
     "recognition": {
@@ -200743,12 +198880,18 @@
   },
   "月常_蟹_失败终止": {
     "action": {
-      "type": "StopTask"
+      "type": "DoNothing"
     },
     "pre_delay": 0,
     "post_delay": 0,
     "timeout": 1000,
-    "rate_limit": 1
+    "rate_limit": 1,
+    "next": [
+      "月常_败退_入口"
+    ],
+    "on_error": [
+      "月常_败退_入口"
+    ]
   },
   "月常_蟹_判失败_快_A": {
     "recognition": {
@@ -209432,12 +207575,18 @@
   },
   "月常2_蟹_失败终止": {
     "action": {
-      "type": "StopTask"
+      "type": "DoNothing"
     },
     "pre_delay": 0,
     "post_delay": 0,
     "timeout": 1000,
-    "rate_limit": 1
+    "rate_limit": 1,
+    "next": [
+      "月常_败退_入口"
+    ],
+    "on_error": [
+      "月常_败退_入口"
+    ]
   },
   "月常2_蟹_判失败_快_A": {
     "recognition": {
@@ -218121,12 +216270,18 @@
   },
   "月常_狮_失败终止": {
     "action": {
-      "type": "StopTask"
+      "type": "DoNothing"
     },
     "pre_delay": 0,
     "post_delay": 0,
     "timeout": 1000,
-    "rate_limit": 1
+    "rate_limit": 1,
+    "next": [
+      "月常_败退_入口"
+    ],
+    "on_error": [
+      "月常_败退_入口"
+    ]
   },
   "月常_狮_判失败_快_A": {
     "recognition": {
@@ -225130,12 +223285,18 @@
   },
   "月常2_狮_失败终止": {
     "action": {
-      "type": "StopTask"
+      "type": "DoNothing"
     },
     "pre_delay": 0,
     "post_delay": 0,
     "timeout": 1000,
-    "rate_limit": 1
+    "rate_limit": 1,
+    "next": [
+      "月常_败退_入口"
+    ],
+    "on_error": [
+      "月常_败退_入口"
+    ]
   },
   "月常2_狮_判失败_快_A": {
     "recognition": {
@@ -232139,12 +230300,18 @@
   },
   "月常_羊_失败终止": {
     "action": {
-      "type": "StopTask"
+      "type": "DoNothing"
     },
     "pre_delay": 0,
     "post_delay": 0,
     "timeout": 1000,
-    "rate_limit": 1
+    "rate_limit": 1,
+    "next": [
+      "月常_败退_入口"
+    ],
+    "on_error": [
+      "月常_败退_入口"
+    ]
   },
   "月常_羊_判失败_快_A": {
     "recognition": {
@@ -238665,12 +236832,18 @@
   },
   "月常2_羊_失败终止": {
     "action": {
-      "type": "StopTask"
+      "type": "DoNothing"
     },
     "pre_delay": 0,
     "post_delay": 0,
     "timeout": 1000,
-    "rate_limit": 1
+    "rate_limit": 1,
+    "next": [
+      "月常_败退_入口"
+    ],
+    "on_error": [
+      "月常_败退_入口"
+    ]
   },
   "月常2_羊_判失败_快_A": {
     "recognition": {
@@ -254965,5 +253138,418 @@
       "迷域_录_负_C",
       "迷域_录_循环头"
     ]
+  },
+  "月常_败退_入口": {
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 200,
+    "timeout": 1000,
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🚪 月常战败：退出关卡并返回主界面"
+    },
+    "next": [
+      "月常_败退_环"
+    ],
+    "on_error": [
+      "月常_败退_环"
+    ]
+  },
+  "月常_败退_环": {
+    "action": {
+      "type": "DoNothing"
+    },
+    "max_hit": 20,
+    "pre_delay": 0,
+    "post_delay": 250,
+    "timeout": 500,
+    "next": [
+      "月常_败退_判重开",
+      "月常_败退_判救救我",
+      "月常_败退_判退出确认",
+      "月常_败退_判月常地图",
+      "月常_败退_判主界面",
+      "月常_败退_环"
+    ],
+    "on_error": [
+      "月常_败退_放弃"
+    ]
+  },
+  "月常_败退_判救救我": {
+    "recognition": {
+      "type": "OCR",
+      "param": {
+        "expected": [
+          "救救我"
+        ],
+        "order_by": "Expected"
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          530,
+          640
+        ]
+      }
+    },
+    "pre_delay": 0,
+    "post_delay": 1200,
+    "timeout": 500,
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🔙 救救我弹窗：点返回 → 退出关卡"
+    },
+    "next": [
+      "月常_败退_环"
+    ],
+    "on_error": [
+      "月常_败退_环"
+    ]
+  },
+  "月常_败退_判重开": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "yue_restart_title.png"
+        ],
+        "threshold": 0.8,
+        "roi": [
+          530,
+          210,
+          240,
+          80
+        ],
+        "order_by": "Score"
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          746,
+          454
+        ]
+      }
+    },
+    "pre_delay": 0,
+    "post_delay": 1200,
+    "timeout": 500,
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🔙 重新开始弹窗：点返回（不重开）"
+    },
+    "next": [
+      "月常_败退_环"
+    ],
+    "on_error": [
+      "月常_败退_环"
+    ]
+  },
+  "月常_败退_判退出确认": {
+    "recognition": {
+      "type": "Or",
+      "param": {
+        "any_of": [
+          {
+            "recognition": "OCR",
+            "expected": [
+              "退出关卡"
+            ],
+            "order_by": "Expected"
+          },
+          {
+            "recognition": "OCR",
+            "expected": [
+              "确定要退出"
+            ],
+            "order_by": "Expected"
+          }
+        ]
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": [
+          532,
+          454
+        ]
+      }
+    },
+    "pre_delay": 0,
+    "post_delay": 4500,
+    "timeout": 500,
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🚪 退出关卡确认：点确定"
+    },
+    "next": [
+      "月常_败退_环"
+    ],
+    "on_error": [
+      "月常_败退_环"
+    ]
+  },
+  "月常_败退_判月常地图": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "yueguanka"
+        ],
+        "threshold": 0.82,
+        "order_by": "Score",
+        "green_mask": true
+      }
+    },
+    "action": {
+      "type": "DoNothing"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "timeout": 500,
+    "next": [
+      "月常_败退_点地图返回"
+    ],
+    "on_error": [
+      "月常_败退_环"
+    ]
+  },
+  "月常_败退_点地图返回": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "huodongfanhui/11.png"
+        ],
+        "threshold": 0.85,
+        "order_by": "Score"
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 0,
+    "post_delay": 1500,
+    "timeout": 800,
+    "focus": {
+      "Node.PipelineNode.Succeeded": "↩️ 月常地图：点返回回活动页"
+    },
+    "next": [
+      "月常_败退_判活动页"
+    ],
+    "on_error": [
+      "月常_败退_判活动页"
+    ]
+  },
+  "月常_败退_判主界面": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "zhujiemian"
+        ],
+        "threshold": [
+          0.7
+        ],
+        "order_by": "Score",
+        "green_mask": true
+      }
+    },
+    "action": {
+      "type": "StopTask"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "timeout": 500,
+    "focus": {
+      "Node.PipelineNode.Succeeded": "💀 战斗失败，请检查配装生存情况，使用一些提升生存的装备。"
+    }
+  },
+  "月常_败退_放弃": {
+    "action": {
+      "type": "StopTask"
+    },
+    "pre_delay": 0,
+    "post_delay": 0,
+    "timeout": 800,
+    "focus": {
+      "Node.PipelineNode.Succeeded": "💀 战斗失败，请检查配装生存情况，使用一些提升生存的装备。"
+    }
+  },
+  "月常_败退_判活动页": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "shouye"
+        ],
+        "threshold": [
+          0.7
+        ],
+        "order_by": "Score",
+        "green_mask": true
+      }
+    },
+    "action": {
+      "type": "Click",
+      "param": {
+        "target": true
+      }
+    },
+    "pre_delay": 0,
+    "post_delay": 1500,
+    "timeout": 500,
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🏠 月常活动页：点首页回主界面"
+    },
+    "next": [
+      "月常_败退_环"
+    ],
+    "on_error": [
+      "月常_败退_环"
+    ]
+  },
+  "清弹窗_结尾入口": {
+    "action": {
+      "type": "DoNothing"
+    },
+    "timeout": 12000,
+    "next": [
+      "清弹窗_结尾_判首页",
+      "清弹窗_结尾_点返回",
+      "清弹窗_结尾_按返回键"
+    ],
+    "on_error": [
+      "进入主界面"
+    ],
+    "desc": "清弹窗结尾入口：第一道门=首页模板(shouye 蓝/黑, 0.7)，命中就点→进入主界面；认不到（可能祈愿/大弹窗遮挡）→点左上返回→返回键→进入主界面",
+    "$__mpe_code": {
+      "position": {
+        "x": 165,
+        "y": 900
+      }
+    }
+  },
+  "清弹窗_结尾_点返回": {
+    "recognition": {
+      "type": "Or",
+      "param": {
+        "any_of": [
+          {
+            "recognition": "TemplateMatch",
+            "template": [
+              "huodongfanhui"
+            ],
+            "threshold": 0.85,
+            "order_by": "Score",
+            "green_mask": true,
+            "roi": [
+              60,
+              0,
+              300,
+              100
+            ]
+          },
+          {
+            "recognition": "OCR",
+            "expected": [
+              "^返回$"
+            ],
+            "roi": [
+              60,
+              0,
+              300,
+              100
+            ],
+            "threshold": 0.6,
+            "order_by": "Expected"
+          }
+        ]
+      }
+    },
+    "action": {
+      "type": "Click"
+    },
+    "post_delay": 1200,
+    "timeout": 3000,
+    "next": [
+      "进入主界面"
+    ],
+    "on_error": [
+      "进入主界面"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "↩️ 结尾：无顶栏页面（可能祈愿），已点左上返回"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 165,
+        "y": 1340
+      }
+    }
+  },
+  "清弹窗_结尾_按返回键": {
+    "action": {
+      "type": "Shell",
+      "param": {
+        "cmd": "input keyevent 4"
+      }
+    },
+    "post_delay": 1500,
+    "timeout": 6000,
+    "next": [
+      "进入主界面"
+    ],
+    "on_error": [
+      "进入主界面"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "↩️ 结尾：点返回无效，按系统返回键"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 165,
+        "y": 1450
+      }
+    }
+  },
+  "清弹窗_结尾_判首页": {
+    "recognition": {
+      "type": "TemplateMatch",
+      "param": {
+        "template": [
+          "shouye"
+        ],
+        "green_mask": true,
+        "threshold": [
+          0.7
+        ],
+        "order_by": "Score"
+      }
+    },
+    "action": {
+      "type": "Click"
+    },
+    "timeout": 2500,
+    "next": [
+      "进入主界面"
+    ],
+    "on_error": [
+      "清弹窗_结尾_按返回键"
+    ],
+    "focus": {
+      "Node.PipelineNode.Succeeded": "🏠 结尾：首页模板命中（蓝=首页/黑=其他页签），点一下首页回站"
+    },
+    "$__mpe_code": {
+      "position": {
+        "x": 165,
+        "y": 1010
+      }
+    }
   }
 }
